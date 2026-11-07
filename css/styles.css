@@ -1817,3 +1817,77 @@ img {
 .wk-dl-offline .wk-dl-status {
   font-size: 13px;
 }
+
+/* ===== Arrange pages (staff) ===== */
+.wk-arrange-bar {
+  padding: 10px 12px;
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--primary-bg);
+}
+
+.wk-arrange-hint {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.wk-arrange-card {
+  cursor: grab;
+  user-select: none;
+}
+
+.wk-arrange-card:hover {
+  transform: none;
+}
+
+.wk-arrange-card.wk-dragging {
+  opacity: 0.4;
+}
+
+.wk-arrange-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wk-arrange-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wk-arrange-grip {
+  margin-right: auto;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.wk-arrange-tools button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.wk-arrange-tools button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.wk-arrange-tools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

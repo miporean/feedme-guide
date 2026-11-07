@@ -29,6 +29,13 @@ export async function db(env) {
         deleted_by TEXT,
         PRIMARY KEY (kind, id)
       )`),
+      // Page order inside each category, set with "Arrange pages".
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_order (
+        category TEXT PRIMARY KEY,
+        ids TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        updated_by TEXT
+      )`),
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_images (
         id TEXT PRIMARY KEY,
         mime TEXT NOT NULL,
@@ -64,6 +71,14 @@ export function randomId(len = 10) {
   const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
   const bytes = crypto.getRandomValues(new Uint8Array(len));
   return Array.from(bytes, b => alphabet[b % alphabet.length]).join('');
+}
+
+// Page order per category: { "pos-setup": ["id1", "id2", …] }
+export async function getOrder(DB) {
+  const { results } = await DB.prepare('SELECT category, ids FROM wiki_order').all();
+  const order = {};
+  results.forEach(r => { try { order[r.category] = JSON.parse(r.ids); } catch (e) {} });
+  return order;
 }
 
 // Deleted pages and categories.

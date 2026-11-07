@@ -29,6 +29,7 @@
       if (val) url.searchParams.set(key, val);
     });
     window.history.pushState({}, '', url.toString());
+    arrange = null;
     render();
   }
 
@@ -139,14 +140,131 @@
   // Staff-only "Delete category" button for a category page.
   function categoryActions(cat) {
     if (!admin || !cat) return '';
+    if (arrange && arrange.catId === cat.id) {
+      return `
+        <div class="wk-admin-actions wk-arrange-bar">
+          <span class="wk-arrange-hint">⇅ Drag the cards, or use ↑ ↓, then save.</span>
+          <button type="button" class="wk-btn wk-btn-primary" data-arrange-save>✓ Save order</button>
+          <button type="button" class="wk-btn" data-arrange-cancel>Cancel</button>
+        </div>`;
+    }
     return `
         <div class="wk-admin-actions">
+          ${cat.articles.length > 1 ? `<button type="button" class="wk-btn" data-arrange-start="${cat.id}">⇅ Arrange pages</button>` : ''}
           <button type="button" class="wk-btn wk-btn-danger" data-delete-category="${cat.id}">🗑 Delete category</button>
         </div>`;
   }
 
+  // ===== ARRANGE PAGES (staff) =====
+  let arrange = null; // { catId, ids } while staff re-order a category
+
+  function arrangeGrid(cat) {
+    const byId = new Map(cat.articles.map(a => [a.id, a]));
+    const list = arrange.ids.map(id => byId.get(id)).filter(Boolean);
+    return `<div class="ts-grid wk-arranging">${list.map((article, i) => {
+      const color = article.articleColor || cat.color;
+      return `
+            <div class="ts-card wk-arrange-card" draggable="true" data-arrange-id="${article.id}" style="--card-accent: ${color};">
+              <div class="wk-arrange-tools">
+                <span class="wk-arrange-num">${i + 1}</span>
+                <span class="wk-arrange-grip" title="Drag to move">⠿</span>
+                <button type="button" data-move="-1" data-id="${article.id}" title="Move earlier" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" data-move="1" data-id="${article.id}" title="Move later" ${i === list.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+              <div class="ts-card-header">
+                <div class="ts-card-icon" style="background: ${color}15; color: ${color};">${article.articleIcon || cat.icon}</div>
+              </div>
+              <h3 class="ts-card-title">${article.title}${article.draft ? ' <span class="wk-draft-badge">Hidden</span>' : ''}</h3>
+            </div>`;
+    }).join('')}</div>`;
+  }
+
+  function redrawArrange() {
+    const grid = app.querySelector('.ts-grid');
+    const cat = arrange && findCategory(arrange.catId);
+    if (grid && cat) grid.outerHTML = arrangeGrid(cat);
+  }
+
+  function moveArranged(id, toIndex) {
+    const ids = arrange.ids;
+    const from = ids.indexOf(id);
+    if (from < 0) return;
+    ids.splice(from, 1);
+    ids.splice(Math.max(0, Math.min(ids.length, toIndex)), 0, id);
+    redrawArrange();
+  }
+
+  async function saveArrange() {
+    const btn = app.querySelector('[data-arrange-save]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    try {
+      const res = await fetch('/admin/api/order', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category: arrange.catId, ids: arrange.ids })
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Save failed (' + res.status + ')');
+      arrange = null;
+      await reloadCustomPages();
+      render();
+    } catch (e) {
+      alert(e.message);
+      if (btn) { btn.disabled = false; btn.textContent = '✓ Save order'; }
+    }
+  }
+
+  // One set of listeners on the page body; arrange cards are redrawn often.
+  let dragId = null;
+  app.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t || !admin) return;
+    if (t.hasAttribute('data-arrange-start')) {
+      const cat = findCategory(t.getAttribute('data-arrange-start'));
+      if (cat) { arrange = { catId: cat.id, ids: cat.articles.map(a => a.id) }; render(); }
+    } else if (t.hasAttribute('data-arrange-cancel')) {
+      arrange = null;
+      render();
+    } else if (t.hasAttribute('data-arrange-save')) {
+      saveArrange();
+    } else if (t.hasAttribute('data-move') && arrange) {
+      const id = t.getAttribute('data-id');
+      moveArranged(id, arrange.ids.indexOf(id) + Number(t.getAttribute('data-move')));
+    }
+  });
+  app.addEventListener('dragstart', e => {
+    const card = e.target.closest && e.target.closest('.wk-arrange-card');
+    if (!card) return;
+    dragId = card.getAttribute('data-arrange-id');
+    card.classList.add('wk-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', dragId); } catch (err) {}
+  });
+  app.addEventListener('dragover', e => {
+    if (dragId && e.target.closest('.wk-arrange-card')) e.preventDefault();
+  });
+  app.addEventListener('drop', e => {
+    const card = e.target.closest('.wk-arrange-card');
+    if (!dragId || !card || !arrange) return;
+    e.preventDefault();
+    const targetId = card.getAttribute('data-arrange-id');
+    if (targetId !== dragId) {
+      // Drop on the right half of a card (or its lower part) = after it.
+      const r = card.getBoundingClientRect();
+      const after = e.clientX > r.left + r.width / 2;
+      const ids = arrange.ids.filter(id => id !== dragId);
+      moveArranged(dragId, ids.indexOf(targetId) + (after ? 1 : 0));
+    }
+    dragId = null;
+  });
+  app.addEventListener('dragend', () => {
+    dragId = null;
+    app.querySelectorAll('.wk-dragging').forEach(el => el.classList.remove('wk-dragging'));
+  });
+
   // ===== ARTICLE CARD GRID =====
   function articleGrid(cat) {
+    if (admin && arrange && arrange.catId === cat.id) return arrangeGrid(cat);
     const cards = cat.articles.map((article, i) => {
       const color = article.articleColor || cat.color;
       const icon = article.articleIcon || cat.icon;
@@ -842,7 +960,7 @@
   // Rebuild every category: built-in pages, replaced by their edited copy if
   // there is one, then pages created in the editor. Deleted categories (and
   // the pages in them) are left out.
-  function mergePages(pages, hidden, deletedCategories) {
+  function mergePages(pages, hidden, deletedCategories, order) {
     const byId = new Map(pages.map(p => [p.id, p]));
     const hiddenIds = new Set(hidden || []);
     const deletedCats = new Set(deletedCategories || []);
@@ -860,6 +978,16 @@
       const cat = findCategory(page.category);
       if (cat) cat.articles.push(toArticle(page, { builtin: false }));
     });
+    // Order set with "Arrange pages"; pages not in the saved list stay at the end.
+    Object.entries(order || {}).forEach(([catId, ids]) => {
+      const cat = ALL_CATEGORIES.find(c => c.id === catId);
+      if (!cat || !Array.isArray(ids)) return;
+      const pos = new Map(ids.map((id, i) => [id, i]));
+      cat.articles = cat.articles
+        .map((a, i) => [a, pos.has(a.id) ? pos.get(a.id) : 1e6 + i])
+        .sort((x, y) => x[1] - y[1])
+        .map(x => x[0]);
+    });
   }
 
   async function loadCustomPages() {
@@ -875,7 +1003,7 @@
     try {
       data = await getJson(admin ? '/admin/api/pages' : '/api/pages');
     } catch (e) { /* editor storage not set up yet — built-in pages still work */ }
-    mergePages(data.pages || [], data.hidden, data.deletedCategories);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order);
     customLoaded = true;
     renderAdminBar();
     render();
@@ -889,7 +1017,7 @@
 
   async function reloadCustomPages() {
     const data = await getJson('/admin/api/pages');
-    mergePages(data.pages || [], data.hidden, data.deletedCategories);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order);
   }
 
   // ===== MIPOS STAFF TOOLS =====
@@ -926,7 +1054,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=13';
+        s.src = 'js/editor.js?v=14';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

@@ -1,5 +1,5 @@
 // Admin: list all pages (including drafts) and create/update a page.
-import { db, json, handleError, rowToPage, randomId, HttpError, getDeleted } from '../../_lib/db.js';
+import { db, json, handleError, rowToPage, randomId, HttpError, getDeleted, getOrder } from '../../_lib/db.js';
 import { normalizePage, slugify } from '../../_lib/page.js';
 
 // Deleted pages and categories are left out of the wiki and listed in `trash`
@@ -15,7 +15,8 @@ export async function onRequestGet({ env }) {
       pages: results.filter(r => !deleted.pages.has(r.id)).map(rowToPage),
       hidden: [...deleted.pages],
       deletedCategories: deleted.categories,
-      trash: deleted.trash
+      trash: deleted.trash,
+      order: await getOrder(DB)
     });
   } catch (e) {
     return handleError(e);
