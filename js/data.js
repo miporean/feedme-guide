@@ -87,37 +87,30 @@ const SITE_DATA = {
               "subtitle": "One product with options that each have their own price",
               "icon": "🔀",
               "tone": "purple",
+              "text": "Everything is done inside the **product page**. You can link a variant you already have, or create a new one there.",
               "phases": [
                 {
-                  "label": "Part 1",
-                  "title": "Create the variant (only once)",
                   "steps": [
                     {
-                      "title": "Go to Menu → Variant and click \"Add variant\"",
-                      "text": "Open **Variant** on the left menu and click **+ Add variant**. The list shows the variants you already have and how many products use each one.",
+                      "title": "In the product, scroll to \"Variants\" and click \"Add variant\"",
+                      "text": "Open the product (or start a new one with **Add product**), scroll down to **Variants** and click **+ Add variant**.",
                       "images": [
-                        "img/product-guide/pg-04-variant-list.webp"
+                        "img/product-guide/pg-04-variant-add.webp"
                       ]
                     },
                     {
-                      "title": "Enter the variant name and options, then click \"Add\"",
-                      "text": "1. **Variant name**: a name for this set of options, e.g. *Portion*, *Cup size* or *Sugar level*.\n2. **Option values**: type each option in its own box, e.g. *Regular* and *Large*. A new empty box appears after each one. Drag the ☰ handle to change the order.\n3. Click **Add**.",
-                      "note": "You only create a variant once, then reuse it on as many products as you like.",
+                      "title": "Tick an existing variant, or click \"Add new variant\"",
+                      "text": "The **Add variant** window lists the variants you already have.\n\n1. **Already in the list?** Tick it, e.g. *整只 Whole / 半只 Half*.\n2. **Not in the list?** Click **Add new variant** (bottom left) and go to the next step.\n3. Click **Confirm**.",
                       "images": [
-                        "img/product-guide/pg-05-variant-form.webp"
+                        "img/product-guide/pg-05-variant-pick.webp"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "label": "Part 2",
-                  "title": "Add the variant to a product",
-                  "steps": [
+                    },
                     {
-                      "title": "In the product, click \"Add variant\", tick the variant and click \"Confirm\"",
-                      "text": "Open the product (or a new one), scroll to **Variants** and click **+ Add variant**. Tick the variant you want, e.g. *整只 Whole / 半只 Half*, then click **Confirm**.",
+                      "title": "New variant: enter the name and options, then click \"Add\"",
+                      "text": "1. **Variant name**: a name for this set of options, e.g. *Portion*, *Cup size* or *Sugar level*.\n2. **Option values**: type each option in its own box, e.g. *Whole* and *Half*. A new empty box appears after each one. Drag the ☰ handle to change the order.\n3. Click **Add**.\n\nYou go back to the **Add variant** window. Make sure the new variant is ticked, then click **Confirm**.",
+                      "note": "A variant is created once and can be reused. Next time, just tick it in the list for any other product.",
                       "images": [
-                        "img/product-guide/pg-06-variant-pick.webp"
+                        "img/product-guide/pg-06-variant-new.webp"
                       ]
                     },
                     {
