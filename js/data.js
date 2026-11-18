@@ -22,6 +22,269 @@ const SITE_DATA = {
       "description": "Create products, variants, add-on options, menu schedulers and catalogs for your restaurant.",
       "articles": [
         {
+          "id": "product-setup-guide",
+          "title": "Product Setup Guide: Price, Variant, Group & Takeaway",
+          "description": "Create a product in the FeedMe Portal, set its price, add variants (e.g. Whole / Half), add-on groups and a takeaway charge, then edit and publish it.",
+          "tags": [
+            "menu",
+            "product",
+            "price",
+            "variant",
+            "group",
+            "add-on",
+            "takeaway",
+            "edit"
+          ],
+          "icon": "🏷️",
+          "intro": "**Example used in this guide:** a **Roasted Chicken** sold as **Whole** or **Half**, with a **Chilli Level** add-on and a **RM1.00 takeaway** charge.\n\nEverything is done in the **FeedMe Portal → Menu**. After you finish, remember to **Publish** (last section) so the POS gets the new menu.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Create a New Product",
+              "subtitle": "Name, code, photo, category and price",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Products and click \"Add product\"",
+                      "text": "In the FeedMe Portal, open **Products** on the left menu, then click the orange **+ Add product** button at the top right.",
+                      "images": [
+                        "img/product-guide/pg-01-products.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the product details",
+                      "text": "1. **Product code** (optional): your own short code, e.g. `R08`. The Portal warns you if the code is already used by another item.\n2. **Product name** (required): the name shown on the POS and receipt, e.g. *Roasted Chicken*.\n3. **Description** (optional): a short description of the item.\n4. **Product image**: click **Add file** or drag a photo into the box. Click the crop icon on the photo to crop or zoom it.\n5. **Categories**: choose **Sell as product with add on** for a normal menu item, then pick its category, e.g. *Roasted Delight*.",
+                      "note": "Choose **Sell as add-on only** when the item is only an option inside a group (e.g. *Extra Pedas* for a chilli level group). It will not show as a menu item on its own.",
+                      "images": [
+                        "img/product-guide/pg-02-detail.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the price, then click \"Add\" to save",
+                      "text": "Scroll down to **Price**:\n\n1. **Selling price**: the normal price, e.g. **RM30.00**.\n2. **SST**: choose the tax for this product (used only if SST is set in your restaurant profile).\n3. **Member Selling Price** (optional): a different price for each member tier.\n\nClick **Add** at the top right to save the product. See **Price Settings** below for the other price options.",
+                      "images": [
+                        "img/product-guide/pg-03-price.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Price Settings",
+              "subtitle": "What each price option in the product does",
+              "icon": "💲",
+              "tone": "blue",
+              "text": "All of these are in the **Price** part of the product page.\n\n| Setting | What it does |\n|---|---|\n| **Selling price** | The normal price of the product. |\n| **SST** | The tax for this product. Only applies if SST is set in the restaurant profile. |\n| **Member Selling Price** | Click **Configure member price** to set a different price for each member tier. |\n| **Price group** | Click **Add price group** to set different prices for different catalogs. |\n| **Open price** | Staff can change the price at the POS without asking for permission. Useful for items with a changing price. |\n| **Sell by unit** | Sell by weight, length or another unit. |\n| **Track costing** | Track the cost of this product. |\n| **Has a minimum price after apply discount** | Stops discounts from bringing the price below a minimum. |\n\n> **Different price for each size or option?** Use a variant. Each variant option can have its own price (see **Add Variants**).\n\n> **Takeaway charge?** This is set separately (see **Set the Takeaway Price**)."
+            },
+            {
+              "style": "accordion",
+              "title": "Add Variants (e.g. Whole / Half)",
+              "subtitle": "One product with options that each have their own price",
+              "icon": "🔀",
+              "tone": "purple",
+              "phases": [
+                {
+                  "label": "Part 1",
+                  "title": "Create the variant (only once)",
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Variant and click \"Add variant\"",
+                      "text": "Open **Variant** on the left menu and click **+ Add variant**. The list shows the variants you already have and how many products use each one.",
+                      "images": [
+                        "img/product-guide/pg-04-variant-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the variant name and options, then click \"Add\"",
+                      "text": "1. **Variant name**: a name for this set of options, e.g. *Portion*, *Cup size* or *Sugar level*.\n2. **Option values**: type each option in its own box, e.g. *Regular* and *Large*. A new empty box appears after each one. Drag the ☰ handle to change the order.\n3. Click **Add**.",
+                      "note": "You only create a variant once, then reuse it on as many products as you like.",
+                      "images": [
+                        "img/product-guide/pg-05-variant-form.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 2",
+                  "title": "Add the variant to a product",
+                  "steps": [
+                    {
+                      "title": "In the product, click \"Add variant\", tick the variant and click \"Confirm\"",
+                      "text": "Open the product (or a new one), scroll to **Variants** and click **+ Add variant**. Tick the variant you want, e.g. *整只 Whole / 半只 Half*, then click **Confirm**.",
+                      "images": [
+                        "img/product-guide/pg-06-variant-pick.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the price for each option, then save",
+                      "text": "Each option gets its own row. Type the price for each option, e.g. **Whole RM55.00**.\n\nIf you leave an option's price empty, it uses the product's selling price (shown in grey, e.g. *RM30.00* for Half).\n\nClick **Add** (new product) or **Update** (existing product) to save.",
+                      "images": [
+                        "img/product-guide/pg-07-variant-price.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Add a Group (Add-on / Combo Choices)",
+              "subtitle": "Let customers choose add-ons, e.g. chilli level, sides or set-meal items",
+              "icon": "🧩",
+              "tone": "green",
+              "phases": [
+                {
+                  "label": "Part 1",
+                  "title": "Create the group",
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Group and click \"Add group\"",
+                      "text": "Open **Group** on the left menu and click **+ Add group**.",
+                      "images": [
+                        "img/product-guide/pg-08-group-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the group name and how many choices are allowed",
+                      "text": "1. **Group name**: e.g. *Chilli Level*.\n2. **Min. select / Max. select**: how many options the customer must and can choose. *Min 1, Max 1* = choose exactly one. *Min 0* = optional.",
+                      "note": "Turn on **Stackable** if the customer can pick the same option more than once (e.g. 2× extra egg)."
+                    },
+                    {
+                      "title": "Click \"Link products\", tick the options and click \"Confirm\"",
+                      "text": "Click **Link products** and tick the items customers can choose, e.g. *Biasa*, *Pedas* and *Extra Pedas*. Then click **Confirm**.\n\nAdd-on options are products created with **Sell as add-on only**. They are listed under **Addon**. You can also link normal menu items, e.g. drinks for a set meal.",
+                      "images": [
+                        "img/product-guide/pg-10-link-products.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the add-on price for each option, then click \"Add\"",
+                      "text": "Each linked option has its own **Price (RM)** in this group. Leave **0.00** for free options, or enter an extra charge, e.g. *Extra Pedas* **RM1.00**.\n\nTick **Default** to pre-select an option when ordering. Then click **Add** to create the group.",
+                      "images": [
+                        "img/product-guide/pg-09-group-form.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 2",
+                  "title": "Add the group to a product",
+                  "steps": [
+                    {
+                      "title": "In the product, click \"Add group\", tick the group and click \"Confirm\"",
+                      "text": "Open the product, scroll to **Groups** and click **+ Add group**. Tick the group, e.g. *Kepedasan Sambal*, then click **Confirm**.",
+                      "images": [
+                        "img/product-guide/pg-11-group-pick.webp"
+                      ]
+                    },
+                    {
+                      "title": "Check the group is listed, then save",
+                      "text": "The group and its options now show under **Groups**. Click the pencil to adjust it or the bin to remove it from this product.\n\nClick **Add** (new product) or **Update** (existing product) to save.",
+                      "images": [
+                        "img/product-guide/pg-12-group-added.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Set the Takeaway Price",
+              "subtitle": "Add a takeaway charge, e.g. RM1.00 for packaging",
+              "icon": "🥡",
+              "tone": "amber",
+              "phases": [
+                {
+                  "label": "Part 1",
+                  "title": "Create the takeaway charge",
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Takeaway and click \"Add takeaway\"",
+                      "text": "Open **Takeaway** on the left menu and click **+ Add takeaway**. The list shows your takeaway charges, their price and how many products use them.",
+                      "images": [
+                        "img/product-guide/pg-13-takeaway-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the name and price, link the products, then click \"Add\"",
+                      "text": "1. **Takeaway title**: e.g. *Takeaway Box*.\n2. **Price**: the takeaway charge, e.g. **RM1.00**.\n3. **Link product**: tick the products that get this charge (tick a category name to select all its products), then **Confirm**.\n4. Click **Add**.",
+                      "note": "Enter the **Takeaway title** first. The Portal will not let you link products until the title is filled in.",
+                      "images": [
+                        "img/product-guide/pg-14-takeaway-form.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 2",
+                  "title": "Or choose the takeaway charge inside a product",
+                  "steps": [
+                    {
+                      "title": "In the product, choose the charge under \"Takeaway\"",
+                      "text": "Scroll to **Takeaway** in the product. Pick the charge, e.g. *TakeAway*, for the product and for each variant option. Choose **No preset takeaway** for no charge.\n\nKeep **App** ticked to allow takeaway for App ordering. Then click **Add** / **Update** to save.",
+                      "images": [
+                        "img/product-guide/pg-15-takeaway-in-product.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Edit a Product",
+              "subtitle": "Change the name, price, photo, variants, groups or takeaway",
+              "icon": "✏️",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Search for the product and click it",
+                      "text": "Go to **Menu → Products**. Type the product name or code in **Search products**, e.g. `R03B`, then click the product row.",
+                      "images": [
+                        "img/product-guide/pg-16-search.webp"
+                      ]
+                    },
+                    {
+                      "title": "Make your changes and click \"Update\"",
+                      "text": "The **Update product** page has the same parts as **Add product**. Change what you need, e.g. the selling price to **RM32.00**, then click **Update** at the top right.\n\nClick **Cancel** to leave without saving.",
+                      "images": [
+                        "img/product-guide/pg-17-update.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Send your changes to the POS and ordering apps",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "create-new-product",
           "title": "How to Create New Product",
           "description": "Learn how to add a new product to your restaurant menu in the FeedMe Portal.",
