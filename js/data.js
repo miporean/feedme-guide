@@ -1204,6 +1204,452 @@ const SITE_DATA = {
       ]
     },
     {
+      "id": "inventory",
+      "section": "portal",
+      "name": "Inventory",
+      "icon": "📦",
+      "color": "#16A34A",
+      "bgColor": "#DCFCE7",
+      "description": "Track ingredient stock: units, ingredients, recipes, purchases, stock adjustments and stock history.",
+      "articles": [
+        {
+          "id": "inventory-setup-guide",
+          "title": "Inventory Guide: Ingredients, Recipes, Purchases & Stock",
+          "description": "Set up FeedMe Inventory from start to finish: units, ingredients, recipes, linking them to menu items, publishing, suppliers, purchase orders, stock adjustments and stock history.",
+          "tags": [
+            "inventory",
+            "stock",
+            "ingredient",
+            "recipe",
+            "unit",
+            "purchase",
+            "supplier",
+            "wastage",
+            "stock adjustment",
+            "publish"
+          ],
+          "icon": "📦",
+          "intro": "**What Inventory does:** you list the ingredients you buy and say how much of each one a menu item uses. FeedMe then deducts the stock every time that item is sold on the POS.\n\n**Example used in this guide:** a **Whole Chicken** ingredient, bought by the **kg** from **ABC Poultry Sdn Bhd**. One **Roasted Chicken (Half)** uses **750 g** of it.\n\nEverything is in the **FeedMe Portal → Inventory**. The first time, follow the sections in order: **Unit → Ingredient → Recipe → Link to menu → Publish → Supplier → Purchase → Stock**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open Inventory",
+              "subtitle": "Where to find it and what each menu does",
+              "icon": "📦",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click the app menu at the top left and choose \"Inventory\"",
+                      "text": "In the FeedMe Portal, click the **⋮⋮⋮** button at the top left (it shows the name of the app you are in, e.g. *Report*). Then click **Inventory**.",
+                      "images": [
+                        "img/inventory-guide/inv-01-open.webp"
+                      ]
+                    },
+                    {
+                      "title": "Know the menus on the left",
+                      "text": "| Menu | What it is for |\n|---|---|\n| **Stock → Stock Balance** | The current stock of every ingredient at each outlet. Adjust stock and see its history here. |\n| **Closing → Closing history** | Past stock counts (closings) and the automatic daily stock snapshots. |\n| **Ingredient** | The things you buy and count, e.g. *Whole Chicken*, *Takeaway Box*. |\n| **Recipe** | A saved list of ingredients you can reuse, e.g. one half-chicken portion. |\n| **Unit** | Units of measure (kg, g, pcs…) and how they convert. |\n| **Order → Purchase/Transfer in** | Buy stock from a supplier, or request stock from another outlet or warehouse. |\n| **Order → Transfer out** | Stock that other outlets have requested from this outlet. |\n| **Supplier / Warehouse** | Your suppliers and your central warehouses. |\n| **Publish** | Send your inventory changes to your outlets (POS and Inventory app). |",
+                      "note": "Menus with a **Premium** tag (Wastage template, Unit Cost History, Closing template, Closing draft and Order → Template) need the Premium plan. See **Premium Features** at the bottom of this page."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Create a Unit",
+              "subtitle": "The unit you count stock in, e.g. kg, and smaller units like g",
+              "icon": "📏",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Unit and click \"Add unit\"",
+                      "text": "Open **Unit** on the left menu and click **+ Add unit** at the top right. The list shows the units you already have.",
+                      "images": [
+                        "img/inventory-guide/inv-02-unit-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the unit, add a measurement, then click \"Add\"",
+                      "text": "1. **Name** and **Symbol** (required): the main unit you count stock in, e.g. *Kilogram* / *kg*.\n2. **Precision**: how many decimal places to show, e.g. **3** shows *19.500 kg*.\n3. Click **+ Add measurement** to add another unit for the same item, with its **Conversion**: *1 measurement unit = ? main units*. Example: *Gram* / *g* with Conversion **0.001** (the Portal shows *1 Gram is equal to 0.001 kg*).\n4. Click **Add**.",
+                      "note": "Measurements let you buy in one unit and use another, e.g. buy chicken by the **kg** but use **750 g** per plate. Another example: main unit *Bottle*, measurement *Carton* with Conversion **24** (1 carton = 24 bottles).",
+                      "images": [
+                        "img/inventory-guide/inv-03-unit-form.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Add Ingredients",
+              "subtitle": "Everything you buy and want to track",
+              "icon": "🧺",
+              "tone": "green",
+              "phases": [
+                {
+                  "label": "Option A",
+                  "title": "Add one ingredient at a time",
+                  "steps": [
+                    {
+                      "title": "Go to Ingredient and click \"Add ingredient\"",
+                      "text": "Open **Ingredient** on the left menu and click **+ Add ingredient**.",
+                      "images": [
+                        "img/inventory-guide/inv-04-ingredient-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the ingredient, then click \"Add\"",
+                      "text": "1. **Code** and **Name** (required): e.g. `ING001` / *Whole Chicken*.\n2. **Unit**: the unit you count this ingredient in. The list shows each unit with its measurements under it. Type in the search box to find it, e.g. *Kilogram (kg)*.\n3. **Valuation method**: *Weighted average (WAVG)*. The cost is averaged over your purchases.\n4. **Price per unit**: what one unit costs you, e.g. **RM 12 / kg**. Purchase orders use this to calculate the total.\n5. **Alert threshold** (BETA): sets the colour of **Days remaining** on the Stock Balance page. By default it turns **red** at 6 days or less, **amber** at 14 days or less, and **green** above that.\n6. Click **Add**.",
+                      "note": "Turn on **Convertible** only if this ingredient is made from other recipes or ingredients (e.g. a sauce you prepare yourself).",
+                      "images": [
+                        "img/inventory-guide/inv-05-ingredient-form.webp"
+                      ]
+                    },
+                    {
+                      "title": "Edit an ingredient later",
+                      "text": "Click the ingredient in the list to open it. You can change its details and click **Save**. The edit page also has:\n\n- **Inactive**: turn on to stop the ingredient from being picked in purchase or transfer orders.\n- **Binded items**: shows which recipes and menu items use this ingredient, and how much."
+                    }
+                  ]
+                },
+                {
+                  "label": "Option B",
+                  "title": "Import many ingredients from Excel",
+                  "steps": [
+                    {
+                      "title": "Click \"Import\", download the template, fill it in and upload it",
+                      "text": "1. On the **Ingredient** page, click **Import**.\n2. Click **Download template** and fill in your ingredients in Excel.\n3. Click **Select file** and choose the filled file (**.xlsx** only).\n4. Click **Import**.",
+                      "note": "Click **Export** on the Ingredient page to download your current ingredient list, e.g. to check it or as a starting point.",
+                      "images": [
+                        "img/inventory-guide/inv-06-ingredient-import.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Create a Recipe (Optional)",
+              "subtitle": "A saved list of ingredients you can reuse on many menu items",
+              "icon": "📋",
+              "tone": "amber",
+              "text": "A recipe is a portion you use again and again, e.g. *Half Roasted Chicken = 750 g Whole Chicken*. Link the recipe to every menu item that uses it. If you change the recipe later, all those menu items follow.\n\nIf a menu item uses its own ingredients only, you can skip this step and link the ingredients straight to the menu item (Step 4).",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Recipe and click \"Add recipe\"",
+                      "text": "Open **Recipe** on the left menu and click **+ Add recipe**.",
+                      "images": [
+                        "img/inventory-guide/inv-07-recipe-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name the recipe, click \"Link ingredient\" and tick the ingredients",
+                      "text": "Type the **Recipe** name, e.g. *Half Roasted Chicken*. Click **Link ingredient**, search for the ingredient, tick it and click **Confirm**.\n\nUse **Link recipe** if this recipe includes another recipe.",
+                      "images": [
+                        "img/inventory-guide/inv-08-recipe-pick.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the unit, type the amount, then click \"Add\"",
+                      "text": "For each ingredient, **first choose the unit** (e.g. **g**), **then type the amount** (e.g. **750**). The Portal shows the amount in the main unit under the box (*= 0.75 kg*).\n\nClick **Add** to save the recipe.",
+                      "note": "Always choose the unit before typing the amount. If you type **750** while the unit is **kg** and then change to **g**, the Portal converts it to **750000 g**.",
+                      "images": [
+                        "img/inventory-guide/inv-09-recipe-form.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Link Ingredients to a Menu Item",
+              "subtitle": "Tell FeedMe what to deduct when the item is sold",
+              "icon": "🔗",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the product in Menu → Products and find \"Inventory\"",
+                      "text": "Switch to the **Menu** app (top-left app menu), open **Products** and click the product, e.g. *Roasted Chicken (Half)*. Scroll down to **Inventory** and click the **pencil** on the product row.",
+                      "note": "**Product threshold for online orders** (just below Inventory): when the stock for this item reaches this number or less, you are asked to remove it from online ordering.",
+                      "images": [
+                        "img/inventory-guide/inv-10-product-inventory.webp"
+                      ]
+                    },
+                    {
+                      "title": "Link a recipe or ingredients, then click \"Add\"",
+                      "text": "1. Click **Link recipe**, tick the recipe (e.g. *Half Roasted Chicken*) and click **Confirm**.\n2. Set how many portions of the recipe one item uses, e.g. **1**.\n3. Or click **Link ingredient** to add ingredients directly, each with its own amount and unit.\n4. Click **Add**.",
+                      "images": [
+                        "img/inventory-guide/inv-11-product-link.webp"
+                      ]
+                    },
+                    {
+                      "title": "Click \"Update\", then publish the menu",
+                      "text": "Click **Update** at the top right of the product page to save it. Then go to **Menu → Publish** and publish the menu so the POS gets the change."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 5: Publish Inventory to Your Outlets",
+              "subtitle": "Saved changes do not reach your outlets until you publish",
+              "icon": "🚀",
+              "tone": "red",
+              "text": "! Since **20 Nov 2026**, saving ingredients, recipes or units **no longer sends them to your outlets automatically**. You must publish them.\n\nUntil you publish to an outlet, new ingredients cannot be added to that outlet's purchase or transfer orders, and the outlet keeps the old version of your ingredients and recipes.",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Publish and publish the outlets that are \"Outdated\"",
+                      "text": "Open **Publish** on the left menu and stay on the **Inventory** tab. Each outlet (and warehouse) shows a **Status**:\n\n- **Up to date**: the outlet has your latest changes.\n- **Outdated**: there are changes it has not received yet.\n\nClick the **publish** icon on an outlet's row, or **Publish to all locations** at the top right. The number on **Publish** in the left menu shows how many locations are outdated.",
+                      "images": [
+                        "img/inventory-guide/inv-12-publish.webp"
+                      ]
+                    },
+                    {
+                      "title": "Check the location and click \"Publish\"",
+                      "text": "The Portal shows the locations you are publishing to. Click **Publish**. The outlet's status changes to **Up to date**, and **Last change** shows who published it and when.\n\nClick the **history** icon on a row to see past publishes for that outlet.",
+                      "note": "**Closing Template** and **Wastage Template** (Premium) are published separately on their own tabs. After publishing, **publish your menu or restart the POS** so the changes show on the POS.",
+                      "images": [
+                        "img/inventory-guide/inv-12b-publish-confirm.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 6: Add Suppliers and Warehouses",
+              "subtitle": "Who you buy from, and where you keep central stock",
+              "icon": "🚚",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Supplier and click \"Add supplier\"",
+                      "text": "Open **Supplier** on the left menu and click **+ Add supplier**.",
+                      "images": [
+                        "img/inventory-guide/inv-13-supplier-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the supplier's details and click \"Add\"",
+                      "text": "1. **Company name** and **Registration no.** (required).\n2. **Address**: Line 1, City, Postal code, State and Country are required.\n3. **Contact**: the person in charge (**PIC**) and their **Phone number** are required. Email is optional.\n4. Click **Add**.",
+                      "note": "**Supply items** (Premium, BETA) lets you set this supplier's own price for each ingredient. It replaces the ingredient's price per unit on purchase orders from this supplier.",
+                      "images": [
+                        "img/inventory-guide/inv-14-supplier-form.webp"
+                      ]
+                    },
+                    {
+                      "title": "Warehouses (if you have a central store)",
+                      "text": "Open **Warehouse** and click **+ Add warehouse**. The form is like the supplier form (company name, registration no., address and phone number).\n\nA warehouse holds stock like an outlet. It is listed on the **Publish** page, and outlets can request stock from it (see **Request Stock from Another Outlet or Warehouse**)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 7: Buy Stock with a Purchase Order",
+              "subtitle": "Create, confirm and close a purchase from a supplier",
+              "icon": "🛒",
+              "tone": "green",
+              "phases": [
+                {
+                  "label": "Part 1",
+                  "title": "Create the purchase order",
+                  "steps": [
+                    {
+                      "title": "Go to Order → Purchase/Transfer in and click \"Create transfer\"",
+                      "text": "Open **Order → Purchase/Transfer in** on the left menu. Check the outlet at the top left is the one receiving the stock, then click **+ Create transfer**.",
+                      "images": [
+                        "img/inventory-guide/inv-15-purchase-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the supplier, add the items and click \"Save\"",
+                      "text": "1. **Type**: *Purchase*.\n2. **Purchase from**: the supplier, e.g. *ABC Poultry Sdn Bhd*.\n3. **Reference** (optional): the supplier's invoice or DO number, e.g. `INV-1001`. **Remark** is optional too.\n4. Click **+ Add Item**, tick the ingredients and click **Confirm**.\n5. For each item, type the **Amount** and choose its unit, e.g. **20 kg**. **Total (RM)** is worked out from the ingredient's price per unit (20 × RM12 = **RM240.00**). Click the pencil to change it.\n6. Click **Save**. The order is saved as a **Draft**.",
+                      "note": "**Stock balance** (switch above the items) shows how much stock the outlet has now. **Forecast stock** (BETA) suggests what to order: enter the number of days to cover and click **Generate**. It replaces the items you have already added.",
+                      "images": [
+                        "img/inventory-guide/inv-16-purchase-form.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 2",
+                  "title": "Confirm the order",
+                  "steps": [
+                    {
+                      "title": "Open the draft and click \"Confirm draft\"",
+                      "text": "Click the order in the list to open **Order details**. Check the supplier, items and total, then click **Confirm draft**.\n\nItems show *received / ordered*, e.g. **0/20 kg** before anything arrives.",
+                      "note": "Click **Cancel draft** if you do not need the order any more.",
+                      "images": [
+                        "img/inventory-guide/inv-17-purchase-draft.webp"
+                      ]
+                    },
+                    {
+                      "title": "Click \"Confirm draft\" again to confirm",
+                      "text": "The order **cannot be changed after you confirm it**. Click **Confirm draft**. The status changes to **Receiving**.",
+                      "images": [
+                        "img/inventory-guide/inv-18-purchase-confirm.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 3",
+                  "title": "Receive the goods and close the order",
+                  "steps": [
+                    {
+                      "title": "The outlet receives the delivery",
+                      "text": "While the order is **Receiving**, the quantity that actually arrives is recorded when the delivery is received at the outlet. There is no box to type the received quantity on this Portal page. Deliveries recorded for the order are listed on its **Delivery history** tab.\n\nUse the **⋮** menu on the order row to see **Details** or **Print** the order.",
+                      "images": [
+                        "img/inventory-guide/inv-19-purchase-receiving.webp"
+                      ]
+                    },
+                    {
+                      "title": "Click \"Mark completed\" to close the order",
+                      "text": "When nothing more will arrive, click **Mark completed**, then **Mark received**. The order changes to **Completed** and can no longer be changed.",
+                      "note": "**Mark completed does not add stock.** It only closes the order. Only quantities recorded as received are added. If goods arrived but were not received, add them with a **Stock adjustment** (type *Purchase*) instead.",
+                      "images": [
+                        "img/inventory-guide/inv-20-purchase-mark-received.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Request Stock from Another Outlet or Warehouse",
+              "subtitle": "Move stock between your own locations",
+              "icon": "🔁",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Create a transfer with Type \"Transfer\"",
+                      "text": "In **Order → Purchase/Transfer in**, click **+ Create transfer** and choose:\n\n1. **Type**: *Transfer*.\n2. **Transfer from**: the outlet or warehouse that will send the stock.\n3. Click **+ Add Item**, add the items and amounts, then click **Save**.\n\nThe sending location sees the request on its **Order → Transfer out** page.",
+                      "images": [
+                        "img/inventory-guide/inv-26-transfer-request.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check Stock Balance and History",
+              "subtitle": "How much you have, how long it will last, and what changed",
+              "icon": "📊",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Stock → Stock Balance",
+                      "text": "1. **Location**: choose the outlet or warehouse to view.\n2. **Balance**: the current stock. Click it to see the same stock in the other units, e.g. *19.5 kg = 19500 g*.\n3. **Days remaining** (BETA): about how many days the stock will last, coloured by the ingredient's alert threshold. It shows *No data* until the item has usage.\n4. **Stock adjustment**: add or remove stock (see the next section).\n5. **Refresh Balance**: recalculates the balances, e.g. after a backdated adjustment.\n6. **⋮ → History**: see every stock movement for the ingredient.",
+                      "note": "Use **Export** to download the stock list, and **Refresh** to reload the page.",
+                      "images": [
+                        "img/inventory-guide/inv-23-stock-balance.webp"
+                      ]
+                    },
+                    {
+                      "title": "Read the ingredient's history",
+                      "text": "Choose the **date range** at the top. The **Stock summary** shows:\n\n- **Stock in**: purchases, receives, extra and returns.\n- **Stock out**: sales, requests, usage, wastage, lost, damage and theft.\n- **Other**: closings and conversions.\n- **Balances**: the balance at the first and last adjustment, and at the last closing.\n\nScroll down for each day's movements. **Costing** needs the Premium plan.",
+                      "images": [
+                        "img/inventory-guide/inv-24-stock-history.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Adjust Stock (Opening Stock, Wastage, Damage)",
+              "subtitle": "Add or remove stock without a purchase order",
+              "icon": "⚖️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Stock adjustment\" and add the items",
+                      "text": "On **Stock → Stock Balance**, choose the location and click **Stock adjustment**.\n\n1. **Remark** (optional): why you are adjusting, e.g. *Opening stock count*.\n2. Click **+** next to **Adjusted items**, tick the ingredients and click **Confirm**.\n3. **Type**: the reason for each item (see the table below).\n4. **Amount** and **Unit**: e.g. **20 kg**.\n5. **Stock after adjustment** shows the new balance before you save.\n6. Click **Confirm**.\n\n| Type | Effect on stock |\n|---|---|\n| **Purchase**, **Extra** | Adds stock (e.g. opening stock, goods found) |\n| **Wastage**, **Damage**, **Lose**, **Theft** | Removes stock |",
+                      "images": [
+                        "img/inventory-guide/inv-21-stock-adjust.webp"
+                      ]
+                    },
+                    {
+                      "title": "Example: record wastage",
+                      "text": "Choose **Type** *Wastage* and enter the amount, e.g. **0.5 kg**. **Stock after adjustment** shows the lower balance in red (*20 kg → 19.5 kg*). Click **Confirm**.",
+                      "note": "Turn on **Backdate adjustment** to record the change at a past date and time. The live balance does not update straight away. Click **Refresh Balance** to recalculate it.",
+                      "images": [
+                        "img/inventory-guide/inv-22-stock-wastage.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Closing History and Daily Snapshots",
+              "subtitle": "Past stock counts and end-of-day balances",
+              "icon": "🗓️",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Closing → Closing history",
+                      "text": "- **Closings**: stock counts (closings) done for the outlet, with the date, time and where they were created from. Shows the last 30.\n- **Snapshots**: the stock balance saved automatically at the end of each day (11:59:59 PM). Shows the last 30, based on adjustments from the last 60 days.\n\nClick a row to see the balance of each ingredient at that time. Some columns need the Premium plan.",
+                      "images": [
+                        "img/inventory-guide/inv-25-closing-history.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Premium Features",
+              "subtitle": "Menus that need the Premium plan",
+              "icon": "⭐",
+              "tone": "purple",
+              "text": "These menus show an **Upgrade to premium plan** message on the basic plan. Click **Compare plans** in that message to see the plans.\n\n| Feature | What it does |\n|---|---|\n| **Stock → Wastage template** | Create reusable wastage-adjustment templates. |\n| **Stock → Unit Cost History** | Review unit-cost history and costing changes. |\n| **Closing → Closing template** | Set up reusable stock-closing templates. |\n| **Closing → Closing draft** | Prepare and continue draft stock closings. |\n| **Order → Template** | Create reusable purchase-order and transfer templates. |\n| **Supplier → Supply items** | Set a supplier's own price for each ingredient. |\n| **Stock history → Costing** | See costing in an ingredient's history. |"
+            },
+            {
+              "style": "accordion",
+              "title": "Common Problems",
+              "subtitle": "Quick fixes",
+              "icon": "🔧",
+              "tone": "red",
+              "text": "| Problem | What to do |\n|---|---|\n| A new ingredient is missing when you click **Add Item** in a purchase or transfer order | Publish inventory to that outlet (**Step 5**). |\n| Stock does not go down when the item is sold | Check the product's **Inventory** link (**Step 4**), click **Update**, publish the menu, publish inventory (**Step 5**), then restart the POS. |\n| A recipe amount is 1000 times too big (e.g. 750000 g) | Open the recipe, choose the unit first, then type the amount again, and save. |\n| I marked a purchase order completed but the stock did not go up | **Mark completed** only closes the order. Add the stock with a **Stock adjustment**, type *Purchase*. |\n| **Days remaining** shows *No data* | It needs usage history for the item. It is a BETA feature. |\n| **Settings** says *Please contact an administrator* | Ask your account administrator or FeedMe support to change inventory settings. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pos-setup",
       "section": "pos",
       "name": "POS Guides",

@@ -319,7 +319,7 @@
         icon: '🖥️',
         color: '#FF6B35',
         bgColor: '#FFF0EB',
-        description: 'Menu setup, promotions, operations, and HR management guides.',
+        description: 'Menu setup, inventory, promotions, operations, and HR management guides.',
         count: portalArticleCount
       },
       {
@@ -1054,7 +1054,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=14';
+        s.src = 'js/editor.js?v=15';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
