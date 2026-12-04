@@ -132,6 +132,24 @@ const SITE_DATA = {
               "phases": [
                 {
                   "label": "Part 1",
+                  "title": "Create the options customers can tick (once)",
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Products and click \"Add product\"",
+                      "text": "Each option in a group is its own small product, e.g. the chilli levels *Biasa*, *Pedas* and *Extra Pedas*. Open **Products** and click **+ Add product**, the same as for a normal product."
+                    },
+                    {
+                      "title": "Enter the option name, choose \"Sell as add-on only\", then click \"Add\"",
+                      "text": "1. **Option name**: e.g. *Kurang Pedas*. The Product code can stay empty.\n2. Under **Categories**, choose **Sell as add-on only**. The item is then listed under **Addon** and does not show as a menu item on its own.\n3. Click **Add**.\n\nLeave the **Selling price** at **RM0.00**. The extra charge for an option is set inside the group (Part 2).",
+                      "note": "Repeat for every option, e.g. *Biasa*, *Pedas*, *Extra Pedas*. Then create the group and tick them.",
+                      "images": [
+                        "img/product-guide/pg-19-addon-product.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Part 2",
                   "title": "Create the group",
                   "steps": [
                     {
@@ -148,7 +166,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Click \"Link products\", tick the options and click \"Confirm\"",
-                      "text": "Click **Link products** and tick the items customers can choose, e.g. *Biasa*, *Pedas* and *Extra Pedas*. Then click **Confirm**.\n\nAdd-on options are products created with **Sell as add-on only**. They are listed under **Addon**. You can also link normal menu items, e.g. drinks for a set meal.",
+                      "text": "Click **Link products** and tick the items customers can choose, e.g. *Biasa*, *Pedas* and *Extra Pedas*. Then click **Confirm**.\n\nThe options you made in **Part 1** are listed under **Addon**. You can also link normal menu items, e.g. drinks for a set meal.",
                       "images": [
                         "img/product-guide/pg-10-link-products.webp"
                       ]
@@ -163,7 +181,7 @@ const SITE_DATA = {
                   ]
                 },
                 {
-                  "label": "Part 2",
+                  "label": "Part 3",
                   "title": "Add the group to a product",
                   "steps": [
                     {
@@ -295,38 +313,171 @@ const SITE_DATA = {
         {
           "id": "edit-product-guide",
           "title": "Edit a Product",
-          "description": "Change a product's name, price, photo, variants, groups or takeaway in the FeedMe Portal, then publish the change to the POS.",
+          "description": "Change a product's code, name, description, photo, category, price and other settings in the FeedMe Portal, then publish the change to the POS.",
           "tags": [
             "menu",
             "product",
             "edit",
             "update",
-            "price"
+            "price",
+            "image",
+            "category"
           ],
           "icon": "✏️",
-          "intro": "**Example used in this guide:** change the price of **R03B Roasted Chicken (Half)** from RM30.00 to **RM32.00**.\n\nWhen you finish, **Publish** (last section) so the POS shows the change.",
+          "intro": "**Example used in this guide:** the product **R03B Roasted Chicken (Half)**.\n\nOpen the product, change what you need in any part below, click **Update** to save, then **Publish** (last section) so the POS gets the change.",
           "sections": [
             {
               "style": "accordion",
-              "title": "Find the Product and Update It",
-              "subtitle": "Change the name, price, photo, variants, groups or takeaway",
-              "icon": "✏️",
+              "title": "Find the Product",
+              "subtitle": "Search by name or code and open it",
+              "icon": "🔍",
               "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
                       "title": "Search for the product and click it",
-                      "text": "Go to **Menu → Products**. Type the product name or code in **Search products**, e.g. `R03B`, then click the product row.",
+                      "text": "Go to **Menu → Products**. Type the product name or code in **Search products**, e.g. `R03B`, then click the product row.\n\nThe **Update product** page opens. It has the same parts as **Add product**.",
                       "images": [
                         "img/product-guide/pg-16-search.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change the Code, Name & Description",
+              "subtitle": "Product detail at the top of the page",
+              "icon": "✏️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Make your changes and click \"Update\"",
-                      "text": "The **Update product** page has the same parts as **Add product**. Change what you need, e.g. the selling price to **RM32.00**, then click **Update** at the top right.\n\nClick **Cancel** to leave without saving.",
+                      "title": "Edit the product details",
+                      "text": "1. **Product code**: your own short code, e.g. `R03B`. The Portal warns you if another item already uses the code.\n2. **Product name**: the name shown on the POS, receipt and ordering apps.\n3. **Internal name** (optional): an extra name for your own team.\n4. **Description** (optional): a short description of the item.",
+                      "note": "Click the **文A** button inside the name or description box to add the text in other languages.",
+                      "images": [
+                        "img/product-guide/pe-01-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change the Product Photo",
+              "subtitle": "Add, replace, crop or remove the photo",
+              "icon": "🖼️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add, crop or remove a photo",
+                      "text": "1. **Add a new photo**: click **Add file** or drag a photo into the box.\n2. **Remove photo**: click the **✕** on the photo.\n3. **Crop / zoom**: click the crop icon on the photo.\n\n**To replace a photo:** add the new photo first, then remove the old one with **✕**.",
+                      "note": "If there are several photos, the one marked **Cover** is the main photo. Click a photo to choose it as the cover.",
+                      "images": [
+                        "img/product-guide/pe-02-image.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change the Category",
+              "subtitle": "Move the product to another category or make it an add-on",
+              "icon": "🗂️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Change the category settings",
+                      "text": "1. **Category**: choose a category from the list to add it. Click the **✕** on a category to remove it.\n2. **Sell as add-on only**: the item is only an option inside a group (e.g. a chilli level). It will not show as a menu item on its own.\n3. **Subcategory - menu path** (optional): e.g. *Coffee / Latte*. **Shelf life (mins)** (optional): how many minutes the item can be kept after it is made.",
+                      "images": [
+                        "img/product-guide/pe-03-category.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change the Price",
+              "subtitle": "Selling price, SST and member price",
+              "icon": "💲",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Change the selling price",
+                      "text": "Scroll to **Price** and change the **Selling price**, e.g. **RM30.00 → RM32.00**. You can also change the **SST**, **Member Selling Price** and **Price setting** here.\n\nSee **Price Settings** in the **Create a Product with Variants & Groups** page for what each option does.",
                       "images": [
                         "img/product-guide/pg-17-update.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Other Settings",
+              "subtitle": "Quantity limits, printing, recipe, takeaway and more",
+              "icon": "⚙️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Order quantity and where it can be ordered",
+                      "text": "1. **Item Quantity**: turn on a minimum or maximum quantity **per bill** or **per ordering session** (one diner's order on one device).\n2. **Order from**: where this product can be ordered. **Available for all** = all ordering channels.",
+                      "images": [
+                        "img/product-guide/pe-04-quantity.webp"
+                      ]
+                    },
+                    {
+                      "title": "Printing and kitchen",
+                      "text": "1. **Group with parent**: when this item is an add-on, print it together with its main item.\n2. **KDS configuration**: **All at once** sends it to every kitchen department at the same time. **Sequential Dispatch** sends it to one department after another.\n3. **Linked routes**: tick which printer route gets this item, e.g. *Kitchen* or *Bar*.",
+                      "note": "**Variants** and **Groups** are just below Printing. Change them the same way as in the **Create a Product with Variants & Groups** page.",
+                      "images": [
+                        "img/product-guide/pe-05-printing.webp"
+                      ]
+                    },
+                    {
+                      "title": "Recipe, online stock limit, takeaway and serve later",
+                      "text": "1. **Inventory**: click the pencil to set the ingredients and recipe (see the **Inventory Guide**).\n2. **Product threshold for online orders**: when stock drops to this number, the product is taken off online ordering.\n3. **Takeaway**: choose the takeaway charge (see the **Set the Takeaway Price** page).\n4. **Order Pacing → Serve later**: send this item to the kitchen later than the other dishes.",
+                      "images": [
+                        "img/product-guide/pe-06-more.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Save Your Changes",
+              "subtitle": "Update, Cancel and Change log",
+              "icon": "💾",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Update\" to save",
+                      "text": "1. **Update**: saves all your changes.\n2. **Change log**: shows the past changes to this product.\n\nClick **Cancel** to leave without saving.",
+                      "note": "After **Update**, go to **Publish** (next section). The POS only shows the change after you Publish.",
+                      "images": [
+                        "img/product-guide/pe-07-save.webp"
                       ]
                     }
                   ]
