@@ -3,9 +3,9 @@
 // all text, so no HTML from the editor ever reaches customers.
 import { HttpError } from './db.js';
 
-// Must match category ids in js/data.js
+// Must match category ids in js/data.js (scripts/check-categories.mjs checks this)
 export const CATEGORIES = [
-  'menu-setup', 'connect-setup', 'restaurant-operation', 'hrm',
+  'menu-setup', 'connect-setup', 'restaurant-operation', 'hrm', 'inventory',
   'pos-setup', 'integration-setup', 'troubleshooting'
 ];
 const TONES = ['red', 'amber', 'blue', 'green', 'purple', 'gray'];
