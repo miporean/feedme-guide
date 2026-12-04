@@ -23,20 +23,19 @@ const SITE_DATA = {
       "articles": [
         {
           "id": "product-setup-guide",
-          "title": "Product Setup Guide: Price, Variant, Group & Takeaway",
-          "description": "Create a product in the FeedMe Portal, set its price, add variants (e.g. Whole / Half), add-on groups and a takeaway charge, then edit and publish it.",
+          "title": "Create a Product with Variants & Groups",
+          "description": "Create a new product in the FeedMe Portal: set its price, add variants (e.g. Whole / Half) and add-on groups, then publish it to the POS.",
           "tags": [
             "menu",
             "product",
+            "create",
             "price",
             "variant",
             "group",
-            "add-on",
-            "takeaway",
-            "edit"
+            "add-on"
           ],
           "icon": "🏷️",
-          "intro": "**Example used in this guide:** a **Roasted Chicken** sold as **Whole** or **Half**, with a **Chilli Level** add-on and a **RM1.00 takeaway** charge.\n\nEverything is done in the **FeedMe Portal → Menu**. After you finish, remember to **Publish** (last section) so the POS gets the new menu.",
+          "intro": "**Example used in this guide:** a **Roasted Chicken** sold as **Whole** or **Half**, with a **Chilli Level** add-on.\n\nEverything is done in the **FeedMe Portal → Menu**. When you finish, **Publish** (last section) so the POS gets the new product.",
           "sections": [
             {
               "style": "accordion",
@@ -79,7 +78,7 @@ const SITE_DATA = {
               "subtitle": "What each price option in the product does",
               "icon": "💲",
               "tone": "blue",
-              "text": "All of these are in the **Price** part of the product page.\n\n| Setting | What it does |\n|---|---|\n| **Selling price** | The normal price of the product. |\n| **SST** | The tax for this product. Only applies if SST is set in the restaurant profile. |\n| **Member Selling Price** | Click **Configure member price** to set a different price for each member tier. |\n| **Price group** | Click **Add price group** to set different prices for different catalogs. |\n| **Open price** | Staff can change the price at the POS without asking for permission. Useful for items with a changing price. |\n| **Sell by unit** | Sell by weight, length or another unit. |\n| **Track costing** | Track the cost of this product. |\n| **Has a minimum price after apply discount** | Stops discounts from bringing the price below a minimum. |\n\n> **Different price for each size or option?** Use a variant. Each variant option can have its own price (see **Add Variants**).\n\n> **Takeaway charge?** This is set separately (see **Set the Takeaway Price**)."
+              "text": "All of these are in the **Price** part of the product page.\n\n| Setting | What it does |\n|---|---|\n| **Selling price** | The normal price of the product. |\n| **SST** | The tax for this product. Only applies if SST is set in the restaurant profile. |\n| **Member Selling Price** | Click **Configure member price** to set a different price for each member tier. |\n| **Price group** | Click **Add price group** to set different prices for different catalogs. |\n| **Open price** | Staff can change the price at the POS without asking for permission. Useful for items with a changing price. |\n| **Sell by unit** | Sell by weight, length or another unit. |\n| **Track costing** | Track the cost of this product. |\n| **Has a minimum price after apply discount** | Stops discounts from bringing the price below a minimum. |\n\n> **Different price for each size or option?** Use a variant. Each variant option can have its own price (see **Add Variants**).\n\n> **Takeaway charge?** This is set separately. See the **Set the Takeaway Price** page in Menu Setup."
             },
             {
               "style": "accordion",
@@ -187,14 +186,49 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Set the Takeaway Price",
-              "subtitle": "Add a takeaway charge, e.g. RM1.00 for packaging",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "takeaway-price-guide",
+          "title": "Set the Takeaway Price",
+          "description": "Add a takeaway charge (e.g. RM1.00 for packaging), link it to your products, then publish it to the POS.",
+          "tags": [
+            "menu",
+            "takeaway",
+            "price",
+            "packaging",
+            "product"
+          ],
+          "icon": "🥡",
+          "intro": "**Example used in this guide:** a **RM1.00** takeaway charge for packaging.\n\nYou can create the charge and link products to it, or choose the charge inside a product. When you finish, **Publish** (last section) so the POS gets the change.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Create a Takeaway Charge",
+              "subtitle": "Name, price and the products that use it",
               "icon": "🥡",
               "tone": "amber",
               "phases": [
                 {
-                  "label": "Part 1",
-                  "title": "Create the takeaway charge",
                   "steps": [
                     {
                       "title": "Go to Menu → Takeaway and click \"Add takeaway\"",
@@ -212,10 +246,17 @@ const SITE_DATA = {
                       ]
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Or Choose the Charge Inside a Product",
+              "subtitle": "Set or change the takeaway charge for one product",
+              "icon": "🍗",
+              "tone": "blue",
+              "phases": [
                 {
-                  "label": "Part 2",
-                  "title": "Or choose the takeaway charge inside a product",
                   "steps": [
                     {
                       "title": "In the product, choose the charge under \"Takeaway\"",
@@ -230,7 +271,44 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Edit a Product",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "edit-product-guide",
+          "title": "Edit a Product",
+          "description": "Change a product's name, price, photo, variants, groups or takeaway in the FeedMe Portal, then publish the change to the POS.",
+          "tags": [
+            "menu",
+            "product",
+            "edit",
+            "update",
+            "price"
+          ],
+          "icon": "✏️",
+          "intro": "**Example used in this guide:** change the price of **R03B Roasted Chicken (Half)** from RM30.00 to **RM32.00**.\n\nWhen you finish, **Publish** (last section) so the POS shows the change.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Find the Product and Update It",
               "subtitle": "Change the name, price, photo, variants, groups or takeaway",
               "icon": "✏️",
               "tone": "gray",
@@ -258,7 +336,7 @@ const SITE_DATA = {
             {
               "style": "accordion",
               "title": "Publish the Menu to the POS",
-              "subtitle": "Send your changes to the POS and ordering apps",
+              "subtitle": "Do this every time you add or edit a product",
               "icon": "🚀",
               "tone": "red",
               "phases": [
@@ -269,7 +347,8 @@ const SITE_DATA = {
                       "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
                       "images": [
                         "img/product-guide/pg-18-publish.webp"
-                      ]
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
                     }
                   ]
                 }
