@@ -2445,6 +2445,176 @@ const SITE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "id": "scheduling-guide",
+          "title": "Scheduling: Plan Staff Shifts (Premium)",
+          "description": "Plan your team's weekly shifts: set opening hours, staffing needs, positions, team and days off, let Auto-Schedule fill the week, then publish. Also covers pay rates, overtime limits, working hours and positions.",
+          "tags": [
+            "scheduling",
+            "schedule",
+            "shift",
+            "roster",
+            "auto-schedule",
+            "positions",
+            "overtime",
+            "premium",
+            "hrm"
+          ],
+          "icon": "📅",
+          "intro": "**Scheduling** is a **Premium** feature in **HRM** for planning your team's weekly shifts. You tell FeedMe how your outlet runs, **Auto-Schedule** drafts the week, you check it, then **Publish**. Nothing is published until you do.\n\n**Example used in this guide:** the outlet **MIPOS Cafe**, needing **2 people** on every open day.\n\nIn the HRM left menu, **Scheduling** has three pages: **Schedule**, **General Settings** and **Positions**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open the Schedule",
+              "subtitle": "HRM → Scheduling → Schedule",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Scheduling → Schedule\"",
+                      "text": "Open **HRM** from the apps menu, then click **Scheduling → Schedule**. The first time, a **Welcome to Scheduling** window appears: click **Set up scheduling**, or **Skip for now**.\n\n1. **Change week**: the ‹ › arrows, the date, and **Today**.\n2. **View & outlet**: **Employee view** / **Weekly**, and the outlet.\n3. **Auto-Schedule**: fills the week with shifts, based on your setup.\n4. **Publish**: sends the schedule to your team.\n5. **Scheduling settings**: the gear icon.\n6. **Set up scheduling**: starts the 6 setup steps (next section).",
+                      "note": "**Actions** and **Share** at the top have more options, e.g. sharing the schedule.",
+                      "images": [
+                        "img/hrm-scheduling/sh-08-toolbar.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Set Up Scheduling (6 Steps)",
+              "subtitle": "Opening hours, staffing, positions, team, availability, review",
+              "icon": "🛠️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Step 1: When are you open?",
+                      "text": "Your opening hours are filled in from **Restaurant Info**.\n\n1. The **6 steps** are shown at the top.\n2. Check the **opening hours** for each day. Leave closed days empty.\n3. Click **+ Add session** for split hours, e.g. lunch and dinner.\n4. Click **Continue**.",
+                      "images": [
+                        "img/hrm-scheduling/sh-02-hours.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 2: Staffing demand",
+                      "text": "1. **Positions** (optional): add the positions a shift needs, e.g. **+ Cashier** or **+ Barista**. Without positions, anyone can cover a shift.\n2. **Pick a day**.\n3. Set the **time range** and how many people it **Needs**, e.g. *2*. Click **+ Add time range** for busy periods.\n4. **Copy** the day to **Every open day**, **Mon–Fri** or **Sat–Sun**.\n5. Click **Continue**.",
+                      "note": "Set the demand for at least one day, or you cannot continue. Auto-Schedule fills the week to these numbers.",
+                      "images": [
+                        "img/hrm-scheduling/sh-03-demand.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Positions",
+                      "text": "1. **Your positions**: the positions from Step 2 are already here. Add any others.\n2. **Who works each position**: click **+ Assign employees**. A person can have one main position and other positions they also cover.\n3. Click **Continue**.",
+                      "images": [
+                        "img/hrm-scheduling/sh-04-positions.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 4: Team",
+                      "text": "1. Tick the **employees** to schedule. Add their **mobile number** so they can be invited to see their schedule in the **FeedMe OS app**.\n2. Choose **Full time** or **Part time**.\n3. Enter **hours per week** and **pay** (optional).\n4. Click **Continue**, or **Skip for now**.",
+                      "images": [
+                        "img/hrm-scheduling/sh-05-team.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 5: Availability",
+                      "text": "1. Full-timers work on every open day. **Tap the days** each person has **off**.\n2. Click **Continue**, or **Skip for now**.",
+                      "images": [
+                        "img/hrm-scheduling/sh-06-availability.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 6: Review and create the schedule",
+                      "text": "1. Check each part. Click **Edit** on a line to change it.\n2. Click **Create schedule**.\n\nNothing is published until you click **Publish** on the Schedule page.",
+                      "note": "Click **I'll do this later** (top right) to leave the setup and finish it another time.",
+                      "images": [
+                        "img/hrm-scheduling/sh-07-review.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Fill, Check and Publish the Week",
+              "subtitle": "Auto-Schedule, adjust, Publish",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "On the Schedule page",
+                      "text": "1. Click **Auto-Schedule** to fill the week with shifts.\n2. Check the shifts and adjust anything that needs changing.\n3. Click **Publish** so your team can see their schedule. Use **Share** to send it.\n\nUse the ‹ › arrows to plan the next week."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "General Settings: Pay Rates, Overtime & Working Hours",
+              "subtitle": "Scheduling → General Settings",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Pay rates",
+                      "text": "1. Click **General Settings** under Scheduling.\n2. **Outlet**: these settings are for one outlet. **Clone setup to…** copies them to other outlets.\n3. Tabs: **Pay rates**, **Overtime** and **Working hours**.\n4. **Overtime rate**: the pay multiplier for overtime hours, e.g. **1.5×** on a normal day, **2×** on an off day and **3×** on a public holiday.\n5. **Regular rate**: the multiplier for ordinary hours on an **off day** (e.g. **1×**) or a **public holiday** (e.g. **2×**).",
+                      "note": "These are starting values. Check the rates with your HR or the labour rules that apply to you.",
+                      "images": [
+                        "img/hrm-scheduling/sh-09-pay.webp"
+                      ]
+                    },
+                    {
+                      "title": "Overtime",
+                      "text": "**Monthly OT cap**: the most overtime hours one person can work in a month, e.g. **104**. Auto-Schedule never goes over it.",
+                      "images": [
+                        "img/hrm-scheduling/sh-10-overtime.webp"
+                      ]
+                    },
+                    {
+                      "title": "Working hours",
+                      "text": "The default **min hours per day**, **max hours per day** (e.g. **8**) and **max hours per week** (e.g. **45**) for employees who do not have their own setting.",
+                      "images": [
+                        "img/hrm-scheduling/sh-11-hours.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Positions",
+              "subtitle": "Scheduling → Positions",
+              "icon": "🏷️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add a position and choose who can work it",
+                      "text": "Positions are the jobs your staff do, e.g. *FOH*, *Kitchen*, *Cashier* or *Barista*. The same list is used for every outlet.\n\n1. Click **Positions** under Scheduling.\n2. Click **+ Add position** and type the **Position name**, e.g. *Barista*.\n3. **Tick the employees** who can work this position, or click **Select all**.\n4. Click **Add position**, or **Save & add another**.",
+                      "images": [
+                        "img/hrm-scheduling/sh-12-position.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
