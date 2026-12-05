@@ -1342,35 +1342,159 @@ const SITE_DATA = {
         {
           "id": "table-setup",
           "title": "Table Setup",
-          "description": "Configure your restaurant's table layout and QR ordering setup.",
+          "description": "Add tables one by one or in a batch, group them into layouts such as Indoor / Outdoor, place them on a floor plan, and download QR codes for ordering at the table.",
           "tags": [
-            "operation",
             "table",
-            "setup",
-            "qr"
+            "qr",
+            "layout",
+            "floor plan",
+            "nfc",
+            "operation",
+            "setup"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Tables_Setup__0Z5Z1aYvQqKGNjFJV0eMtw",
+          "icon": "🪑",
+          "intro": "**Example used in this guide:** the outlet **MIPOS Cafe** with tables **1–20**, plus new tables **A1–A10** for a patio.\n\nTables are set up **for each outlet** in **FeedMe Portal → Restaurant Operation → Table**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Set up your restaurant's table layout for dine-in ordering and QR code generation."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Table Page",
+              "subtitle": "Restaurant Operation → Table",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Table Setup",
-                      "text": "Go to **Operations → Table Setup**."
+                      "title": "Open \"Table\" and choose the outlet",
+                      "text": "Open the apps menu at the top left and choose **Restaurant Operation** (see the **Service Charge Setup** page for a picture of this menu).\n\n1. Click **Table** in the left menu.\n2. **Choose the outlet** at the top. Each outlet has its own tables.\n3. Click **+ Add table** to add tables.",
+                      "note": "The list shows each table, its **Layout** (area) and **NFC tag**. Click the tabs (**All tables**, **Outdoor**, **Indoor**) to see one layout at a time.",
+                      "images": [
+                        "img/table-setup/ts-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Add Tables",
+              "subtitle": "One table, or many at once",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add one table",
+                      "text": "Click **+ Add table**, keep **Single**, type the **Table name** (e.g. *21*) and click **Add**.",
+                      "images": [
+                        "img/table-setup/ts-02-add-single.webp"
+                      ]
                     },
                     {
-                      "title": "Add Tables",
-                      "text": "Click **\"+ Add Table\"** to create tables. Set table numbers, seating capacity, and section assignments."
+                      "title": "Add many tables at once (Batch create)",
+                      "text": "1. Click **Batch create**.\n2. **Prefix / Suffix** (optional): text before or after the number. Prefix *A* gives *A1, A2, A3…*\n3. **Start** and **End**: the first and last number, e.g. *1* and *10*.\n4. **Preview** shows the tables that will be made, e.g. *A1 … A10 (10 tables)*.\n5. Click **Add**.",
+                      "note": "Turn on **Pad with leading zeros** to get *A01, A02…* instead of *A1, A2…*",
+                      "images": [
+                        "img/table-setup/ts-03-add-batch.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Group Tables into Layouts (Areas)",
+              "subtitle": "e.g. Indoor, Outdoor, Patio",
+              "icon": "🗺️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add, rename or reorder layouts",
+                      "text": "Click **Edit layout**. In **Manage layouts**:\n\n1. Type a **new layout name**, e.g. *Patio*, and click **Add**.\n2. **Drag** the ☰ handle to change the order of the layout tabs.\n3. Click the pencil to **rename** a layout, or the bin to **delete** it.\n\nClose the panel with **✕** when you are done.",
+                      "note": "Next, put tables into the layout with **⋮ → Move to** (see **Table Options** below).",
+                      "images": [
+                        "img/table-setup/ts-04-layouts.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Table Options (⋮ Menu)",
+              "subtitle": "Rename, move, QR code, NFC tag or remove a table",
+              "icon": "⚙️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click ⋮ on a table row",
+                      "text": "1. **Edit**: rename the table.\n2. **Move to**: put the table in a layout.\n3. **View QR code**: show this table's QR code.\n4. **Bind NFC tag**: link an NFC tag to the table.\n5. **Remove**: delete the table.",
+                      "images": [
+                        "img/table-setup/ts-05-menu.webp"
+                      ]
                     },
                     {
-                      "title": "Generate QR Codes",
-                      "text": "Click **\"Generate QR\"** for each table to create unique QR codes for customer ordering."
+                      "title": "Move a table into a layout",
+                      "text": "Choose **⋮ → Move to**, pick the layout (e.g. *Outdoor*) and click **Update**. The table now shows under that layout's tab.",
+                      "images": [
+                        "img/table-setup/ts-06-moveto.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Place Tables on the Floor Plan",
+              "subtitle": "Arrange the tables like your real dining area",
+              "icon": "📐",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Switch to the floor plan and place the tables",
+                      "text": "1. Click the **floor plan** button (the grid icon next to the list icon).\n2. Choose the **layout** tab, e.g. *Outdoor*.\n3. Under **Unplaced tables**, click a table to place it on the plan.",
+                      "images": [
+                        "img/table-setup/ts-09-plan.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "QR Codes for Ordering at the Table",
+              "subtitle": "Download, print and put one QR code on each table",
+              "icon": "📱",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Download QR codes for many tables",
+                      "text": "Click **Download QR Code** at the top of the Table page.\n\n1. **Choose a design**: **Plain**, **Logo**, an **A6** card or a **10×10cm** sticker.\n2. **Tick the tables**. Tick a group name (e.g. *Other*) to select all its tables.\n3. Click **Download**, then print the codes and put each one on its table.",
+                      "images": [
+                        "img/table-setup/ts-07-qr-download.webp"
+                      ]
+                    },
+                    {
+                      "title": "View or share one table's QR code",
+                      "text": "Choose **⋮ → View QR code** on the table row.\n\n1. The **QR code** for that table.\n2. **Copy Link**: copy the table's ordering link.\n3. **Download**: save the QR code image.",
+                      "note": "Each table has its own QR code. Make sure each printed code is on the right table, so orders go to that table.",
+                      "images": [
+                        "img/table-setup/ts-08-qr-view.webp"
+                      ]
                     }
                   ]
                 }
@@ -1381,31 +1505,81 @@ const SITE_DATA = {
         {
           "id": "reason-template-setup",
           "title": "Reason Template Setup",
-          "description": "Create predefined reason templates for order cancellations, refunds, and voids.",
+          "description": "Set the list of reasons staff choose from when they void, refund, reject an order, give a discount or change menu availability.",
           "tags": [
-            "operation",
             "reason",
             "template",
+            "void",
+            "refund",
+            "discount",
+            "operation",
             "setup"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Reason_Template_Setup__0uN3Lih2THeVtEyVGv4m5w",
+          "icon": "📝",
+          "intro": "**Example used in this guide:** void reasons *Customer changed mind*, *Wrong order* and *Item finished*.\n\nReason templates are set **for each outlet** in **FeedMe Portal → Restaurant Operation → Reason template**. When staff do one of these actions, they pick a reason from your list.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Reason templates help standardize the reasons staff provide when cancelling, refunding, or voiding orders."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Reason Template Page",
+              "subtitle": "Restaurant Operation → Reason template",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Reason Templates",
-                      "text": "Navigate to **Settings → Reason Templates**."
+                      "title": "Open \"Reason template\" and choose the outlet",
+                      "text": "Open the apps menu at the top left and choose **Restaurant Operation**.\n\n1. Click **Reason template** in the left menu.\n2. **Choose the outlet** at the top.\n3. Click **+ Add reason template** for a new one.\n4. Click the pencil to **edit** a template, or the bin to **delete** it.",
+                      "note": "The list shows each template's **Action**, its **Reasons**, and whether it is **Compulsory** and **Allows Other**.",
+                      "images": [
+                        "img/reason-template/rt-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Add a Reason Template",
+              "subtitle": "Choose the action, type the reasons, set the options",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose the action",
+                      "text": "Click **+ Add reason template**, then open **Action** and choose what the reasons are for:\n\n| Action | Staff choose a reason when they… |\n|---|---|\n| **Void** | void an item or an order |\n| **Refund** | refund a bill |\n| **Reject Order** | reject an order |\n| **Discount** | give a discount |\n| **Amend menu availability** | change an item's availability (e.g. mark it sold out) |",
+                      "images": [
+                        "img/reason-template/rt-02-actions.webp"
+                      ]
                     },
                     {
-                      "title": "Create Template",
-                      "text": "Click **\"+ Add Template\"** and enter predefined reasons for each operation type."
+                      "title": "Enter the reasons and options, then click \"Save\"",
+                      "text": "1. **Action**: e.g. **Void**.\n2. **Reasons**: type each reason in its own box, e.g. *Customer changed mind*, *Wrong order*, *Item finished*. A new empty box appears after each one. Drag ☰ to change the order, and click ✕ to remove a reason.\n3. **Compulsory**: staff **must** choose a reason before they can finish this action.\n4. **Allow Other**: staff can type their own reason if it is not in the list.\n5. Click **Save**.",
+                      "note": "**Do not press Enter** after typing a reason: Enter saves the template straight away. Click the next empty box instead. Keep all the reasons for one action in one template.",
+                      "images": [
+                        "img/reason-template/rt-03-form.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check It on the POS",
+              "subtitle": "Try the action on a test order",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Try the action and check the reason list",
+                      "text": "On the POS of that outlet, try the action on a test order, e.g. void an item. The reason list should appear. With **Compulsory** on, staff cannot finish without choosing a reason.\n\nIf the list does not show yet, close and reopen the FeedMe POS app, then try again.",
+                      "note": "To change the reasons later, click the pencil on the template's row, edit, and click **Save**."
                     }
                   ]
                 }
