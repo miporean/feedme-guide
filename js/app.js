@@ -160,21 +160,13 @@
   }
 
   // Staff bar for "Arrange cards" on the Home / Portal page (key = "_home" | "_portal").
-  function cardsBar(key, count, extra) {
+  function cardsBar(key, count) {
     if (!admin) return '';
-    if (arrange && arrange.catId === key) {
-      return `
-        <div class="wk-admin-actions wk-arrange-bar">
-          <span class="wk-arrange-hint">⇅ Drag the cards, or use ↑ ↓, then save.</span>
-          <button type="button" class="wk-btn wk-btn-primary" data-arrange-save>✓ Save order</button>
-          <button type="button" class="wk-btn" data-arrange-cancel>Cancel</button>
-        </div>`;
-    }
-    return `
+    if (arrange && arrange.catId === key) return arrangeBar(key);
+    return count > 1 ? `
         <div class="wk-admin-actions">
-          ${extra || ''}
-          ${count > 1 ? `<button type="button" class="wk-btn" data-arrange-start="${key}">⇅ Arrange cards</button>` : ''}
-        </div>`;
+          <button type="button" class="wk-btn" data-arrange-start="${key}">${toolIcons.arrange}<span>Arrange cards</span></button>
+        </div>` : '';
   }
 
   // "+ Add new category" card (section = "home" | "portal").
@@ -249,24 +241,95 @@
     search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
   };
 
-  // Staff-only "Delete category" button for a category page.
-  // cardTarget = the card "✏️ Edit card" opens: this category, or (POS page) the Home section card shown in the header.
-  function categoryActions(cat, cardTarget) {
-    if (!admin || !cat) return '';
-    if (arrange && arrange.catId === cat.id) {
-      return `
+  // Line icons for the staff tools (aria-hidden: the button text says what they do).
+  const svg = body => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  const toolIcons = {
+    pencil: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>'),
+    more: svg('<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>').replace('stroke-width="2"', 'stroke-width="2.6"'),
+    restore: svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'),
+    link: svg('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+    arrange: svg('<polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/>'),
+    trash: svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>')
+  };
+
+  // ===== STAFF TOOLS ON THE BREADCRUMB LINE =====
+  // Customers get the plain breadcrumb. Staff get the same breadcrumb with the page's tools on the
+  // right: an optional Live / Hidden tag, one main button, and a "⋯" menu with the other actions.
+  function crumbRow(crumbs, tools) {
+    const crumb = `<div class="breadcrumb">${crumbs}</div>`;
+    return admin && tools ? `<div class="wk-crumb-row">${crumb}${tools}</div>` : crumb;
+  }
+
+  // A "⋯" menu item. attr = the data-* attribute the click handlers look for.
+  function menuItem(attr, value, icon, label, danger) {
+    return `<button type="button" class="wk-menu-item${danger ? ' wk-menu-danger' : ''}" ${attr}="${value}">${icon}<span>${label}</span></button>`;
+  }
+
+  // items: menuItem() strings, '' (skipped) or '-' (a divider line).
+  function staffTools({ status = '', primary = '', note = '', items = [] }) {
+    const list = items.filter(Boolean)
+      .filter((it, i, a) => it !== '-' || (i > 0 && i < a.length - 1 && a[i - 1] !== '-'));
+    const menu = list.length ? `
+          <div class="wk-more-wrap">
+            <button type="button" class="wk-btn wk-more" data-more aria-expanded="false" aria-label="More actions" title="More actions">${toolIcons.more}</button>
+            <div class="wk-menu" hidden>
+              ${note ? `<div class="wk-menu-note">${note}</div>` : ''}
+              ${list.map(it => it === '-' ? '<div class="wk-menu-sep" aria-hidden="true"></div>' : it).join('')}
+            </div>
+          </div>` : '';
+    return `<div class="wk-tools">${status}${primary}${menu}</div>`;
+  }
+
+  const copyLinkItem = query => menuItem('data-copy-link', query, toolIcons.link, 'Copy page link');
+
+  // Staff tools for a guide page: Live / Hidden tag, "Edit", then ⋯ Restore original / Copy page link / Delete page.
+  function articleTools(article) {
+    if (!admin) return '';
+    const p = article.page || {};
+    const when = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const note = article.edited
+      ? `Edited${when ? ' ' + when : ''}${p.updatedBy ? `<br><span>by ${WikiRender.esc(p.updatedBy)}</span>` : ''}`
+      : '';
+    return staffTools({
+      status: article.draft
+        ? '<span class="wk-chip wk-chip-hidden" title="Customers cannot see this page">Hidden</span>'
+        : '<span class="wk-chip wk-chip-live" title="Customers can see this page">Live</span>',
+      primary: `<button type="button" class="wk-btn" data-edit-page="${article.id}">${toolIcons.pencil}<span>Edit</span></button>`,
+      note,
+      items: [
+        article.builtin && article.edited ? menuItem('data-restore-page', article.id, toolIcons.restore, 'Restore original') : '',
+        copyLinkItem('?article=' + article.id),
+        '-',
+        menuItem('data-delete-page', article.id, toolIcons.trash, 'Delete page', true)
+      ]
+    });
+  }
+
+  // Save / Cancel bar shown while staff arrange the cards or pages (key = category id, "_home" or "_portal").
+  function arrangeBar(key) {
+    if (!admin || !arrange || arrange.catId !== key) return '';
+    return `
         <div class="wk-admin-actions wk-arrange-bar">
           <span class="wk-arrange-hint">⇅ Drag the cards, or use ↑ ↓, then save.</span>
           <button type="button" class="wk-btn wk-btn-primary" data-arrange-save>✓ Save order</button>
           <button type="button" class="wk-btn" data-arrange-cancel>Cancel</button>
         </div>`;
-    }
-    return `
-        <div class="wk-admin-actions">
-          <button type="button" class="wk-btn" data-edit-card="${cardTarget || 'category:' + cat.id}">✏️ Edit card</button>
-          ${cat.articles.length > 1 ? `<button type="button" class="wk-btn" data-arrange-start="${cat.id}">⇅ Arrange pages</button>` : ''}
-          <button type="button" class="wk-btn wk-btn-danger" data-delete-category="${cat.id}">🗑 Delete category</button>
-        </div>`;
+  }
+
+  // Staff tools for a category page: "Edit card", then ⋯ Arrange pages / Copy page link / Delete category.
+  // cardTarget = the card "Edit card" opens: this category, or (POS page) the Home section card shown in the header.
+  // pageId = the ?category= value of this page (for "Copy page link").
+  function categoryTools(cat, cardTarget, pageId) {
+    if (!admin || !cat || arrange) return '';
+    return staffTools({
+      primary: `<button type="button" class="wk-btn" data-edit-card="${cardTarget || 'category:' + cat.id}">${toolIcons.pencil}<span>Edit card</span></button>`,
+      items: [
+        cat.articles.length > 1 ? menuItem('data-arrange-start', cat.id, toolIcons.arrange, 'Arrange pages') : '',
+        copyLinkItem('?category=' + (pageId || cat.id)),
+        '-',
+        menuItem('data-delete-category', cat.id, toolIcons.trash, 'Delete category', true)
+      ]
+    });
   }
 
   // ===== ARRANGE PAGES (staff) =====
@@ -351,6 +414,60 @@
       alert(e.message);
       if (btn) { btn.disabled = false; btn.textContent = '✓ Save order'; }
     }
+  }
+
+  // ⋯ menus on the staff breadcrumb line: open / close on click, close on Escape or a click elsewhere.
+  // Capture phase, so the menu closes before the chosen action (e.g. a confirm box) runs.
+  function closeMenus(except) {
+    document.querySelectorAll('.wk-menu:not([hidden])').forEach(menu => {
+      if (menu === except) return;
+      menu.hidden = true;
+      const btn = menu.parentElement.querySelector('[data-more]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', e => {
+    const toggle = e.target.closest('[data-more]');
+    if (toggle) {
+      const menu = toggle.parentElement.querySelector('.wk-menu');
+      closeMenus(menu);
+      menu.hidden = !menu.hidden;
+      toggle.setAttribute('aria-expanded', String(!menu.hidden));
+      return;
+    }
+    if (!e.target.closest('.wk-menu') || e.target.closest('.wk-menu-item')) closeMenus();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.wk-menu:not([hidden])');
+    if (!open) return;
+    closeMenus();
+    const btn = open.parentElement.querySelector('[data-more]');
+    if (btn) btn.focus();
+  });
+
+  async function copyLink(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link copied: ' + url);
+    } catch (e) {
+      window.prompt('Copy this link:', url);
+    }
+  }
+
+  // Small message at the bottom of the screen that fades after a few seconds.
+  function toast(text) {
+    let el = document.querySelector('.wk-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'wk-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('wk-toast-show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove('wk-toast-show'), 2600);
   }
 
   // One set of listeners on the page body; arrange cards are redrawn often.
@@ -518,11 +635,9 @@
 
     app.innerHTML = `
       <section class="category-hero">
-        <div class="breadcrumb">
-          <a href="index.html" data-page="home">Home</a>
+        ${crumbRow(`<a href="index.html" data-page="home">Home</a>
           <span>›</span>
-          ${cat.name}
-        </div>
+          ${cat.name}`, categoryTools(cat, '', 'troubleshooting'))}
         <div class="category-hero-content">
           <div class="category-hero-icon" style="background: ${cat.bgColor}; color: ${cat.color}; font-size: 32px;">
             ${cat.icon}
@@ -532,7 +647,7 @@
             <p class="subtitle">${cat.description}</p>
           </div>
         </div>
-        ${categoryActions(cat)}
+        ${arrangeBar(cat.id)}
       </section>
 
       <section class="category-articles">
@@ -553,11 +668,15 @@
 
     app.innerHTML = `
       <section class="category-hero">
-        <div class="breadcrumb">
-          <a href="index.html" data-page="home">Home</a>
+        ${crumbRow(`<a href="index.html" data-page="home">Home</a>
           <span>›</span>
-          Portal
-        </div>
+          Portal`, arranging ? '' : staffTools({
+            primary: `<button type="button" class="wk-btn" data-edit-card="section:portal">${toolIcons.pencil}<span>Edit card</span></button>`,
+            items: [
+              portalCats.length > 1 ? menuItem('data-arrange-start', '_portal', toolIcons.arrange, 'Arrange cards') : '',
+              copyLinkItem('?category=portal')
+            ]
+          }))}
         <div class="category-hero-content">
           <div class="category-hero-icon" style="background: ${sec.bgColor}; color: ${sec.color}; font-size: 32px;">
             ${sec.icon}
@@ -567,7 +686,7 @@
             <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
-        ${cardsBar('_portal', portalCats.length, '<button type="button" class="wk-btn" data-edit-card="section:portal">✏️ Edit card</button>')}
+        ${arrangeBar('_portal')}
       </section>
 
       <section class="category-articles">
@@ -606,11 +725,9 @@
 
     app.innerHTML = `
       <section class="category-hero">
-        <div class="breadcrumb">
-          <a href="index.html" data-page="home">Home</a>
+        ${crumbRow(`<a href="index.html" data-page="home">Home</a>
           <span>›</span>
-          POS
-        </div>
+          POS`, categoryTools(posCat, 'section:pos', 'pos'))}
         <div class="category-hero-content">
           <div class="category-hero-icon" style="background: ${sec.bgColor}; color: ${sec.color}; font-size: 32px;">
             ${sec.icon}
@@ -620,7 +737,7 @@
             <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
-        ${categoryActions(posCat, 'section:pos')}
+        ${posCat ? arrangeBar(posCat.id) : ''}
       </section>
 
       <section class="category-articles">
@@ -646,11 +763,9 @@
 
     app.innerHTML = `
       <section class="category-hero">
-        <div class="breadcrumb">
-          <a href="index.html" data-page="home">Home</a>
+        ${crumbRow(`<a href="index.html" data-page="home">Home</a>
           <span>›</span>
-          Integration Setup
-        </div>
+          Integration Setup`, categoryTools(cat, '', 'integration'))}
         <div class="category-hero-content">
           <div class="category-hero-icon" style="background: ${cat.bgColor}; color: ${cat.color}; font-size: 32px;">
             ${cat.icon}
@@ -660,7 +775,7 @@
             <p class="subtitle">${cat.description}</p>
           </div>
         </div>
-        ${categoryActions(cat)}
+        ${arrangeBar(cat.id)}
       </section>
 
       <section class="category-articles">
@@ -689,9 +804,7 @@
 
     app.innerHTML = `
       <section class="category-hero">
-        <div class="breadcrumb">
-          ${breadcrumbParts.join('')}
-        </div>
+        ${crumbRow(breadcrumbParts.join(''), categoryTools(cat, '', catId))}
         <div class="category-hero-content">
           <div class="category-hero-icon" style="background: ${cat.bgColor}; color: ${cat.color}; font-size: 32px;">
             ${cat.icon}
@@ -701,7 +814,7 @@
             <p class="subtitle">${cat.description}</p>
           </div>
         </div>
-        ${categoryActions(cat)}
+        ${arrangeBar(cat.id)}
       </section>
 
       <section class="category-articles">
@@ -768,23 +881,12 @@
 
     app.innerHTML = `
       <article class="article-page">
-        <div class="breadcrumb">
-          <a href="index.html" data-page="home">Home</a>
+        ${crumbRow(`<a href="index.html" data-page="home">Home</a>
           <span>›</span>
           ${parentCrumb(category.id)}
           <a href="index.html?category=${category.id}" data-category="${category.id}">${category.name}</a>
           <span>›</span>
-          ${article.title}
-        </div>
-
-        ${admin ? `
-          <div class="wk-admin-actions">
-            ${article.draft ? '<span class="wk-draft-badge">Hidden — customers cannot see this page</span>' : ''}
-            ${article.edited ? `<span class="wk-edited-badge" title="${WikiRender.esc(article.page.updatedBy || '')}">Edited${article.page.updatedAt ? ' ' + new Date(article.page.updatedAt).toLocaleDateString() : ''}</span>` : ''}
-            <button type="button" class="wk-btn" data-edit-page="${article.id}">✏️ Edit page</button>
-            ${article.builtin && article.edited ? `<button type="button" class="wk-btn wk-btn-danger" data-restore-page="${article.id}">↺ Restore original</button>` : ''}
-            <button type="button" class="wk-btn wk-btn-danger" data-delete-page="${article.id}">🗑 Delete page</button>
-          </div>` : ''}
+          ${article.title}`, articleTools(article))}
 
         <h1>${article.title}</h1>
         <p class="article-desc">${article.description}</p>
@@ -941,6 +1043,9 @@
     });
     document.querySelectorAll('[data-delete-category]').forEach(el => {
       el.addEventListener('click', () => deleteCategory(el.getAttribute('data-delete-category')));
+    });
+    document.querySelectorAll('[data-copy-link]').forEach(el => {
+      el.addEventListener('click', () => copyLink(location.origin + '/' + el.getAttribute('data-copy-link')));
     });
     // Pencil / bin on a card: edit or delete the card, don't open it.
     document.querySelectorAll('[data-edit-card]').forEach(el => {
@@ -1266,7 +1371,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=26';
+        s.src = 'js/editor.js?v=27';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

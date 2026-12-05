@@ -1532,6 +1532,180 @@ img {
   vertical-align: middle;
 }
 
+/* Staff tools on the breadcrumb line: [Live] [Edit] [⋯] with a drop-down menu */
+.wk-btn svg {
+  flex: none;
+}
+
+.wk-crumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.wk-crumb-row .breadcrumb {
+  flex: 1 1 280px;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.wk-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.wk-tools .wk-btn {
+  min-height: 40px;
+}
+
+.wk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wk-chip-live {
+  background: #E7F8EE;
+  color: #15803D;
+}
+
+.wk-chip-live::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.wk-chip-hidden {
+  background: #ECECF1;
+  color: #4A4A5C;
+}
+
+.wk-more-wrap {
+  position: relative;
+}
+
+.wk-tools .wk-more {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.wk-more[aria-expanded="true"] {
+  border-color: var(--primary);
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+
+.wk-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(26, 26, 46, 0.14);
+}
+
+.wk-menu[hidden] {
+  display: none;
+}
+
+.wk-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wk-menu-item:hover,
+.wk-menu-item:focus-visible {
+  background: var(--bg-subtle);
+}
+
+.wk-menu-danger {
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+.wk-menu-danger:hover,
+.wk-menu-danger:focus-visible {
+  background: #FEF2F2;
+}
+
+.wk-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--border-light);
+}
+
+.wk-menu-note {
+  margin-bottom: 6px;
+  padding: 6px 12px 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.wk-menu-note span {
+  font-weight: 400;
+  word-break: break-all;
+}
+
+.wk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1100;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--dark);
+  color: #fff;
+  font-size: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.wk-toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 @media (max-width: 768px) {
   .wk-nav-staff {
     flex-wrap: wrap;
