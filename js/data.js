@@ -1223,30 +1223,115 @@ const SITE_DATA = {
         {
           "id": "service-charge-setup",
           "title": "Service Charge Setup",
-          "description": "Configure service charge rates and rules for your restaurant.",
+          "description": "Turn on service charge for an outlet in the FeedMe Portal: set the rate, choose exclusive or inclusive, and add custom rules for some items, tables or order types (e.g. Dine In only).",
           "tags": [
-            "operation",
+            "service charge",
             "service-charge",
+            "charge",
+            "dine in",
+            "operation",
             "setup"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Service_Charge_Setup__KzPBr2GwRhGhLFu5-TrlBQ",
+          "icon": "🧾",
+          "intro": "**Example used in this guide:** a **10% service charge** for the outlet **MIPOS Cafe**.\n\nService charge is set **for each outlet** in **FeedMe Portal → Restaurant Operation → Operation Settings → Service Charge**. Nothing changes until you click **Save Setting**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "This guide shows you how to configure service charge settings for your restaurant in the FeedMe Portal."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Service Charge Page",
+              "subtitle": "Restaurant Operation → Operation Settings → Service Charge",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Settings",
-                      "text": "Go to **Settings → Service Charge** in the FeedMe Portal."
+                      "title": "Open the apps menu and choose \"Restaurant Operation\"",
+                      "text": "Click the apps menu at the top left. It shows the name of the app you are in, e.g. *Menu* or *Report*. Then click **Restaurant Operation**.",
+                      "images": [
+                        "img/service-charge/sc-01-apps.webp"
+                      ]
                     },
                     {
-                      "title": "Configure Rate",
-                      "text": "Set the service charge percentage and configure when it should be applied."
+                      "title": "Go to Service Charge, choose the outlet and turn it on",
+                      "text": "1. In the left menu, click **Operation Settings** to open it, then click **Service Charge**.\n2. **Choose the outlet** at the top. Each outlet has its own service charge.\n3. **Turn on** the **Service Charge** switch. The settings appear below it.",
+                      "images": [
+                        "img/service-charge/sc-02-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Set the Service Charge",
+              "subtitle": "When to charge, the rate and the type",
+              "icon": "💯",
+              "tone": "red",
+              "text": "How the options change the bill (10% service charge, RM100.00 bill):\n\n| Setting | Result |\n|---|---|\n| **Exclusive** | RM100.00 + RM10.00 service charge = **RM110.00** |\n| **Inclusive** | The customer pays **RM100.00**. The service charge is already inside the price. |\n| **Before bill discount** (RM20.00 bill discount) | Service charge is 10% of RM100.00 = **RM10.00** |\n| **After bill discount** (RM20.00 bill discount) | Service charge is 10% of RM80.00 = **RM8.00** |",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Fill in the settings, then click \"Save Setting\"",
+                      "text": "1. **Charge When**: work out the service charge **Before bill discount** or **After bill discount**.\n2. **Rate**: the service charge in percent, e.g. **10**.\n3. **Service charge type**: **Exclusive** adds the service charge on top of the bill. **Inclusive** means your prices already include it.\n4. Click **Save Setting**.",
+                      "images": [
+                        "img/service-charge/sc-03-settings.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Custom Service Charge (Only Some Orders)",
+              "subtitle": "Different rules for some items, tables or order types",
+              "icon": "🎯",
+              "tone": "purple",
+              "text": "Use a custom service charge when the charge should **not** apply to every order, e.g. **10% for Dine In only**, or a different rate for some items or tables.",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add a custom service charge and set its rules",
+                      "text": "Under **Custom Service Charge**, use an existing card or click **+ Add service charge** for a new one.\n\n1. **Rate**: e.g. **10**.\n2. **Select item**: click **All** to choose which items get this service charge.\n3. **Select table**: click **All** to choose the tables.\n4. **Apply for**: tick the order types, e.g. only **Dine In**.\n5. **+ Add service charge**: add another card for a different rate or rule.\n6. Click **Save Setting**.",
+                      "note": "Example: to charge **10% for Dine In only**, keep the main **Rate** at **0** and add a custom service charge of **10** with only **Dine In** ticked. Click the bin icon on a card to remove it.",
+                      "images": [
+                        "img/service-charge/sc-04-custom.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the items, then click \"Confirm\"",
+                      "text": "Tick the items that get this service charge and untick the rest. Tick a category name to select all its items. Use **Search** to find an item quickly.\n\n**All (Including custom item)** also covers custom items.",
+                      "images": [
+                        "img/service-charge/sc-05-items.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the tables, then click \"Confirm\"",
+                      "text": "Tick the tables that get this service charge and untick the rest.",
+                      "images": [
+                        "img/service-charge/sc-06-tables.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check It on the POS",
+              "subtitle": "Make a test order",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Make a test order and check the bill",
+                      "text": "At the POS of that outlet, make a test order and check that the bill shows the **service charge**. For a Dine In only rule, also check that a Takeaway order has no service charge.\n\nIf it does not show yet, close and reopen the FeedMe POS app, then try again.",
+                      "note": "To stop charging service charge, turn off the **Service Charge** switch and click **Save Setting**."
                     }
                   ]
                 }
