@@ -2148,51 +2148,121 @@ const SITE_DATA = {
       "description": "Employee role setup, permissions management, and team configurations.",
       "articles": [
         {
-          "id": "employee-role-setup",
-          "title": "Employee Role Setup",
-          "description": "Create and configure employee roles with the right permissions for your restaurant team.",
+          "id": "employee-pin-setup",
+          "title": "Employee: PIN Code & POS Role (POS Access)",
+          "description": "Add the staff who use the POS: give each one a 4-digit passcode (PIN) and a POS role that controls what they can do on the POS.",
           "tags": [
-            "hrm",
             "employee",
+            "pin",
+            "passcode",
             "role",
-            "permissions"
+            "pos",
+            "staff",
+            "hrm",
+            "frontend"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Employee_Role_Setup__I3O8r_hfSu2bdihH0ACBgg",
-          "steps": 9,
-          "duration": "19 seconds",
+          "icon": "🧑‍🍳",
+          "intro": "**Employees** are your POS staff (frontend). They log in to the POS with a **4-digit passcode**, and their **POS role** decides what they can do on the POS, e.g. give a discount or void an item. To give someone access to the Portal (backend), add them as a **Team Member** instead.\n\n**Example used in this guide:** a cashier **Siti** at **MIPOS Cafe** with passcode **2580**.\n\nCreate the **POS role first** (Step 1), then the employee (Step 2).",
           "sections": [
             {
-              "title": "Overview",
-              "text": "This guide walks you through creating and configuring employee roles in the FeedMe Portal. Roles define what each team member can access and do within the system."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open HRM → Employee",
+              "subtitle": "Apps menu → HRM → Employee",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to HRM Settings",
-                      "text": "In the FeedMe Portal, go to the left sidebar and click on **\"HRM\"** to expand the HRM menu options."
+                      "title": "Open \"Employee\"",
+                      "text": "Open the apps menu at the top left and choose **HRM**.\n\n1. Click **Employee** in the left menu.\n2. The **Role** tab has your POS roles.\n3. Click **+ Create employee** to add an employee.\n4. Click **⋮** on an employee to **Update** or **Remove** them.",
+                      "images": [
+                        "img/hrm/em-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Create a POS Role",
+              "subtitle": "What staff with this role can do on the POS",
+              "icon": "🛡️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the \"Role\" tab and click \"Create role\"",
+                      "text": "The list shows each role's **Operation** and **Report** permissions and its restaurants. Click **⋮** on a role to change it.",
+                      "images": [
+                        "img/hrm/em-02-roles.webp"
+                      ]
                     },
                     {
-                      "title": "Click on \"Role Management\"",
-                      "text": "Select **\"Role Management\"** from the HRM submenu to access the role configuration page."
-                    },
+                      "title": "Enter the role details, then click \"Create role\"",
+                      "text": "1. **Name**: e.g. *Cashier*.\n2. **Restaurants**: tick the outlets this role is for, or **All**.\n3. **POS Permissions**: open **Operation**, **Report** and **Other**, and tick what this role can do, e.g. **Discount**, **Change Price**, **Void**, **Waive Service Charge**, **Payment**, **Claim Deposit**, **Resend**, **Change Payment Type**.\n4. Click **Create role**.",
+                      "note": "Give each role only what it needs. For example, a cashier may not need **Void** or **Change Price**.",
+                      "images": [
+                        "img/hrm/em-03-role-form.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Create the Employee",
+              "subtitle": "Name, 4-digit passcode, outlet and role",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Create New Role",
-                      "text": "Click the **\"+ New Role\"** button in the top-right corner to start creating a new employee role."
-                    },
+                      "title": "Click \"Create employee\" and fill in the details",
+                      "text": "Go back to the **Employee** tab and click **+ Create employee**.\n\n1. **Master User**: leave this off for normal staff. A master user cannot be changed on the POS and is managed under **Team members**.\n2. **Name**: e.g. *Siti*.\n3. **Passcode**: the **4-digit PIN** the employee types to log in to the POS, e.g. *2580*. Or choose the outlet first and click **Generate code**.\n4. **Outlet & Role Assignment**: choose the **Restaurant** and the employee's **Role** there. Click **+ Add another** if they work at more outlets.\n5. Click **Create**.",
+                      "note": "Give every employee their own passcode, and ask them not to share it.",
+                      "images": [
+                        "img/hrm/em-04-create.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change or Remove an Employee",
+              "subtitle": "Update the passcode, outlet or role",
+              "icon": "✏️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Set Role Name and Description",
-                      "text": "Enter a descriptive role name (e.g., \"Kitchen Staff\", \"Cashier\", \"Manager\") and an optional description."
-                    },
+                      "title": "Use the ⋮ menu on the employee",
+                      "text": "- **Update employee**: change the name, passcode, outlet or role, then save.\n- **Remove employee**: when the person no longer works with you.",
+                      "note": "If you see *Cannot update master user*, that person is a master user. Change them under **HRM → Team members**."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Log In on the POS",
+              "subtitle": "Check the new employee can sign in",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Configure Permissions",
-                      "text": "Toggle on the specific permissions for this role — control access to Menu, Orders, Reports, Settings, and other modules."
-                    },
-                    {
-                      "title": "Save the Role",
-                      "text": "Click **\"Save\"** to create the role. You can now assign it to employees in the Employee Management section."
+                      "title": "The employee logs in with their passcode",
+                      "text": "On the POS of their outlet, the employee enters their **4-digit passcode**. Their **POS role** decides which actions they can use.\n\nIf a new employee cannot log in yet, close and reopen the FeedMe POS app, then try again."
                     }
                   ]
                 }
@@ -2201,37 +2271,174 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "employee-pin-setup",
-          "title": "Employee PIN Setup",
-          "description": "Set up employee PINs for secure access to the POS system.",
+          "id": "team-member-setup",
+          "title": "Team Member: Portal Access (Backend)",
+          "description": "Give owners, managers or staff access to the FeedMe Portal (backend): choose the outlets they manage, what they can do in the Portal, and optionally POS access too.",
           "tags": [
-            "hrm",
-            "employee",
-            "pin",
-            "security"
+            "team member",
+            "portal access",
+            "backend",
+            "permission",
+            "role",
+            "hrm"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Employee_PIN_Setup__i64ZSSlYQ5CjbQmrbebdvg",
+          "icon": "🧑‍💻",
+          "intro": "**Team members** can log in to the **FeedMe Portal** (backend), e.g. to change the menu or check reports. Each team member uses **their own FeedMe account** (phone number or email). You choose which outlets they manage and which Portal permissions they have.\n\n**Example used in this guide:** a Portal role called **Outlet Manager**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "This guide shows you how to set up and manage employee PINs for POS system access control."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open HRM → Team members",
+              "subtitle": "Apps menu → HRM → Team members",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Employee Management",
-                      "text": "Navigate to **HRM → Employee** in the FeedMe Portal."
-                    },
+                      "title": "Open \"Team members\"",
+                      "text": "1. Click **Team members** in the HRM left menu.\n2. The **Roles** tab has your Portal permission roles.\n3. Click **+ Add member** to add a team member.\n4. **Permission** shows how many Portal permissions each member has, and **POS Access** shows if they can also use the POS.\n5. Click **⋮** to **Update** or **Remove** a member.",
+                      "images": [
+                        "img/hrm/tm-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Create a Portal Role (Optional)",
+              "subtitle": "A ready-made set of Portal permissions",
+              "icon": "🛡️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Select Employee",
-                      "text": "Click on the employee you want to set a PIN for."
-                    },
+                      "title": "Open the \"Roles\" tab, click \"Create role\", then \"Create\"",
+                      "text": "A role saves time when several members need the same permissions.\n\n1. **Role name**: e.g. *Outlet Manager*.\n2. **Include permissions from other roles** (optional): copy the permissions of roles you already have.\n3. **Permissions**: tick what this role can do in each area, e.g. **Inventory**, **HRM**, **CRM**, **Payment** and **Menu**. Some areas have **Manage**, **View** and **Edit** columns.\n4. Click **Create**.",
+                      "images": [
+                        "img/hrm/tm-04-role.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Add the Team Member",
+              "subtitle": "Find them by phone number or email",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Set PIN",
-                      "text": "Enter a unique PIN code for the employee. This PIN will be used to log in to the POS system."
+                      "title": "Click \"Add member\", search for the person, then click \"Add\"",
+                      "text": "1. Choose **Phone number** or **Email**, and type the phone number or email of the person's FeedMe account.\n2. Click **Search user** and check that the right person shows.\n3. Click **Add**.",
+                      "note": "The person needs a FeedMe account with that phone number or email. Ask them for the exact number or email they sign in with.",
+                      "images": [
+                        "img/hrm/tm-02-add.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Set Where They Work and What They Can Do",
+              "subtitle": "Outlets, POS access and Portal access",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click ⋮ → \"Update member\" and set their access",
+                      "text": "1. **Where they work**: the **restaurants** and **warehouses** they can manage, and the **POS roles** they can be given.\n2. **POS access** (optional): turn on to let them use the POS too. Pick the restaurants, their POS role and a passcode.\n3. **Portal access**: turn on, then choose a **Permission Role** (from Step 1), or tick permissions one by one under Inventory, HRM, CRM, Payment and more.\n4. Click **Update**.",
+                      "note": "When someone should no longer use the Portal, click **⋮ → Remove member**.",
+                      "images": [
+                        "img/hrm/tm-03-member.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-access-codes",
+          "title": "POS Access Codes (Single-Use Approval Codes)",
+          "description": "Create single-use codes that approve sensitive POS actions such as a refund, a void or opening the cash drawer, and revoke codes you no longer need.",
+          "tags": [
+            "pos access",
+            "access code",
+            "approval",
+            "refund",
+            "void",
+            "open drawer",
+            "hrm"
+          ],
+          "icon": "🔑",
+          "intro": "**POS Access codes** are **single-use codes** that approve sensitive actions on the POS, such as a **refund**, a **void** or **opening the cash drawer**. Each code works **once**.\n\n**Example used in this guide:** three codes named **Refund - Cashier 1** that allow **Void item / bill** and **Refund**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open HRM → POS Access",
+              "subtitle": "Apps menu → HRM → POS Access",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"POS Access\"",
+                      "text": "1. Click **POS Access** in the HRM left menu.\n2. Click **+ Create Access Codes** to make new codes.\n3. Each row shows the **code** (click the copy icon to copy it), its name, the actions it allows and the outlet.\n4. **Status**: **Active** = not used yet, **Used** = already used.\n5. **Revoke** cancels an active code, so it can no longer be used.",
+                      "note": "Use the **Action**, **Restaurant** and **Status** filters, or the search box, to find a code.",
+                      "images": [
+                        "img/hrm/pa-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Create Access Codes",
+              "subtitle": "Name, outlet, allowed actions and how many",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Fill in the details, then click \"Create\"",
+                      "text": "1. **Name**: who or what the codes are for, e.g. *Refund - Cashier 1*.\n2. **Restaurant**: the outlet where the codes work.\n3. **Actions**: tick what the codes can approve: **Resend to kitchen**, **Open drawer**, **Open / Close counter**, **Apply discount**, **Input Custom Price**, **Void item / bill**, **Change payment method**, **Refund**.\n4. **Number of codes**: how many codes to make, e.g. *3*.\n5. Click **Create**.",
+                      "images": [
+                        "img/hrm/pa-02-create.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Use and Manage the Codes",
+              "subtitle": "Give a code, then check its status",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Give a code when approval is needed",
+                      "text": "Copy a code from the list and give it to the staff member. When the POS asks for approval for one of the allowed actions, they enter the code. After it is used, its status changes to **Used**.\n\nClick **Revoke** on codes you no longer need, e.g. when a staff member leaves.",
+                      "note": "Keep codes private, like a password. Anyone with an active code can do the allowed actions once."
                     }
                   ]
                 }
