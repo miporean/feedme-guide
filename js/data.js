@@ -1503,6 +1503,133 @@ const SITE_DATA = {
           ]
         },
         {
+          "id": "payment-setup",
+          "title": "Payment Setup",
+          "description": "Add and manage the payment methods your POS accepts: built-in types such as DuitNow or Touch 'n Go, your own custom ones such as Bank Transfer, opening the cash drawer, and card or wallet reconcile.",
+          "tags": [
+            "payment",
+            "payment type",
+            "cash drawer",
+            "reconcile",
+            "card",
+            "e-wallet",
+            "operation",
+            "setup"
+          ],
+          "icon": "💳",
+          "intro": "**Example used in this guide:** the outlet **MIPOS Cafe**, adding a custom **Bank Transfer** payment and a **Card Terminal** payment that asks for the card type.\n\nPayment types are set **for each outlet** in **FeedMe Portal → Restaurant Operation → Payment**. They are the payment methods staff choose at checkout on the POS.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open the Payment Page",
+              "subtitle": "Restaurant Operation → Payment",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Payment\" and choose the outlet",
+                      "text": "Open the apps menu at the top left and choose **Restaurant Operation**.\n\n1. Click **Payment** in the left menu.\n2. **Choose the outlet** at the top.\n3. Click **+ Add Payment Type** to add a payment.\n4. The list shows if each payment opens the cash drawer (**Pulse Drawer**) and its **Type**: **Default** (built-in) or **Custom** (made by you).\n5. Click the pencil to **edit** a payment, or the bin to **delete** it.",
+                      "note": "Use **Search payment type** at the top right to find a payment quickly.",
+                      "images": [
+                        "img/payment-setup/pay-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Add a Payment Type",
+              "subtitle": "A built-in type, or your own custom one",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose a built-in payment type, or \"Custom\"",
+                      "text": "Click **+ Add Payment Type** and open **Select Payment Type**.\n\n- Choose a **built-in** type from the list, e.g. **ALI PAY**, **BOOST**, **GRAB PAY** or **DEBIT CARD**.\n- Choose **Custom** to make your own, e.g. *Bank Transfer* or *Shopee Food*.",
+                      "images": [
+                        "img/payment-setup/pay-02-types.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the details, then click \"Save\"",
+                      "text": "1. **Select Payment Type**: e.g. **Custom**.\n2. **Payment Name**: the name staff see on the POS, e.g. *Bank Transfer*.\n3. **Pulse Drawer**: turn on to **open the cash drawer** after checkout with this payment. Usually only for cash.\n4. **Reconcile**: choose **No reconcile** unless you need it (see the next section).\n5. Click **Save**.",
+                      "images": [
+                        "img/payment-setup/pay-03-custom.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Reconcile: Ask for the Card or Wallet Type",
+              "subtitle": "e.g. Visa / Mastercard, or Touch 'n Go / Boost",
+              "icon": "🧾",
+              "tone": "purple",
+              "text": "With reconcile on, the POS **asks staff to pick the card or wallet type after checkout** with this payment. This helps you match your sales with the card terminal or e-wallet reports.",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose card or wallet type and list the types",
+                      "text": "1. Choose **Reconcile with card type** or **Reconcile with wallet type**.\n2. Type each type under **Supported Card Types** (or **Supported Wallet Types**), e.g. *Visa* and *Mastercard*.\n3. Click **Add Card Type** (or **Add Wallet Type**) to add another. Drag ☰ to change the order.\n4. Click **Save**.",
+                      "note": "**Do not press Enter** after typing in these boxes, as it can save the form early. Click the next box instead.",
+                      "images": [
+                        "img/payment-setup/pay-04-reconcile.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Edit or Delete a Payment Type",
+              "subtitle": "Change the cash drawer or reconcile settings",
+              "icon": "✏️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click the pencil, make your changes, then click \"Save\"",
+                      "text": "- **Default** payments (e.g. *CASH*, *TOUCH N GO*): the name cannot be changed. You can only turn **Pulse Drawer** on or off.\n- **Custom** payments (e.g. *GrabFood*): you can change the name, **Pulse Drawer** and **Reconcile**.\n\nTo remove a payment you no longer use, click the bin on its row.",
+                      "note": "Check that a payment is no longer used at the outlet before you delete it.",
+                      "images": [
+                        "img/payment-setup/pay-05-edit-default.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check It on the POS",
+              "subtitle": "Make a test checkout",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Make a test checkout",
+                      "text": "On the POS of that outlet, start a test checkout. The new payment should appear in the payment list.\n\n- With **Pulse Drawer** on, the cash drawer opens after payment.\n- With **Reconcile** on, the POS asks for the card or wallet type.\n\nIf the new payment does not show yet, close and reopen the FeedMe POS app, then try again."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "reason-template-setup",
           "title": "Reason Template Setup",
           "description": "Set the list of reasons staff choose from when they void, refund, reject an order, give a discount or change menu availability.",
