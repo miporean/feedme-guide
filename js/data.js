@@ -793,7 +793,7 @@ const SITE_DATA = {
             "menu"
           ],
           "icon": "📒",
-          "intro": "**Example used in this guide:** the **Grab Food** catalog, and a new **Foodpanda** catalog.\n\nA catalog is a separate list of products with its own prices and tax setting, used for example by delivery companies. Your main menu (**Master product**) has all your products. Catalogs are set in **FeedMe Portal → Menu → Catalog**. When you finish, **Publish** the menu (last section).",
+          "intro": "**Example used in this guide:** the **Grab Food** catalog, and a new **Foodpanda** catalog.\n\nA catalog is a separate list of products with its own prices and tax setting, used for example by delivery companies. Your main menu (**Master product**) has all your products. Catalogs are set in **FeedMe Portal → Menu → Catalog**. After creating a catalog, **choose it for the outlet** and **Publish** (last two sections).",
           "sections": [
             {
               "style": "accordion",
@@ -871,6 +871,35 @@ const SITE_DATA = {
                       "note": "A catalog used by delivery companies affects the prices customers pay there. After changing a catalog, check its prices before you publish.",
                       "images": [
                         "img/catalog/ca-04-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Use the Catalog at an Outlet",
+              "subtitle": "Menu → Publish → click the outlet → choose or tick the catalog",
+              "icon": "🏪",
+              "tone": "amber",
+              "text": "A new catalog is **not used anywhere** until you choose it for an outlet. Do this after you create the catalog.",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click the outlet",
+                      "text": "Open **Publish** in the Menu's left menu. The list shows which catalog each outlet uses for **Default**, **POS takeaway** and **Pick up**.\n\nClick the outlet's name, e.g. *MIPOS Cafe*.",
+                      "images": [
+                        "img/catalog/ca-05-publish-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose or tick the catalog, then click \"Update\"",
+                      "text": "1. **Default catalog**: the outlet's main menu.\n2. **POS takeaway catalog**: the menu for takeaway orders on the POS.\n3. **Pick up catalog**: the menu for pick-up orders.\n4. **Additional catalog**: tick the extra catalogs this outlet can use for tables and delivery, e.g. *Grab Food* or *Foodpanda*.\n5. Click **Update**.",
+                      "note": "Then **Publish** the outlet (next section) so the POS gets the catalog.",
+                      "images": [
+                        "img/catalog/ca-06-update-catalog.webp"
                       ]
                     }
                   ]
