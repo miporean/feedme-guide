@@ -664,3 +664,39 @@ details.wke-help p {
   font-weight: 600;
   color: var(--text);
 }
+
+/* ---------- card editor (Home section cards and category cards) ---------- */
+.wke-card-panel {
+  max-width: 780px;
+  align-self: flex-start;
+  max-height: calc(100vh - 48px);
+  margin-top: 4vh;
+}
+
+.wke-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.wke-card-preview-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.wke-card-preview {
+  pointer-events: none;
+  cursor: default;
+  padding: 24px;
+}
+
+@media (max-width: 760px) {
+  .wke-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -36,6 +36,16 @@ export async function db(env) {
         updated_at TEXT NOT NULL,
         updated_by TEXT
       )`),
+      // Staff edits to the cards on the Home and Portal pages (name, description,
+      // icon, colour). kind = 'section' (Home cards) or 'category'.
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_cards (
+        kind TEXT NOT NULL,
+        id TEXT NOT NULL,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        updated_by TEXT,
+        PRIMARY KEY (kind, id)
+      )`),
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_images (
         id TEXT PRIMARY KEY,
         mime TEXT NOT NULL,
@@ -79,6 +89,14 @@ export async function getOrder(DB) {
   const order = {};
   results.forEach(r => { try { order[r.category] = JSON.parse(r.ids); } catch (e) {} });
   return order;
+}
+
+// Card edits: { section: { portal: {name, description, icon, color} }, category: { hrm: {…} } }
+export async function getCards(DB) {
+  const { results } = await DB.prepare('SELECT kind, id, data FROM wiki_cards').all();
+  const cards = { section: {}, category: {} };
+  results.forEach(r => { try { if (cards[r.kind]) cards[r.kind][r.id] = JSON.parse(r.data); } catch (e) {} });
+  return cards;
 }
 
 // Deleted pages and categories.

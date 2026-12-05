@@ -1,7 +1,7 @@
 // Public: published pages from the editor, the ids of built-in pages that
 // staff have hidden or deleted (so the browser can drop them), and the ids of
-// deleted categories.
-import { db, json, handleError, rowToPage, getDeleted, getOrder } from '../_lib/db.js';
+// deleted categories, page order and staff edits to the Home / Portal cards.
+import { db, json, handleError, rowToPage, getDeleted, getOrder, getCards } from '../_lib/db.js';
 
 export async function onRequestGet({ env }) {
   try {
@@ -15,7 +15,8 @@ export async function onRequestGet({ env }) {
       pages: live.filter(r => r.published).map(rowToPage),
       hidden: [...live.filter(r => !r.published).map(r => r.id), ...deleted.pages],
       deletedCategories: deleted.categories,
-      order: await getOrder(DB)
+      order: await getOrder(DB),
+      cards: await getCards(DB)
     });
   } catch (e) {
     return handleError(e);

@@ -77,6 +77,49 @@
     return POS_CATS.includes(catId);
   }
 
+  // ===== CARDS (Home sections + categories), editable by staff =====
+  // Built-in look of the four Home cards. heroDesc = subtitle on that section's landing page.
+  const SECTION_BASE = {
+    portal: { name: 'FeedMe Portal', icon: '🖥️', color: '#FF6B35', bgColor: '#FFF0EB', description: 'Menu setup, inventory, promotions, operations, and HR management guides.', heroDesc: 'Setup guides for menu, promotions, operations, and HR management in FeedMe Portal.' },
+    pos: { name: 'FeedMe POS', icon: '📱', color: '#4A6CF7', bgColor: '#EEF2FF', description: 'POS system setup and usage tutorials.', heroDesc: 'Setup guides and tutorials for FeedMe POS system.' },
+    integration: { name: 'Integration Setup', icon: '🔌', color: '#10B981', bgColor: '#ECFDF5', description: 'E-invoicing and accounting software integration setup guides.', heroDesc: '' },
+    troubleshooting: { name: 'Troubleshooting', icon: '🔧', color: '#F59E0B', bgColor: '#FFF8E1', description: 'Common issues and solutions for printers, connectivity, and more.', heroDesc: '' }
+  };
+  let cardEdits = { section: {}, category: {} }; // raw staff edits from D1
+  const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+
+  // A Home section card with any staff edit applied (all text HTML-escaped).
+  function sectionInfo(id) {
+    const base = SECTION_BASE[id];
+    const o = cardEdits.section[id] || {};
+    const esc = WikiRender.esc;
+    return {
+      id,
+      name: o.name ? esc(o.name) : base.name,
+      description: o.description ? esc(o.description) : base.description,
+      heroDesc: o.description ? esc(o.description) : base.heroDesc,
+      icon: o.icon ? WikiRender.icon(o.icon) : base.icon,
+      color: isHex(o.color) ? o.color : base.color,
+      bgColor: isHex(o.color) ? o.color + '1A' : base.bgColor
+    };
+  }
+
+  // Values shown in the card editor: the staff edit, or the built-in values.
+  function rawCard(kind, id) {
+    const o = cardEdits[kind][id];
+    if (o) return { name: o.name || '', description: o.description || '', icon: o.icon || '', color: o.color || '' };
+    const base = kind === 'section' ? SECTION_BASE[id] : CAT_BASE.get(id);
+    const plain = s => String(s || '').replace(/&amp;/g, '&');
+    return base ? { name: plain(base.name), description: plain(base.description), icon: base.icon || '', color: base.color || '' } : null;
+  }
+
+  // Staff-only pencil on a card (the card itself still opens on click).
+  function editCardBtn(kind, id) {
+    if (!admin) return '';
+    const edited = !!cardEdits[kind][id];
+    return `<button type="button" class="wk-card-edit" data-edit-card="${kind}:${id}" title="Edit this card (name, description, icon, colour)">✏️ Edit${edited ? ' <span class="wk-card-edited">edited</span>' : ''}</button>`;
+  }
+
   // Categories inside each top-level section (home cards and top menu).
   function sectionCats(sectionId) {
     if (sectionId === 'pos' || sectionId === 'troubleshooting') {
@@ -138,7 +181,8 @@
   };
 
   // Staff-only "Delete category" button for a category page.
-  function categoryActions(cat) {
+  // cardTarget = the card "✏️ Edit card" opens: this category, or (POS page) the Home section card shown in the header.
+  function categoryActions(cat, cardTarget) {
     if (!admin || !cat) return '';
     if (arrange && arrange.catId === cat.id) {
       return `
@@ -150,6 +194,7 @@
     }
     return `
         <div class="wk-admin-actions">
+          <button type="button" class="wk-btn" data-edit-card="${cardTarget || 'category:' + cat.id}">✏️ Edit card</button>
           ${cat.articles.length > 1 ? `<button type="button" class="wk-btn" data-arrange-start="${cat.id}">⇅ Arrange pages</button>` : ''}
           <button type="button" class="wk-btn wk-btn-danger" data-delete-category="${cat.id}">🗑 Delete category</button>
         </div>`;
@@ -312,44 +357,10 @@
     const posCat = findCategory('pos-setup');
     const posArticleCount = posCat ? posCat.articles.length : 0;
 
-    const topSections = [
-      {
-        id: 'portal',
-        name: 'FeedMe Portal',
-        icon: '🖥️',
-        color: '#FF6B35',
-        bgColor: '#FFF0EB',
-        description: 'Menu setup, inventory, promotions, operations, and HR management guides.',
-        count: portalArticleCount
-      },
-      {
-        id: 'pos',
-        name: 'FeedMe POS',
-        icon: '📱',
-        color: '#4A6CF7',
-        bgColor: '#EEF2FF',
-        description: 'POS system setup and usage tutorials.',
-        count: posArticleCount
-      },
-      {
-        id: 'integration',
-        name: 'Integration Setup',
-        icon: '🔌',
-        color: '#10B981',
-        bgColor: '#ECFDF5',
-        description: 'E-invoicing and accounting software integration setup guides.',
-        count: integrationArticleCount
-      },
-      {
-        id: 'troubleshooting',
-        name: 'Troubleshooting',
-        icon: '🔧',
-        color: '#F59E0B',
-        bgColor: '#FFF8E1',
-        description: 'Common issues and solutions for printers, connectivity, and more.',
-        count: tsArticleCount
-      }
-    ].filter(sec => sectionCats(sec.id).length); // hide sections whose categories were all deleted
+    const counts = { portal: portalArticleCount, pos: posArticleCount, integration: integrationArticleCount, troubleshooting: tsArticleCount };
+    const topSections = Object.keys(SECTION_BASE)
+      .map(id => Object.assign(sectionInfo(id), { count: counts[id] }))
+      .filter(sec => sectionCats(sec.id).length); // hide sections whose categories were all deleted
 
     // Popular articles from all categories
     const popularArticles = [];
@@ -378,6 +389,7 @@
         <div class="categories-grid">
           ${topSections.map((sec, i) => `
             <a class="category-card animate-in" data-category="${sec.id}" style="animation-delay: ${i * 0.1}s">
+              ${editCardBtn('section', sec.id)}
               <div class="card-icon" style="background: ${sec.bgColor}; color: ${sec.color};">${sec.icon}</div>
               <h3>${sec.name}</h3>
               <p>${sec.description}</p>
@@ -448,6 +460,7 @@
   function renderPortal() {
     updateNav('portal');
     const portalCats = SITE_DATA.categories.filter(c => c.section === 'portal');
+    const sec = sectionInfo('portal');
 
     app.innerHTML = `
       <section class="category-hero">
@@ -457,20 +470,22 @@
           Portal
         </div>
         <div class="category-hero-content">
-          <div class="category-hero-icon" style="background: #FFF0EB; color: #FF6B35; font-size: 32px;">
-            🖥️
+          <div class="category-hero-icon" style="background: ${sec.bgColor}; color: ${sec.color}; font-size: 32px;">
+            ${sec.icon}
           </div>
           <div>
-            <h1>FeedMe Portal</h1>
-            <p class="subtitle">Setup guides for menu, promotions, operations, and HR management in FeedMe Portal.</p>
+            <h1>${sec.name}</h1>
+            <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
+        ${admin ? `<div class="wk-admin-actions"><button type="button" class="wk-btn" data-edit-card="section:portal">✏️ Edit card</button></div>` : ''}
       </section>
 
       <section class="category-articles">
         <div class="ts-grid">
           ${portalCats.map((cat, i) => `
             <a class="ts-card animate-in" data-category="${cat.id}" style="animation-delay: ${i * 0.08}s; --card-accent: ${cat.color};">
+              ${editCardBtn('category', cat.id)}
               <div class="ts-card-header">
                 <div class="ts-card-icon" style="background: ${cat.bgColor}; color: ${cat.color};">
                   ${cat.icon}
@@ -496,6 +511,7 @@
   function renderPOS() {
     updateNav('pos');
     const posCat = findCategory('pos-setup');
+    const sec = sectionInfo('pos');
 
     app.innerHTML = `
       <section class="category-hero">
@@ -505,15 +521,15 @@
           POS
         </div>
         <div class="category-hero-content">
-          <div class="category-hero-icon" style="background: #EEF2FF; color: #4A6CF7; font-size: 32px;">
-            📱
+          <div class="category-hero-icon" style="background: ${sec.bgColor}; color: ${sec.color}; font-size: 32px;">
+            ${sec.icon}
           </div>
           <div>
-            <h1>FeedMe POS</h1>
-            <p class="subtitle">Setup guides and tutorials for FeedMe POS system.</p>
+            <h1>${sec.name}</h1>
+            <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
-        ${categoryActions(posCat)}
+        ${categoryActions(posCat, 'section:pos')}
       </section>
 
       <section class="category-articles">
@@ -835,6 +851,15 @@
     document.querySelectorAll('[data-delete-category]').forEach(el => {
       el.addEventListener('click', () => deleteCategory(el.getAttribute('data-delete-category')));
     });
+    // Pencil on a card: edit the card, don't open it.
+    document.querySelectorAll('[data-edit-card]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const [kind, id] = el.getAttribute('data-edit-card').split(':');
+        openCardEditor(kind, id);
+      });
+    });
 
     // Home page clicks
     document.querySelectorAll('[data-page="home"]').forEach(el => {
@@ -956,11 +981,29 @@
   const BUILTIN_IDS = new Set(BUILTIN.flatMap(c => c.pages.map(p => p.id)));
 
   const ALL_CATEGORIES = SITE_DATA.categories.slice();
+  // Built-in card look of every category, so a staff edit can be undone ("Reset to original").
+  const CAT_BASE = new Map(ALL_CATEGORIES.map(c => [c.id, { name: c.name, description: c.description, icon: c.icon, color: c.color, bgColor: c.bgColor }]));
+
+  // Apply staff card edits to the categories (all text HTML-escaped; icon may be an uploaded image).
+  function applyCards(cards) {
+    cardEdits = { section: (cards && cards.section) || {}, category: (cards && cards.category) || {} };
+    const esc = WikiRender.esc;
+    ALL_CATEGORIES.forEach(cat => {
+      const base = CAT_BASE.get(cat.id);
+      const o = cardEdits.category[cat.id] || {};
+      cat.name = o.name ? esc(o.name) : base.name;
+      cat.description = o.description ? esc(o.description) : base.description;
+      cat.icon = o.icon ? WikiRender.icon(o.icon) : base.icon;
+      cat.color = isHex(o.color) ? o.color : base.color;
+      cat.bgColor = isHex(o.color) ? o.color + '1A' : base.bgColor;
+    });
+  }
 
   // Rebuild every category: built-in pages, replaced by their edited copy if
   // there is one, then pages created in the editor. Deleted categories (and
   // the pages in them) are left out.
-  function mergePages(pages, hidden, deletedCategories, order) {
+  function mergePages(pages, hidden, deletedCategories, order, cards) {
+    applyCards(cards);
     const byId = new Map(pages.map(p => [p.id, p]));
     const hiddenIds = new Set(hidden || []);
     const deletedCats = new Set(deletedCategories || []);
@@ -1003,7 +1046,7 @@
     try {
       data = await getJson(admin ? '/admin/api/pages' : '/api/pages');
     } catch (e) { /* editor storage not set up yet — built-in pages still work */ }
-    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards);
     customLoaded = true;
     renderAdminBar();
     render();
@@ -1017,7 +1060,24 @@
 
   async function reloadCustomPages() {
     const data = await getJson('/admin/api/pages');
-    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards);
+  }
+
+  // Staff: edit a Home section card or a category card (name, description, icon, colour).
+  async function openCardEditor(kind, id) {
+    if (!admin) return;
+    const values = rawCard(kind, id);
+    if (!values) return;
+    try { await loadEditor(); } catch (e) { alert(e.message); return; }
+    window.WikiEditor.openCard({
+      kind, id, values,
+      edited: !!cardEdits[kind][id],
+      where: kind === 'section' ? 'Card on the Home page' : 'Category card (Portal page and the category page header)',
+      onSaved: async () => {
+        await reloadCustomPages();
+        render();
+      }
+    });
   }
 
   // ===== MIPOS STAFF TOOLS =====
@@ -1054,7 +1114,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=24';
+        s.src = 'js/editor.js?v=25';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

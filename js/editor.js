@@ -18,6 +18,7 @@
   let dirty = false;
   let saving = false;
   let uploading = 0;
+  let card = null;       // { kind, id, edited, where, onSaved } while editing a Home / category card
 
   // ---------- blank building blocks ----------
   const blankStep = () => ({ title: '', text: '', note: '', images: [] });
@@ -88,6 +89,20 @@
           sections: [blankSection()]
         };
     withDefaults(state);
+    card = null;
+    mount();
+  }
+
+  // Edit a card: { kind: 'section'|'category', id, values: {name, description, icon, color}, edited, where, onSaved }
+  function openCard(options) {
+    card = { kind: options.kind, id: options.id, edited: !!options.edited, where: options.where || '', onSaved: options.onSaved };
+    opts = options;
+    state = Object.assign({ name: '', description: '', icon: '', color: '#FF6B35' }, options.values);
+    if (!/^#[0-9a-f]{6}$/i.test(state.color)) state.color = '#FF6B35';
+    mount();
+  }
+
+  function mount() {
     mode = 'edit';
     dirty = false;
     saving = false;
@@ -116,6 +131,7 @@
     document.body.classList.remove('wke-open');
     if (root) root.remove();
     root = null;
+    card = null;
   }
 
   function onKey(e) {
@@ -133,12 +149,13 @@
     const link = document.createElement('link');
     link.id = 'wkeCss';
     link.rel = 'stylesheet';
-    link.href = 'css/editor.css?v=24';
+    link.href = 'css/editor.css?v=25';
     document.head.appendChild(link);
   }
 
   // ---------- rendering ----------
   function render() {
+    if (card) { renderCard(); return; }
     const scroll = root.querySelector('.wke-body') ? root.querySelector('.wke-body').scrollTop : 0;
     const isNew = !state.id;
     root.innerHTML = `
@@ -171,6 +188,86 @@
         </div>
       </div>`;
     root.querySelector('.wke-body').scrollTop = scroll;
+  }
+
+  // ---------- card editor (Home section cards and category cards) ----------
+  function cardPreviewHtml() {
+    const c = state.color;
+    return `
+      <div class="category-card wke-card-preview">
+        <div class="card-icon" style="background: ${c}1A; color: ${c};">${R.icon(state.icon) || '<span class="wke-icon-empty">no icon</span>'}</div>
+        <h3>${esc(state.name || 'Card name')}</h3>
+        <p>${esc(state.description)}</p>
+      </div>`;
+  }
+
+  function renderCard() {
+    root.innerHTML = `
+      <div class="wke-panel wke-card-panel" role="dialog" aria-label="Edit card">
+        <header class="wke-head">
+          <div class="wke-head-title">
+            <strong>Edit card</strong>
+            <span class="wke-head-sub">${esc(card.where)}${card.edited ? ' · edited' : ' · built-in'}</span>
+          </div>
+          <div class="wke-head-actions">
+            ${card.edited ? '<button type="button" class="wk-btn wk-btn-danger" data-act="reset-card" title="Go back to the original name, description, icon and colour">↺ Reset to original</button>' : ''}
+            <button type="button" class="wk-btn" data-act="cancel">Cancel</button>
+            <button type="button" class="wk-btn wk-btn-primary" data-act="save" ${saving || uploading ? 'disabled' : ''}>${saving ? 'Saving…' : 'Save card'}</button>
+          </div>
+        </header>
+        <div class="wke-msg" id="wkeMsg" hidden></div>
+        <div class="wke-body">
+          <div class="wke-card-grid">
+            <div>
+              ${field('Name', 'name', state.name, 'maxlength="60"')}
+              ${area('Description', 'description', state.description, 'maxlength="240"', 'One or two short sentences.', '', 3)}
+              <div class="wke-grid">
+                ${iconField('Icon', 'icon', state.icon)}
+                <label class="wke-field">
+                  <span>Colour</span>
+                  <input type="color" data-path="color" value="${esc(state.color)}">
+                </label>
+              </div>
+            </div>
+            <div>
+              <div class="wke-card-preview-label">Preview</div>
+              <div id="wkeCardPreview">${cardPreviewHtml()}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  async function postCard(body) {
+    const res = await fetch('/admin/api/cards', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ kind: card.kind, id: card.id }, body))
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) throw new Error('Your MIPOS login has expired. Open /admin in a new tab to log in again, then try again.');
+    if (!res.ok) throw new Error(data.error || 'Save failed (' + res.status + ')');
+  }
+
+  async function saveCard(reset) {
+    if (saving || uploading) return;
+    if (!reset && !String(state.name || '').trim()) { showMsg('Please enter a name.', true); return; }
+    if (reset && !confirm('Reset this card to its original name, description, icon and colour?')) return;
+    saving = true;
+    render();
+    try {
+      await postCard(reset ? { action: 'reset' } : { name: state.name, description: state.description, icon: state.icon, color: state.color });
+      const done = card.onSaved;
+      dirty = false;
+      saving = false;
+      close(true);
+      done();
+    } catch (err) {
+      saving = false;
+      render();
+      showMsg(err.message, true);
+    }
   }
 
   function previewHtml() {
@@ -393,6 +490,7 @@
     else value = el.value;
     setPath(path, value);
     dirty = true;
+    if (card) { const p = root.querySelector('#wkeCardPreview'); if (p) p.innerHTML = cardPreviewHtml(); return; }
     // Selects/checkboxes can change headings or numbering — redraw on change.
     if (e.type === 'change' && (el.tagName === 'SELECT' || kind === 'bool')) render();
   }
@@ -406,6 +504,7 @@
     if (act === 'mode') { mode = btn.getAttribute('data-mode'); render(); return; }
     if (act === 'cancel') { close(false); return; }
     if (act === 'save') { save(); return; }
+    if (act === 'reset-card') { saveCard(true); return; }
     if (act === 'add-img') { pickImages(path); return; }
     if (act === 'icon') { openPicker(btn, path); return; }
 
@@ -682,6 +781,7 @@
   }
 
   async function save() {
+    if (card) { saveCard(false); return; }
     if (saving || uploading) return;
     if (!state.title || !state.title.trim()) {
       mode = 'edit';
@@ -714,5 +814,5 @@
     }
   }
 
-  window.WikiEditor = { open };
+  window.WikiEditor = { open, openCard };
 })();
