@@ -508,6 +508,399 @@ const SITE_DATA = {
           ]
         },
         {
+          "id": "order-pacing-guide",
+          "title": "Order Pacing (Serve Later)",
+          "description": "Send some dishes to the kitchen later than the rest of the order, e.g. desserts 15 minutes after the mains, using a timing preset linked to products.",
+          "tags": [
+            "order pacing",
+            "serve later",
+            "delay",
+            "kitchen",
+            "timing",
+            "menu"
+          ],
+          "icon": "⏱️",
+          "intro": "**Example used in this guide:** a **Dessert later** preset that sends desserts to the kitchen **15 minutes** later than the other dishes.\n\nOrder pacing is set in **FeedMe Portal → Menu → Order pacing**. When you finish, **Publish** the menu (last section) so the POS gets the change.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open Order Pacing",
+              "subtitle": "Menu → Order pacing",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Order pacing\" and add a timing preset",
+                      "text": "1. Click **Order pacing** in the Menu's left menu.\n2. Click **+ Add timing preset**.",
+                      "images": [
+                        "img/order-pacing/op-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Create a Timing Preset",
+              "subtitle": "Name, delay and the products that use it",
+              "icon": "⏱️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Enter the name and delay, link the products, then click \"Create\"",
+                      "text": "1. **Preset name**: e.g. *Dessert later*. Click **文A** to add the name in other languages.\n2. **Delay (mins)**: how many minutes later the item is sent to the kitchen, e.g. **15**.\n3. **Link product**: choose the products that use this delay (next step).\n4. Click **Create**.",
+                      "images": [
+                        "img/order-pacing/op-02-form.webp"
+                      ]
+                    },
+                    {
+                      "title": "Tick the products, then click \"Confirm\"",
+                      "text": "Tick the products that should be sent later. Tick a category name to select all its products. Then click **Confirm**. The products show in the preset's list.",
+                      "note": "A product's own **Order Pacing → Serve later** switch is on its product page (see the **Edit a Product** page).",
+                      "images": [
+                        "img/order-pacing/op-03-link.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cooking-guide-setup",
+          "title": "Cooking Guide",
+          "description": "Write step-by-step cooking instructions for your dishes, with values such as cooking time, and link them to products for your kitchen staff.",
+          "tags": [
+            "cooking guide",
+            "recipe",
+            "kitchen",
+            "kds",
+            "steps",
+            "instruction",
+            "menu"
+          ],
+          "icon": "👨‍🍳",
+          "intro": "**Example used in this guide:** a **Fried Chicken Set** guide with the step *Fry the chicken for 8 minutes, until golden brown.*\n\nCooking guides are set in **FeedMe Portal → Menu → Cooking guide**. When you finish, **Publish** the menu (last section).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open Cooking Guide",
+              "subtitle": "Menu → Cooking guide",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Cooking guide\"",
+                      "text": "1. Click **Cooking guide** in the Menu's left menu.\n2. Click **+ Add guide** for a new guide.\n3. Click a guide in the list to edit it. The list shows each guide's linked products and number of steps.",
+                      "images": [
+                        "img/cooking-guide/cg-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Create a Cooking Guide",
+              "subtitle": "Name, steps and products",
+              "icon": "👨‍🍳",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Enter the guide name, add steps, link products, then click \"Add\"",
+                      "text": "1. **Guide name**: e.g. *Fried Chicken Set*.\n2. **Add step**: add each cooking step (next step).\n3. **Link product**: choose the products this guide is for.\n4. Click **Add**.",
+                      "note": "Type the **Guide name** first. The Portal asks for it before you can add a step.",
+                      "images": [
+                        "img/cooking-guide/cg-02-form.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add a step: variables and instruction",
+                      "text": "1. **Variables** (optional): click **+ Add variable** and enter a **Key** and **Value**, e.g. key *minutes*, value *8*. The key must be **lowercase letters only**, with no spaces.\n2. **Instruction**: type what to do. Click a variable's name above the box to put it in the text. It shows as `{{minutes}}`, e.g. *Fry the chicken for {{minutes}} minutes, until golden brown.*\n3. Click **Add**. Add the other steps the same way.",
+                      "images": [
+                        "img/cooking-guide/cg-03-step.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Edit a Cooking Guide",
+              "subtitle": "Change steps or linked products",
+              "icon": "✏️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click the guide, make your changes, then click \"Update\"",
+                      "text": "1. **Steps**: drag ☰ to change the order, or click the bin to remove a step. Click **+ Add step** for a new one.\n2. **Linked products**: click **Link product** to add or remove products.\n3. Click **Update**.",
+                      "images": [
+                        "img/cooking-guide/cg-04-edit.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "serving-sequence-guide",
+          "title": "Serving Sequence",
+          "description": "Set the order dishes are served in, e.g. starters, then mains, then desserts, by putting dishes into named sequences.",
+          "tags": [
+            "serving sequence",
+            "course",
+            "order",
+            "kitchen",
+            "menu"
+          ],
+          "icon": "🔢",
+          "intro": "**Example used in this guide:** a sequence called **Mains** with the **Roasted Delight** dishes.\n\nServing sequences are set in **FeedMe Portal → Menu → Serving sequence**. When you finish, **Publish** the menu (last section).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open Serving Sequence",
+              "subtitle": "Menu → Serving sequence",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Serving sequence\" and add a sequence",
+                      "text": "1. Click **Serving sequence** in the Menu's left menu.\n2. Click **+ Add sequence**.",
+                      "images": [
+                        "img/serving-sequence/ss-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Create a Sequence",
+              "subtitle": "Name the course and tick its dishes",
+              "icon": "🔢",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Enter the name, tick the dishes, then click \"Add sequence\"",
+                      "text": "1. **Sequence name**: e.g. *Starters*, *Mains* or *Desserts*.\n2. Use the search box, **Select all**, **Expand all** or **Collapse all** to find dishes quickly.\n3. **Tick the dishes** in this sequence. Tick a category name to select all its dishes.\n4. Click **Add sequence**.",
+                      "note": "Make one sequence for each course, e.g. *Starters*, *Mains*, *Desserts*. After saving, check that the list shows them in the order you want them served.",
+                      "images": [
+                        "img/serving-sequence/ss-02-form.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "catalog-guide",
+          "title": "Catalog (Menus for Delivery & Other Channels)",
+          "description": "Make a separate menu (catalog) with its own products, prices and tax setting, e.g. for GrabFood or Foodpanda, and see which outlets use each catalog.",
+          "tags": [
+            "catalog",
+            "delivery",
+            "grabfood",
+            "foodpanda",
+            "price",
+            "markup",
+            "tax",
+            "menu"
+          ],
+          "icon": "📒",
+          "intro": "**Example used in this guide:** the **Grab Food** catalog, and a new **Foodpanda** catalog.\n\nA catalog is a separate list of products with its own prices and tax setting, used for example by delivery companies. Your main menu (**Master product**) has all your products. Catalogs are set in **FeedMe Portal → Menu → Catalog**. When you finish, **Publish** the menu (last section).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open Catalog",
+              "subtitle": "Menu → Catalog",
+              "icon": "🧭",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Catalog\"",
+                      "text": "1. Click **Catalog** in the Menu's left menu.\n2. **Catalog usage**: see which outlets use each catalog.\n3. **+ Add catalog**: make a new catalog.\n4. Click a catalog's name to open it.\n5. Click the copy icon to **duplicate** a catalog, or the bin to **delete** it.",
+                      "note": "The list shows each catalog's **Tax calculation** and whether **Auto link item** is on.",
+                      "images": [
+                        "img/catalog/ca-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check Where Each Catalog Is Used",
+              "subtitle": "Catalog usage",
+              "icon": "🔎",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Catalog usage\"",
+                      "text": "1. **Master product**: your main menu with all products, and the outlets and order types that use it (e.g. Dine-in, Takeaway, Pickup).\n2. Each catalog shows how many products it has and which outlets use it.",
+                      "images": [
+                        "img/catalog/ca-02-usage.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Add a Catalog",
+              "subtitle": "Name, tax, linking and prices",
+              "icon": "➕",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Fill in the catalog details, then click \"Add\"",
+                      "text": "1. **Catalog name**: e.g. *Foodpanda*.\n2. **Tax calculation**: **Automatic** = prices are tax exclusive, and become tax inclusive for orders from a delivery company. **Manual** = set your own tax calculation for this catalog.\n3. **Group product tax**: how items in a group (add-ons, set items) are taxed: the same as the menu setting, with the parent product, or each at its own rate.\n4. **Auto link item**: automatically link products from the main catalog, and choose where they are available.\n5. **Auto markup price**: raise this catalog's prices automatically. Click **Add markup configuration** to set it up.\n6. **Link price tiers**: link a **price group** to this catalog (if none is linked, the base price is used), or use a **Price group rule** for outlets with certain tags.\n7. Click **Add**.",
+                      "images": [
+                        "img/catalog/ca-03-add.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Manage a Catalog",
+              "subtitle": "Products, categories, groups, takeaway and settings",
+              "icon": "🗂️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the catalog and use its tabs",
+                      "text": "1. Tabs: **Product** (the products and prices in this catalog), **Category**, **Group**, **Takeaway** (this catalog's own takeaway charges) and **Setting** (the same settings as when you added it, then click **Save**).\n2. **Link product**: add products from your menu to this catalog.\n3. Click the back arrow to return to the catalog list.",
+                      "note": "A catalog used by delivery companies affects the prices customers pay there. After changing a catalog, check its prices before you publish.",
+                      "images": [
+                        "img/catalog/ca-04-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu to the POS",
+              "subtitle": "Do this every time you add or edit a product",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "When you have finished your changes, open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right) to update every outlet.\n\nWhen it is done, the outlet's **Status** shows **Latest**.",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**. Do it every time you add or edit something in the menu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "create-new-product",
           "title": "How to Create New Product",
           "description": "Learn how to add a new product to your restaurant menu in the FeedMe Portal.",
