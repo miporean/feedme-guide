@@ -1,6 +1,6 @@
 // Admin: list all pages (including drafts) and create/update a page.
-import { db, json, handleError, rowToPage, randomId, HttpError, getDeleted, getOrder, getCards } from '../../_lib/db.js';
-import { normalizePage, slugify } from '../../_lib/page.js';
+import { db, json, handleError, rowToPage, randomId, HttpError, getDeleted, getOrder, getCards, getCustomCategories } from '../../_lib/db.js';
+import { normalizePage, slugify, customCategoryIds } from '../../_lib/page.js';
 
 // Deleted pages and categories are left out of the wiki and listed in `trash`
 // so the Staff page can restore them.
@@ -15,9 +15,11 @@ export async function onRequestGet({ env }) {
       pages: results.filter(r => !deleted.pages.has(r.id)).map(rowToPage),
       hidden: [...deleted.pages],
       deletedCategories: deleted.categories,
+      deletedSections: deleted.sections,
       trash: deleted.trash,
       order: await getOrder(DB),
-      cards: await getCards(DB)
+      cards: await getCards(DB),
+      categories: await getCustomCategories(DB)
     });
   } catch (e) {
     return handleError(e);
@@ -30,12 +32,12 @@ export async function onRequestPost({ request, env, data }) {
       throw new HttpError(415, 'Expected JSON');
     }
     const body = await request.json().catch(() => null);
-    const page = normalizePage(body);
+    const DB = await db(env);
+    const page = normalizePage(body, await customCategoryIds(DB));
     const { category, title, published, ...rest } = page;
     const payload = JSON.stringify(rest);
     if (payload.length > 300000) throw new HttpError(413, 'Page is too large');
 
-    const DB = await db(env);
     const now = new Date().toISOString();
     const who = data.admin.email;
     let id = typeof body.id === 'string' ? body.id : '';

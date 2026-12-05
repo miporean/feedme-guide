@@ -1,7 +1,7 @@
-// Admin: delete a page or category (moves it to the Staff page's "Deleted"
+// Admin: delete a page, category or Home card (moves it to the Staff page's "Deleted"
 // list), or restore one from that list. Nothing is erased.
 import { db, json, handleError, HttpError } from '../../_lib/db.js';
-import { CATEGORIES } from '../../_lib/page.js';
+import { SECTIONS, isKnownCategory } from '../../_lib/page.js';
 
 export async function onRequestPost({ request, env, data }) {
   try {
@@ -10,11 +10,12 @@ export async function onRequestPost({ request, env, data }) {
     }
     const body = await request.json().catch(() => null) || {};
     const { action, kind, id } = body;
-    if (kind !== 'page' && kind !== 'category') throw new HttpError(400, 'Invalid kind');
+    if (kind !== 'page' && kind !== 'category' && kind !== 'section') throw new HttpError(400, 'Invalid kind');
     if (typeof id !== 'string' || !/^[a-z0-9-]{1,80}$/.test(id)) throw new HttpError(400, 'Invalid id');
-    if (kind === 'category' && !CATEGORIES.includes(id)) throw new HttpError(400, 'Unknown category');
 
     const DB = await db(env);
+    if (kind === 'category' && !(await isKnownCategory(DB, id))) throw new HttpError(400, 'Unknown category');
+    if (kind === 'section' && !SECTIONS.includes(id)) throw new HttpError(400, 'Unknown Home card');
     if (action === 'delete') {
       const title = typeof body.title === 'string' ? body.title.trim().slice(0, 200) : '';
       await DB.prepare(

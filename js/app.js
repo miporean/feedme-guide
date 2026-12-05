@@ -65,8 +65,10 @@
   const INTEGRATION_CATS = ['integration-setup'];
   const POS_CATS = ['pos-setup'];
 
+  // Portal category = its section is "portal" (built-in or added by staff).
   function isPortalCategory(catId) {
-    return PORTAL_CATS.includes(catId);
+    const cat = findCategory(catId);
+    return cat ? cat.section === 'portal' : PORTAL_CATS.includes(catId);
   }
 
   function isIntegrationCategory(catId) {
@@ -86,7 +88,37 @@
     troubleshooting: { name: 'Troubleshooting', icon: '🔧', color: '#F59E0B', bgColor: '#FFF8E1', description: 'Common issues and solutions for printers, connectivity, and more.', heroDesc: '' }
   };
   let cardEdits = { section: {}, category: {} }; // raw staff edits from D1
+  let deletedSecs = new Set();                    // Home cards deleted by staff
+  let cardOrder = {};                             // { _home: [ids], _portal: [ids] } from "Arrange cards"
   const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+
+  // Sort items by a saved id list; items not in the list keep their place at the end.
+  function inOrder(items, key) {
+    const ids = cardOrder[key];
+    if (!Array.isArray(ids)) return items;
+    const pos = new Map(ids.map((id, i) => [id, i]));
+    return items.map((it, i) => [it, pos.has(it.id) ? pos.get(it.id) : 1e6 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  }
+
+  // Home page cards: the 4 sections (unless deleted / empty) + categories added with section "home".
+  function homeItems() {
+    const counts = {
+      portal: sectionCats('portal').reduce((n, c) => n + c.articles.length, 0),
+      pos: (findCategory('pos-setup') || { articles: [] }).articles.length,
+      integration: sectionCats('integration').reduce((n, c) => n + c.articles.length, 0),
+      troubleshooting: (findCategory('troubleshooting') || { articles: [] }).articles.length
+    };
+    const sections = Object.keys(SECTION_BASE)
+      .filter(id => sectionCats(id).length)
+      .map(id => Object.assign(sectionInfo(id), { kind: 'section', count: counts[id] }));
+    const own = SITE_DATA.categories.filter(c => c.section === 'home')
+      .map(c => ({ kind: 'category', id: c.id, name: c.name, description: c.description, icon: c.icon, color: c.color, bgColor: c.bgColor, count: c.articles.length }));
+    return inOrder(sections.concat(own), '_home');
+  }
+
+  function portalItems() {
+    return inOrder(SITE_DATA.categories.filter(c => c.section === 'portal'), '_portal');
+  }
 
   // A Home section card with any staff edit applied (all text HTML-escaped).
   function sectionInfo(id) {
@@ -106,6 +138,8 @@
 
   // Values shown in the card editor: the staff edit, or the built-in values.
   function rawCard(kind, id) {
+    const custom = kind === 'category' && findCategory(id) && findCategory(id).custom;
+    if (custom) return Object.assign({}, findCategory(id).raw);
     const o = cardEdits[kind][id];
     if (o) return { name: o.name || '', description: o.description || '', icon: o.icon || '', color: o.color || '' };
     const base = kind === 'section' ? SECTION_BASE[id] : CAT_BASE.get(id);
@@ -113,15 +147,50 @@
     return base ? { name: plain(base.name), description: plain(base.description), icon: base.icon || '', color: base.color || '' } : null;
   }
 
-  // Staff-only pencil on a card (the card itself still opens on click).
+  // Staff-only "✏️ Edit" + "🗑" on a card (the card itself still opens on click).
   function editCardBtn(kind, id) {
     if (!admin) return '';
+    const cat = kind === 'category' && findCategory(id);
     const edited = !!cardEdits[kind][id];
-    return `<button type="button" class="wk-card-edit" data-edit-card="${kind}:${id}" title="Edit this card (name, description, icon, colour)">✏️ Edit${edited ? ' <span class="wk-card-edited">edited</span>' : ''}</button>`;
+    const tag = cat && cat.custom ? ' <span class="wk-card-edited">new</span>' : edited ? ' <span class="wk-card-edited">edited</span>' : '';
+    return `<span class="wk-card-tools">
+      <button type="button" class="wk-card-edit" data-edit-card="${kind}:${id}" title="Edit this card (name, description, icon, colour)">✏️ Edit${tag}</button>
+      <button type="button" class="wk-card-edit wk-card-del" data-card-delete="${kind}:${id}" title="Delete this card (you can restore it from the Staff page)">🗑</button>
+    </span>`;
+  }
+
+  // Staff bar for "Arrange cards" on the Home / Portal page (key = "_home" | "_portal").
+  function cardsBar(key, count, extra) {
+    if (!admin) return '';
+    if (arrange && arrange.catId === key) {
+      return `
+        <div class="wk-admin-actions wk-arrange-bar">
+          <span class="wk-arrange-hint">⇅ Drag the cards, or use ↑ ↓, then save.</span>
+          <button type="button" class="wk-btn wk-btn-primary" data-arrange-save>✓ Save order</button>
+          <button type="button" class="wk-btn" data-arrange-cancel>Cancel</button>
+        </div>`;
+    }
+    return `
+        <div class="wk-admin-actions">
+          ${extra || ''}
+          ${count > 1 ? `<button type="button" class="wk-btn" data-arrange-start="${key}">⇅ Arrange cards</button>` : ''}
+        </div>`;
+  }
+
+  // "+ Add new category" card (section = "home" | "portal").
+  function addCategoryCard(section, cls) {
+    if (!admin) return '';
+    return `
+            <button type="button" class="${cls} wk-add-card" data-add-category="${section}">
+              <span class="wk-add-plus">+</span>
+              <span>Add new category</span>
+              <small>${section === 'home' ? 'Shows as its own card on the Home page' : 'Shows as a card on this Portal page'} · only MIPOS staff can see this</small>
+            </button>`;
   }
 
   // Categories inside each top-level section (home cards and top menu).
   function sectionCats(sectionId) {
+    if (deletedSecs.has(sectionId)) return [];
     if (sectionId === 'pos' || sectionId === 'troubleshooting') {
       const cat = findCategory(sectionId === 'pos' ? 'pos-setup' : 'troubleshooting');
       return cat ? [cat] : [];
@@ -152,7 +221,7 @@
       'integration-setup': 'Integration',
       'troubleshooting': 'Troubleshooting'
     };
-    return map[catId] || catId;
+    return map[catId] || (findCategory(catId) || {}).name || catId;
   }
 
   function searchArticles(query) {
@@ -224,10 +293,35 @@
     }).join('')}</div>`;
   }
 
+  // "Arrange cards": the Home cards (key "_home") or the Portal category cards ("_portal").
+  function cardItems(key) {
+    return key === '_home' ? homeItems() : portalItems().map(c => ({ id: c.id, name: c.name, icon: c.icon, color: c.color, bgColor: c.bgColor }));
+  }
+
+  function cardsArrangeGrid(key) {
+    const byId = new Map(cardItems(key).map(it => [it.id, it]));
+    const list = arrange.ids.map(id => byId.get(id)).filter(Boolean);
+    return `<div class="ts-grid wk-arranging">${list.map((it, i) => `
+            <div class="ts-card wk-arrange-card" draggable="true" data-arrange-id="${it.id}" style="--card-accent: ${it.color};">
+              <div class="wk-arrange-tools">
+                <span class="wk-arrange-num">${i + 1}</span>
+                <span class="wk-arrange-grip" title="Drag to move">⠿</span>
+                <button type="button" data-move="-1" data-id="${it.id}" title="Move earlier" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" data-move="1" data-id="${it.id}" title="Move later" ${i === list.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+              <div class="ts-card-header">
+                <div class="ts-card-icon" style="background: ${it.bgColor}; color: ${it.color};">${it.icon}</div>
+              </div>
+              <h3 class="ts-card-title">${it.name}</h3>
+            </div>`).join('')}</div>`;
+  }
+
   function redrawArrange() {
-    const grid = app.querySelector('.ts-grid');
-    const cat = arrange && findCategory(arrange.catId);
-    if (grid && cat) grid.outerHTML = arrangeGrid(cat);
+    const grid = app.querySelector('.wk-arranging') || app.querySelector('.ts-grid');
+    if (!grid || !arrange) return;
+    if (arrange.cards) { grid.outerHTML = cardsArrangeGrid(arrange.catId); return; }
+    const cat = findCategory(arrange.catId);
+    if (cat) grid.outerHTML = arrangeGrid(cat);
   }
 
   function moveArranged(id, toIndex) {
@@ -265,7 +359,9 @@
     const t = e.target.closest('button');
     if (!t || !admin) return;
     if (t.hasAttribute('data-arrange-start')) {
-      const cat = findCategory(t.getAttribute('data-arrange-start'));
+      const key = t.getAttribute('data-arrange-start');
+      if (key === '_home' || key === '_portal') { arrange = { catId: key, cards: true, ids: cardItems(key).map(it => it.id) }; render(); return; }
+      const cat = findCategory(key);
       if (cat) { arrange = { catId: cat.id, ids: cat.articles.map(a => a.id) }; render(); }
     } else if (t.hasAttribute('data-arrange-cancel')) {
       arrange = null;
@@ -347,20 +443,9 @@
   function renderHome() {
     updateNav('home');
 
-    // Build top-level sections for home
-    const portalCats = SITE_DATA.categories.filter(c => c.section === 'portal');
-    const integrationCats = SITE_DATA.categories.filter(c => c.section === 'integration');
-    const troubleshootingCat = findCategory('troubleshooting');
-    const portalArticleCount = portalCats.reduce((sum, c) => sum + c.articles.length, 0);
-    const integrationArticleCount = integrationCats.reduce((sum, c) => sum + c.articles.length, 0);
-    const tsArticleCount = troubleshootingCat ? troubleshootingCat.articles.length : 0;
-    const posCat = findCategory('pos-setup');
-    const posArticleCount = posCat ? posCat.articles.length : 0;
-
-    const counts = { portal: portalArticleCount, pos: posArticleCount, integration: integrationArticleCount, troubleshooting: tsArticleCount };
-    const topSections = Object.keys(SECTION_BASE)
-      .map(id => Object.assign(sectionInfo(id), { count: counts[id] }))
-      .filter(sec => sectionCats(sec.id).length); // hide sections whose categories were all deleted
+    // Home cards: the sections (hidden when deleted or empty) + categories added on Home, in "Arrange cards" order.
+    const topSections = homeItems();
+    const arranging = admin && arrange && arrange.catId === '_home';
 
     // Popular articles from all categories
     const popularArticles = [];
@@ -386,10 +471,12 @@
 
       <!-- Categories -->
       <section class="categories-section">
+        ${cardsBar('_home', topSections.length)}
+        ${arranging ? cardsArrangeGrid('_home') : `
         <div class="categories-grid">
           ${topSections.map((sec, i) => `
             <a class="category-card animate-in" data-category="${sec.id}" style="animation-delay: ${i * 0.1}s">
-              ${editCardBtn('section', sec.id)}
+              ${editCardBtn(sec.kind, sec.id)}
               <div class="card-icon" style="background: ${sec.bgColor}; color: ${sec.color};">${sec.icon}</div>
               <h3>${sec.name}</h3>
               <p>${sec.description}</p>
@@ -399,7 +486,8 @@
               </div>
             </a>
           `).join('')}
-        </div>
+          ${addCategoryCard('home', 'category-card')}
+        </div>`}
       </section>
 
       <!-- Popular Articles -->
@@ -459,8 +547,9 @@
   // ===== RENDER PORTAL LANDING PAGE =====
   function renderPortal() {
     updateNav('portal');
-    const portalCats = SITE_DATA.categories.filter(c => c.section === 'portal');
+    const portalCats = portalItems();
     const sec = sectionInfo('portal');
+    const arranging = admin && arrange && arrange.catId === '_portal';
 
     app.innerHTML = `
       <section class="category-hero">
@@ -478,10 +567,11 @@
             <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
-        ${admin ? `<div class="wk-admin-actions"><button type="button" class="wk-btn" data-edit-card="section:portal">✏️ Edit card</button></div>` : ''}
+        ${cardsBar('_portal', portalCats.length, '<button type="button" class="wk-btn" data-edit-card="section:portal">✏️ Edit card</button>')}
       </section>
 
       <section class="category-articles">
+        ${arranging ? cardsArrangeGrid('_portal') : `
         <div class="ts-grid">
           ${portalCats.map((cat, i) => `
             <a class="ts-card animate-in" data-category="${cat.id}" style="animation-delay: ${i * 0.08}s; --card-accent: ${cat.color};">
@@ -499,7 +589,8 @@
               </div>
             </a>
           `).join('')}
-        </div>
+          ${addCategoryCard('portal', 'ts-card')}
+        </div>`}
       </section>
     `;
 
@@ -851,7 +942,7 @@
     document.querySelectorAll('[data-delete-category]').forEach(el => {
       el.addEventListener('click', () => deleteCategory(el.getAttribute('data-delete-category')));
     });
-    // Pencil on a card: edit the card, don't open it.
+    // Pencil / bin on a card: edit or delete the card, don't open it.
     document.querySelectorAll('[data-edit-card]').forEach(el => {
       el.addEventListener('click', e => {
         e.preventDefault();
@@ -859,6 +950,17 @@
         const [kind, id] = el.getAttribute('data-edit-card').split(':');
         openCardEditor(kind, id);
       });
+    });
+    document.querySelectorAll('[data-card-delete]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const [kind, id] = el.getAttribute('data-card-delete').split(':');
+        if (kind === 'section') deleteSection(id); else deleteCategory(id);
+      });
+    });
+    document.querySelectorAll('[data-add-category]').forEach(el => {
+      el.addEventListener('click', () => openCategoryCreator(el.getAttribute('data-add-category')));
     });
 
     // Home page clicks
@@ -980,15 +1082,28 @@
   }));
   const BUILTIN_IDS = new Set(BUILTIN.flatMap(c => c.pages.map(p => p.id)));
 
-  const ALL_CATEGORIES = SITE_DATA.categories.slice();
+  const BUILTIN_CATS = SITE_DATA.categories.slice();
+  let ALL_CATEGORIES = BUILTIN_CATS.slice();   // built-in + categories added by staff
   // Built-in card look of every category, so a staff edit can be undone ("Reset to original").
-  const CAT_BASE = new Map(ALL_CATEGORIES.map(c => [c.id, { name: c.name, description: c.description, icon: c.icon, color: c.color, bgColor: c.bgColor }]));
+  const CAT_BASE = new Map(BUILTIN_CATS.map(c => [c.id, { name: c.name, description: c.description, icon: c.icon, color: c.color, bgColor: c.bgColor }]));
 
-  // Apply staff card edits to the categories (all text HTML-escaped; icon may be an uploaded image).
+  // A category added by staff (D1 wiki_categories), shaped like a data.js category.
+  function toCategory(c) {
+    const esc = WikiRender.esc;
+    const color = isHex(c.color) ? c.color : '#FF6B35';
+    return {
+      id: c.id, section: c.section === 'home' ? 'home' : 'portal', custom: true,
+      name: esc(c.name || 'New category'), description: esc(c.description || ''),
+      icon: c.icon ? WikiRender.icon(c.icon) : '📁', color, bgColor: color + '1A', articles: [],
+      raw: { name: c.name || '', description: c.description || '', icon: c.icon || '', color }
+    };
+  }
+
+  // Apply staff card edits to the built-in categories (all text HTML-escaped; icon may be an uploaded image).
   function applyCards(cards) {
     cardEdits = { section: (cards && cards.section) || {}, category: (cards && cards.category) || {} };
     const esc = WikiRender.esc;
-    ALL_CATEGORIES.forEach(cat => {
+    BUILTIN_CATS.forEach(cat => {
       const base = CAT_BASE.get(cat.id);
       const o = cardEdits.category[cat.id] || {};
       cat.name = o.name ? esc(o.name) : base.name;
@@ -1002,8 +1117,11 @@
   // Rebuild every category: built-in pages, replaced by their edited copy if
   // there is one, then pages created in the editor. Deleted categories (and
   // the pages in them) are left out.
-  function mergePages(pages, hidden, deletedCategories, order, cards) {
+  function mergePages(pages, hidden, deletedCategories, order, cards, customCats, deletedSections) {
     applyCards(cards);
+    ALL_CATEGORIES = BUILTIN_CATS.concat((customCats || []).map(toCategory));
+    deletedSecs = new Set(deletedSections || []);
+    cardOrder = { _home: (order || {})._home, _portal: (order || {})._portal };
     const byId = new Map(pages.map(p => [p.id, p]));
     const hiddenIds = new Set(hidden || []);
     const deletedCats = new Set(deletedCategories || []);
@@ -1046,7 +1164,7 @@
     try {
       data = await getJson(admin ? '/admin/api/pages' : '/api/pages');
     } catch (e) { /* editor storage not set up yet — built-in pages still work */ }
-    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards, data.categories, data.deletedSections);
     customLoaded = true;
     renderAdminBar();
     render();
@@ -1060,7 +1178,7 @@
 
   async function reloadCustomPages() {
     const data = await getJson('/admin/api/pages');
-    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards);
+    mergePages(data.pages || [], data.hidden, data.deletedCategories, data.order, data.cards, data.categories, data.deletedSections);
   }
 
   // Staff: edit a Home section card or a category card (name, description, icon, colour).
@@ -1069,15 +1187,49 @@
     const values = rawCard(kind, id);
     if (!values) return;
     try { await loadEditor(); } catch (e) { alert(e.message); return; }
+    const cat = kind === 'category' && findCategory(id);
     window.WikiEditor.openCard({
       kind, id, values,
-      edited: !!cardEdits[kind][id],
-      where: kind === 'section' ? 'Card on the Home page' : 'Category card (Portal page and the category page header)',
+      edited: !(cat && cat.custom) && !!cardEdits[kind][id],
+      where: kind === 'section' ? 'Card on the Home page'
+        : cat && cat.custom ? (cat.section === 'home' ? 'Category added by staff (Home page card)' : 'Category added by staff (Portal page card)')
+        : 'Category card (Portal page and the category page header)',
       onSaved: async () => {
         await reloadCustomPages();
         render();
       }
     });
+  }
+
+  // Staff: "+ Add new category" (section = "portal" → card on the Portal page, "home" → its own Home card).
+  async function openCategoryCreator(section) {
+    if (!admin) return;
+    try { await loadEditor(); } catch (e) { alert(e.message); return; }
+    window.WikiEditor.openCard({
+      create: { section },
+      kind: 'category', id: null,
+      values: { name: '', description: '', icon: '📁', color: '#FF6B35' },
+      where: section === 'home' ? 'New category · its own card on the Home page' : 'New category · a card on the Portal page',
+      onSaved: async created => {
+        await reloadCustomPages();
+        renderAdminBar();
+        navigate(created && created.id ? { category: created.id } : {});
+      }
+    });
+  }
+
+  // Staff: hide a Home card (Portal / POS / Integration / Troubleshooting). Restorable from the Staff page.
+  async function deleteSection(id) {
+    const sec = sectionInfo(id);
+    const name = String(sec.name).replace(/&amp;/g, '&');
+    if (!confirm(`Delete the Home card "${name}"?\n\nCustomers will no longer see this card or its item in the top menu. The pages inside stay and can still be found with search.\n\nYou can bring it back from the Staff page (Deleted).`)) return;
+    try {
+      await moveToTrash('section', id, name);
+      await reloadCustomPages();
+      navigate({});
+    } catch (e) {
+      alert(e.message);
+    }
   }
 
   // ===== MIPOS STAFF TOOLS =====
@@ -1114,7 +1266,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=25';
+        s.src = 'js/editor.js?v=26';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
@@ -1182,11 +1334,11 @@
     const question = `Delete the category "${name}"` + (n ? ` and its ${n} page${n === 1 ? '' : 's'}?` : '?') +
       `\n\nCustomers will no longer see it. You can bring it back from the Staff page (Deleted).`;
     if (!confirm(question)) return;
+    const sec = navSection(id); // work out the parent page before the category disappears
     try {
       await moveToTrash('category', id, name);
       await reloadCustomPages();
       renderAdminBar();
-      const sec = navSection(id);
       navigate(sec !== id && sectionCats(sec).length ? { category: sec } : {});
     } catch (e) {
       alert(e.message);

@@ -9,7 +9,7 @@
   const esc = R.esc;
 
   const TONE_NAMES = { red: 'Red', amber: 'Amber', blue: 'Blue', green: 'Green', purple: 'Purple', gray: 'Gray' };
-  const SECTION_NAMES = { portal: 'Portal', pos: 'POS', integration: 'Integration', troubleshooting: 'Troubleshooting' };
+  const SECTION_NAMES = { portal: 'Portal', pos: 'POS', integration: 'Integration', troubleshooting: 'Troubleshooting', home: 'Home' };
 
   let state = null;      // the page being edited
   let opts = null;       // { categories, onSaved }
@@ -95,7 +95,7 @@
 
   // Edit a card: { kind: 'section'|'category', id, values: {name, description, icon, color}, edited, where, onSaved }
   function openCard(options) {
-    card = { kind: options.kind, id: options.id, edited: !!options.edited, where: options.where || '', onSaved: options.onSaved };
+    card = { kind: options.kind, id: options.id, edited: !!options.edited, where: options.where || '', onSaved: options.onSaved, create: options.create || null };
     opts = options;
     state = Object.assign({ name: '', description: '', icon: '', color: '#FF6B35' }, options.values);
     if (!/^#[0-9a-f]{6}$/i.test(state.color)) state.color = '#FF6B35';
@@ -149,7 +149,7 @@
     const link = document.createElement('link');
     link.id = 'wkeCss';
     link.rel = 'stylesheet';
-    link.href = 'css/editor.css?v=25';
+    link.href = 'css/editor.css?v=26';
     document.head.appendChild(link);
   }
 
@@ -203,16 +203,16 @@
 
   function renderCard() {
     root.innerHTML = `
-      <div class="wke-panel wke-card-panel" role="dialog" aria-label="Edit card">
+      <div class="wke-panel wke-card-panel" role="dialog" aria-label="${card.create ? 'New category' : 'Edit card'}">
         <header class="wke-head">
           <div class="wke-head-title">
-            <strong>Edit card</strong>
-            <span class="wke-head-sub">${esc(card.where)}${card.edited ? ' · edited' : ' · built-in'}</span>
+            <strong>${card.create ? 'New category' : 'Edit card'}</strong>
+            <span class="wke-head-sub">${esc(card.where)}${card.create ? '' : card.edited ? ' · edited' : ''}</span>
           </div>
           <div class="wke-head-actions">
             ${card.edited ? '<button type="button" class="wk-btn wk-btn-danger" data-act="reset-card" title="Go back to the original name, description, icon and colour">↺ Reset to original</button>' : ''}
             <button type="button" class="wk-btn" data-act="cancel">Cancel</button>
-            <button type="button" class="wk-btn wk-btn-primary" data-act="save" ${saving || uploading ? 'disabled' : ''}>${saving ? 'Saving…' : 'Save card'}</button>
+            <button type="button" class="wk-btn wk-btn-primary" data-act="save" ${saving || uploading ? 'disabled' : ''}>${saving ? 'Saving…' : card.create ? 'Add category' : 'Save card'}</button>
           </div>
         </header>
         <div class="wke-msg" id="wkeMsg" hidden></div>
@@ -239,15 +239,18 @@
   }
 
   async function postCard(body) {
-    const res = await fetch('/admin/api/cards', {
+    const url = card.create ? '/admin/api/categories' : '/admin/api/cards';
+    const extra = card.create ? { action: 'create', section: card.create.section } : { kind: card.kind, id: card.id };
+    const res = await fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({ kind: card.kind, id: card.id }, body))
+      body: JSON.stringify(Object.assign(extra, body))
     });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) throw new Error('Your MIPOS login has expired. Open /admin in a new tab to log in again, then try again.');
     if (!res.ok) throw new Error(data.error || 'Save failed (' + res.status + ')');
+    return data;
   }
 
   async function saveCard(reset) {
@@ -257,12 +260,12 @@
     saving = true;
     render();
     try {
-      await postCard(reset ? { action: 'reset' } : { name: state.name, description: state.description, icon: state.icon, color: state.color });
+      const result = await postCard(reset ? { action: 'reset' } : { name: state.name, description: state.description, icon: state.icon, color: state.color });
       const done = card.onSaved;
       dirty = false;
       saving = false;
       close(true);
-      done();
+      done(result && result.category);
     } catch (err) {
       saving = false;
       render();

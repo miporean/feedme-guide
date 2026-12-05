@@ -43,10 +43,38 @@ function iconValue(v) {
   return /^\/api\/img\/[a-z0-9]{6,32}$/.test(s) ? s : s.slice(0, 16);
 }
 
-export function normalizePage(input) {
+// Home cards that are not a single category (see SECTION_BASE in js/app.js).
+export const SECTIONS = ['portal', 'pos', 'integration', 'troubleshooting'];
+
+// Ids of categories added by staff (table wiki_categories).
+export async function customCategoryIds(DB) {
+  const { results } = await DB.prepare('SELECT id FROM wiki_categories').all();
+  return results.map(r => r.id);
+}
+
+// A built-in category or one added by staff.
+export async function isKnownCategory(DB, id) {
+  if (CATEGORIES.includes(id)) return true;
+  return !!(await DB.prepare('SELECT 1 AS ok FROM wiki_categories WHERE id = ?').bind(id).first());
+}
+
+// Card fields (Home section card or category card): name required.
+export function normalizeCard(input) {
+  const card = {
+    name: str(input && input.name, 60),
+    description: str(input && input.description, 240),
+    icon: iconValue(input && input.icon),
+    color: /^#[0-9a-f]{6}$/i.test((input && input.color) || '') ? input.color : ''
+  };
+  if (!card.name) throw new HttpError(400, 'Please enter a name');
+  return card;
+}
+
+// extraCategories = ids of categories added by staff (also allowed).
+export function normalizePage(input, extraCategories = []) {
   if (!input || typeof input !== 'object') throw new HttpError(400, 'Invalid page');
   const category = str(input.category, 50);
-  if (!CATEGORIES.includes(category)) throw new HttpError(400, 'Please choose a valid category');
+  if (!CATEGORIES.includes(category) && !extraCategories.includes(category)) throw new HttpError(400, 'Please choose a valid category');
   const title = str(input.title, 200);
   if (!title) throw new HttpError(400, 'Title is required');
   // Empty colour = use the category colour

@@ -46,6 +46,17 @@ export async function db(env) {
         updated_by TEXT,
         PRIMARY KEY (kind, id)
       )`),
+      // Categories added by staff ("+ Add new category"). section = 'portal' (card on the
+      // Portal page) or 'home' (its own card on the Home page). data = {name, description, icon, color}.
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_categories (
+        id TEXT PRIMARY KEY,
+        section TEXT NOT NULL,
+        data TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        created_by TEXT,
+        updated_at TEXT NOT NULL,
+        updated_by TEXT
+      )`),
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS wiki_images (
         id TEXT PRIMARY KEY,
         mime TEXT NOT NULL,
@@ -105,8 +116,15 @@ export async function getDeleted(DB) {
   return {
     trash: results.map(r => ({ kind: r.kind, id: r.id, title: r.title, deletedAt: r.deleted_at, deletedBy: r.deleted_by })),
     pages: new Set(results.filter(r => r.kind === 'page').map(r => r.id)),
-    categories: results.filter(r => r.kind === 'category').map(r => r.id)
+    categories: results.filter(r => r.kind === 'category').map(r => r.id),
+    sections: results.filter(r => r.kind === 'section').map(r => r.id)
   };
+}
+
+// Categories added by staff: [{ id, section, name, description, icon, color }]
+export async function getCustomCategories(DB) {
+  const { results } = await DB.prepare('SELECT id, section, data FROM wiki_categories ORDER BY created_at').all();
+  return results.map(r => { let d = {}; try { d = JSON.parse(r.data); } catch (e) {} return { id: r.id, section: r.section, ...d }; });
 }
 
 export function rowToPage(row) {
