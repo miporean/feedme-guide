@@ -1177,41 +1177,168 @@ const SITE_DATA = {
       "description": "Promotions, vouchers, broadcasts, memberships, loyalty programs and reward campaigns.",
       "articles": [
         {
-          "id": "promotion-item-discount",
-          "title": "Create Promotion Campaign (Item Discount)",
-          "description": "Set up item-level discount promotions to attract more customers.",
+          "id": "promotion-bill-discount",
+          "title": "Promotion: Discount on the Whole Bill",
+          "description": "Create a promotion in FeedMe Connect that takes RM or % off the whole bill: minimum spend, days and times (e.g. Monday to Friday), outlets, and auto apply at the POS.",
           "tags": [
             "connect",
             "promotion",
+            "campaign",
             "discount",
-            "item"
+            "bill discount",
+            "auto apply",
+            "min spend",
+            "happy hour",
+            "weekday",
+            "percent"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Promotion_Campaign_Item_Discount__aUiVym5MRSq3mFuVHGChjQ",
+          "icon": "🏷️",
+          "intro": "**Example used in this guide:** **Weekday Lunch 10% Off**: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n\nA **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Item discount promotions allow you to offer discounts on specific menu items. This guide shows you how to create and configure one in the FeedMe Portal."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Promotion Page",
+              "subtitle": "Connect → Campaign → Promotion",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Connect → Promotions",
-                      "text": "Navigate to the **Connect** section and click on **Promotions**."
+                      "title": "Open \"Promotion\"",
+                      "text": "Open the apps menu at the top left and choose **Connect**. In the left menu, click **Campaign → Promotion**.\n\n1. **Promotion**: your promotions, with their dates, status and a short summary.\n2. **Create campaign**: make a new promotion.\n3. **Force sync** sends all promotions to your POS again. **Queue** shows what is still waiting to be sent.\n4. Click a promotion's **name** to change it.\n5. The icons on the right: **report**, **copy** (start a new promotion from this one) and **delete**.",
+                      "images": [
+                        "img/connect-promotion/pr-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: General Information",
+              "subtitle": "Name, dates and trigger",
+              "icon": "✏️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Create campaign\", then \"Custom Campaign\"",
+                      "text": "1. **Templates** such as **Member only promotion** or **Birthday discount** fill in some settings for you.\n2. Click **Custom Campaign** to start from a blank form. This guide uses a blank form.",
+                      "images": [
+                        "img/connect-promotion/pr-02-templates.webp"
+                      ]
                     },
                     {
-                      "title": "Create New Promotion",
-                      "text": "Click **\"+ Create Promotion\"** and select **\"Item Discount\"** as the type."
+                      "title": "Fill in the general information, then click \"Next\"",
+                      "text": "1. **Campaign name**: e.g. *Weekday Lunch 10% Off* (up to 50 characters). Keep it short and clear: it can show on the receipt.\n2. **Campaign description** (optional): a note for your team, e.g. *10% off the whole bill, Monday to Friday*.\n3. **Start date / End date** (optional): leave them empty to run the promotion with no end. Set an **End date** for a promotion with a last day.\n4. **Trigger**: promotions always use **Making order**: the discount is given when an order is made.\n5. Click **Next**.",
+                      "images": [
+                        "img/connect-promotion/pr-03-general.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Set the Discount",
+              "subtitle": "Bill discount: RM or % off the whole bill",
+              "icon": "💰",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Apply discount\" and choose \"Bill discount\"",
+                      "text": "Click **+ Apply discount**. Open **Campaign type** and choose **Bill discount** for money off the whole bill.\n\nThe other types give a discount on chosen items, e.g. **Item discount** or **Buy X get Y**. See the guide **Promotion: Discount on Items & Buy 1 Free 1**.",
+                      "images": [
+                        "img/connect-promotion/pr-04-types.webp"
+                      ]
                     },
                     {
-                      "title": "Configure Discount",
-                      "text": "Set the discount amount (percentage or fixed), select applicable items, and define the promotion period."
+                      "title": "Set the amount and auto apply",
+                      "text": "1. **Campaign type**: **Bill discount**.\n2. **Discount type**: **Amount** for RM off (e.g. RM5), or **Percent** for % off (e.g. 10%).\n3. **Discount amount**: e.g. **10** for 10%.\n4. **Auto apply**: turn it on so the POS gives the discount **by itself** when the bill qualifies (POS v4.1 or above). Leave it off if the cashier should choose the promotion on the POS.",
+                      "note": "Leave the number box under **Auto apply** as it is (**0**).",
+                      "images": [
+                        "img/connect-promotion/pr-05-bill.webp"
+                      ]
                     },
                     {
-                      "title": "Activate",
-                      "text": "Review and click **\"Publish\"** to make the promotion live."
+                      "title": "Optional settings, then click \"Confirm\"",
+                      "text": "1. **Min spend**: turn it on and enter the amount, e.g. **30**. The discount only works when the bill (before discount) reaches this amount. Keep **On: Bill Total (before discount)**. *Selected items* counts only some items and needs POS 7.9.3 or above.\n2. **Capped at** (optional): the most the discount can be, e.g. **RM20**. Useful for a % discount on big bills.\n3. **Available for mobile**: turn it on to also give the discount on **QR order**, **Pickup** and **Delivery** orders. Untick any you don't want. Leave it off for POS orders only.\n4. Click **Confirm**.",
+                      "images": [
+                        "img/connect-promotion/pr-06-settings.webp"
+                      ]
+                    },
+                    {
+                      "title": "Check the discount, then click \"Next\"",
+                      "text": "1. Your discount shows here, e.g. *Bill Discount: 10% discount with min spend RM30*. Click the bin to remove it and set it again.\n2. **Promotion Image** (optional): a picture for the promotion (best size 950 × 600 px).\n3. The **Campaign summary** on the right shows your settings so far.\n4. Click **Next**.",
+                      "images": [
+                        "img/connect-promotion/pr-07-discount.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Days, Times, Customers and Outlets",
+              "subtitle": "Terms and conditions",
+              "icon": "📅",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose when the promotion works",
+                      "text": "Under **Time limitation**:\n- **All time**: every day, all day.\n- **Custom date/time**: only on some days or hours. Click **+ Add condition** and pick a rule.\n\n| Rule | Use it for |\n|---|---|\n| **Weekly** | Some days of the week, e.g. Monday to Friday |\n| **Specific time range** or **Happy hour** | Some hours of the day. *Happy hour* starts as 9:00 PM to 11:59 PM: change it to your hours |\n| **Specific date** or **Monthly** | Some dates |\n| **Weekday special**, **Weekend special**, **Christmas** … | Ready-made rules you can change |",
+                      "note": "Day and time rules need **POS v7.7.4 or above**. The portal shows this warning after you add a rule.",
+                      "images": [
+                        "img/connect-promotion/pr-08-rules.webp"
+                      ]
+                    },
+                    {
+                      "title": "Example: Monday to Friday",
+                      "text": "Choose **Weekly**. Tick **M T W T F** and untick **S** (Sunday). Check the line at the top, e.g. *Every week on Monday, Tuesday, Wednesday, Thursday, Friday*, then click **Save**.",
+                      "images": [
+                        "img/connect-promotion/pr-09-weekly.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the customers and outlets, then click \"Submit\"",
+                      "text": "1. Your rule shows under **When**. Click **+ Add condition** again to add another rule, e.g. a time range for lunch hours.\n2. **Target audience**: **All audience** = every customer. **Member segment** (Premium) and **Custom audience** give it to some members only.\n3. **Game configuration**: leave **Enable game** off.\n4. **Location**: choose the outlets. **All locations** also includes outlets you add later.\n5. Click **Submit** to save. The promotion starts at once, or on its **Start date**.",
+                      "images": [
+                        "img/connect-promotion/pr-10-terms.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "After You Submit",
+              "subtitle": "Check it on the POS, change it or stop it",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Check it on the POS",
+                      "text": "The promotion is sent to your POS by itself. If it does not show after a few minutes, click **Force sync** on the Promotion page and check **Queue**.\n\nMake a test order on the POS:\n- With **Auto apply** on, the discount appears by itself when the bill reaches the min spend, on the days you chose.\n- With **Auto apply** off, the cashier chooses the promotion on the POS."
+                    },
+                    {
+                      "title": "Change, copy or stop a promotion",
+                      "text": "- **Change**: click its name on the Promotion page, make the change, then click **Save** at the top right.\n- **Copy**: click the copy icon to start a similar promotion quickly.\n- **Stop**: there is no on/off switch. Set an **End date**, or click the bin to delete it. Deleted promotions can be brought back from **Connect → Bin**."
+                    },
+                    {
+                      "title": "Good to know",
+                      "text": "! - The discount is taken **before tax**: SST and service charge are worked out on the discounted bill.\n! - On the POS, a promotion covers **dine-in and takeaway** orders alike. Use **Available for mobile** for QR, pickup and delivery orders.\n! - If you delete or re-create a menu item, check the promotions that use it."
                     }
                   ]
                 }
@@ -1220,37 +1347,95 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "promotion-bill-discount",
-          "title": "Create Promotion Campaign (Bill Discount)",
-          "description": "Create bill-level discount promotions for entire orders.",
+          "id": "promotion-item-discount",
+          "title": "Promotion: Discount on Items & Buy 1 Free 1",
+          "description": "Create a promotion in FeedMe Connect for chosen items: % or RM off some products, a special price, or Buy 1 Free 1 (Buy X get Y), plus combo deals.",
           "tags": [
             "connect",
             "promotion",
-            "discount",
-            "bill"
+            "campaign",
+            "item discount",
+            "buy 1 free 1",
+            "b1f1",
+            "buy x get y",
+            "combo",
+            "product discount",
+            "free item"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Promotion_Campaign_Bill_Discount__vbhxHdq2R7mAcumN6nRcDA",
+          "icon": "🎁",
+          "intro": "**Example used in this guide:** **Roasted Meat 20% Off**: 20% off every item in the *Roasted Delight* category. The guide also shows a **Buy 1 Free 1**.\n\nThe steps are the same as in **Promotion: Discount on the Whole Bill**, except **Step 2**, where you choose the items:\n1. Go to **Connect → Campaign → Promotion → Create campaign → Custom Campaign**.\n2. Fill in **Step 1** (name, dates) and click **Next**.\n3. Do **Step 2** as shown below, then **Step 3** (days, customers, outlets) and **Submit**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Bill discount promotions apply discounts to the entire order total, encouraging higher spending."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Item Discount: % or RM Off Some Items",
+              "subtitle": "e.g. 20% off all roasted meat",
+              "icon": "🍗",
+              "tone": "amber",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Connect → Promotions",
-                      "text": "Navigate to **Connect → Promotions**."
+                      "title": "Choose \"Item discount\" and click \"Select item\"",
+                      "text": "In **Step 2**, click **+ Apply discount**.\n\n1. **Campaign type**: choose **Item discount**.\n2. **Select product**: click **Select item** to choose the products.",
+                      "images": [
+                        "img/connect-promotion/pi-01-type.webp"
+                      ]
                     },
                     {
-                      "title": "Create Bill Discount",
-                      "text": "Click **\"+ Create Promotion\"** and select **\"Bill Discount\"** type."
+                      "title": "Tick the items, then click \"Confirm\"",
+                      "text": "1. **Search** to find an item quickly.\n2. Tick a **category** to select all of its items.\n3. Or tick **single items** only.\n4. Click **Confirm**. The top shows how many products are selected.",
+                      "note": "Ticking a category selects the items that are in it **now**. Items you add to the menu later are **not** included: edit the promotion and tick them too. If you delete and re-create an item, choose it again.",
+                      "images": [
+                        "img/connect-promotion/pi-02-pick.webp"
+                      ]
                     },
                     {
-                      "title": "Set Conditions",
-                      "text": "Define minimum order amount, discount value, and the campaign duration."
+                      "title": "Set the discount, then click \"Confirm\"",
+                      "text": "1. **Discount type**: **Amount** (RM off each item), **Percent** (% off) or **Fixed price** (the item sells at this price). Then enter the **Discount amount**, e.g. **20** for 20%.\n2. **Auto apply**: turn on so the POS gives the discount by itself (POS v4.1 or above).\n3. **Apply discount to**: **Base item** = the main item (usual). **Topping** = the add-on.\n4. **Max product discount** (optional): the most items that get the discount in one order.\n5. **Exclude addon price** and **Required add-on** (POS 4.1 or above) change how add-ons count. Leave them off unless you need them.\n6. **Min spend**, **Capped at** and **Available for mobile** work the same as for a bill discount.\n7. Click **Confirm**, then **Next**, and finish **Step 3**.",
+                      "images": [
+                        "img/connect-promotion/pi-03-settings.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Buy 1 Free 1 (Buy X Get Y)",
+              "subtitle": "e.g. buy 1 Roasted Pork, get 1 free",
+              "icon": "🎉",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose \"Buy X get Y (same product set)\"",
+                      "text": "1. **Campaign type**: **Buy X get Y (same product set)**: the customer buys items from your list and gets another item from the **same** list.\n2. **Select product**: click **Select item** and tick the items, e.g. *Roasted Pork*.\n3. **Buy X / Get Y**: **1** to **1** = buy 1, get 1.\n4. **Discount type**: **Fixed price** with **Discount amount 0** makes the second item **free**. For *buy 1, get the 2nd at half price*, use **Percent** **50**.\n5. **Max set discount** (optional): the most sets in one order.\n6. Click **Confirm**.",
+                      "images": [
+                        "img/connect-promotion/pi-04-b1f1.webp"
+                      ]
+                    },
+                    {
+                      "title": "Other item deals",
+                      "text": "| Campaign type | Use it for |\n|---|---|\n| **Buy X get Y (different product set)** | Buy from one list, get an item from another list, e.g. buy a main, get a free drink. Choose **Select product X** and **Select product Y** |\n| **Combo** | A deal when the customer buys from each group, e.g. 1 main + 1 drink. Add a group for each part and set **Min. purchase** |\n| **Use different price** | The items use another of their prices from your menu (POS v7.12.18 or above) |\n\nFor **Buy X get Y (mixed product)** and **Payment**, ask MIPOS support before you use them."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check It on the POS",
+              "subtitle": "Make a test order",
+              "icon": "✅",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Make a test order",
+                      "text": "After you **Submit**, make a test order on the POS with the chosen items:\n- **Item discount**: each chosen item shows the discount.\n- **Buy 1 Free 1**: add **2** of the item. The second one should become free.\n\nIf nothing changes, click **Force sync** on the Promotion page and try again. Check that the day, time and outlet rules in **Step 3** match your test."
                     }
                   ]
                 }
@@ -1260,36 +1445,149 @@ const SITE_DATA = {
         },
         {
           "id": "voucher-campaign-bill",
-          "title": "Create Voucher Campaign (Bill Discount)",
-          "description": "Generate voucher codes that provide bill-level discounts.",
+          "title": "Voucher: Spend & Get, Welcome and Other Vouchers",
+          "description": "Create a voucher in FeedMe Connect that members collect and use later, e.g. spend RM50 and get an RM5 voucher for the next visit: trigger, discount, limits, expiry and outlets.",
           "tags": [
             "connect",
             "voucher",
-            "discount",
-            "bill"
+            "campaign",
+            "spend and get",
+            "welcome voucher",
+            "birthday voucher",
+            "reward",
+            "member",
+            "expiry"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Voucher_Campaign_Bill_Discount__ieHwgXdOTRSQGLRhIFQpIA",
+          "icon": "🎟️",
+          "intro": "**Example used in this guide:** **Spend RM50 Get RM5**: a member who spends **RM50** gets an **RM5 OFF** voucher for a later visit. It is valid for **30 days**, once per member.\n\nA **voucher** is a reward a **member** collects and uses on a later bill. A **promotion** is a discount for everyone at checkout (see the Promotion guides). Vouchers are made in **FeedMe Portal → Connect → Campaign → Voucher**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Voucher campaigns let you generate redeemable codes for bill discounts."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Voucher Page",
+              "subtitle": "Connect → Campaign → Voucher",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Vouchers",
-                      "text": "Go to **Connect → Vouchers**."
+                      "title": "Open \"Voucher\"",
+                      "text": "Open the apps menu at the top left, choose **Connect**, then click **Campaign → Voucher**.\n\n1. **Voucher**: your vouchers.\n2. **Create campaign**: make a new voucher.\n3. **Quota** is the most vouchers that can be given out. **Claimed** is how many have been collected.\n4. The icons: **report**, **👁** (who collected it) and **⋮** (Share, Send, Duplicate, Remove).",
+                      "images": [
+                        "img/connect-voucher/vo-01-page.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Name and Trigger",
+              "subtitle": "When does the member get the voucher?",
+              "icon": "✏️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Create campaign\", then a template or \"Custom Campaign\"",
+                      "text": "Templates such as **Spend and get voucher**, **Welcome voucher** or the **birthday** voucher fill in some settings for you. Click **Custom Campaign** for a blank form (used in this guide).",
+                      "images": [
+                        "img/connect-voucher/vo-02-templates.webp"
+                      ]
                     },
                     {
-                      "title": "Create Voucher Campaign",
-                      "text": "Click **\"+ Create Voucher\"** and select **\"Bill Discount\"**."
+                      "title": "Name it and choose the trigger, then click \"Next\"",
+                      "text": "1. **Campaign name**: e.g. *Spend RM50 Get RM5*.\n2. **Start date / End date** (optional): the period when members can get the voucher.\n3. **Trigger**: when the member gets the voucher. This guide uses **Bill complete**.\n4. Click **Next**.\n\n| Trigger | The member gets the voucher when … |\n|---|---|\n| **Bill complete** | they finish a bill. You can set a minimum spend in Step 3 |\n| **Feedback** | they give feedback |\n| **Member joined** | they join your membership (welcome voucher) |\n| **Tier upgrade** | they move up a membership tier |\n| **Schedule** | on a date or time you set, e.g. every month |\n| **Simple claim** | they claim it with a link or code, or you send it. See **Voucher Code & Claim Link** |",
+                      "images": [
+                        "img/connect-voucher/vo-03-trigger.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Discount and Voucher Details",
+              "subtitle": "What the voucher gives",
+              "icon": "💰",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set the discount and name the voucher, then click \"Next\"",
+                      "text": "1. Click **+ Apply discount** and set it like a promotion: e.g. **Bill discount**, **Amount**, **5** = RM5 off. You can also turn on **Min spend** for using the voucher. Click **Confirm**.\n2. **Voucher name**: what the member sees, e.g. *RM5 OFF*.\n3. **Voucher description** (optional): e.g. *RM5 off your next bill*.\n4. **Voucher image** (optional).\n5. Click **Next**.",
+                      "note": "The discount types are explained in **Promotion: Discount on the Whole Bill** and **Promotion: Discount on Items & Buy 1 Free 1**.",
+                      "images": [
+                        "img/connect-voucher/vo-04-discount.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Spending Rule, Limits and Expiry",
+              "subtitle": "Terms and conditions",
+              "icon": "📅",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add the minimum spend to get the voucher",
+                      "text": "**Spending criteria** shows for the **Bill complete** trigger. Click **+ Add condition → Minimum spend**, enter **50**, then click **Save**. Only bills of **RM50 or more** give the voucher.\n\n**Time limitation** and **Target audience** work the same as for promotions.",
+                      "images": [
+                        "img/connect-voucher/vo-05-criteria.webp"
+                      ]
                     },
                     {
-                      "title": "Configure and Generate",
-                      "text": "Set the discount value, usage limits, validity period, and generate voucher codes."
+                      "title": "Set the limits and expiry, then click \"Next\"",
+                      "text": "1. **Max per user**: how many of this voucher one member can get, e.g. **1**. Leave it empty for no limit.\n2. **Max distribute**: the most vouchers given out in total. Leave it empty for no limit.\n3. **Usage count**: how many times each voucher can be used, usually **1**.\n4. **Validity option**: keep **Custom**, turn on **Expires** and set **Expire After (days)**, e.g. **30** = the voucher ends 30 days after the member gets it. Or choose **Date range** for a fixed start and end date.\n5. **Enable transfer**: leave it off. It lets members pass the voucher to someone else.\n6. Click **Next**.",
+                      "images": [
+                        "img/connect-voucher/vo-06-usage.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Outlets and Message",
+              "subtitle": "Configuration",
+              "icon": "🏪",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose the outlets, then click \"Submit\"",
+                      "text": "1. **Location**: the outlets where the voucher can be used.\n2. **Send notification**: sends the member a message when they get the voucher. Messages **cost credits** (see **Broadcast**), so leave it off unless you have credits.\n3. Click **Submit** to save. The voucher starts working at once.",
+                      "images": [
+                        "img/connect-voucher/vo-07-config.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change, Copy or Stop a Voucher",
+              "subtitle": "From the Voucher page",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Manage your vouchers",
+                      "text": "- **Change**: click the voucher's name, make the change, then save. If members already have the voucher, the portal may ask whether to change theirs too.\n- **⋮ → Duplicate**: make a copy to start a similar voucher.\n- **⋮ → Remove**: delete the voucher. It can be brought back from **Connect → Bin**.\n- **Stop giving it out**: set an **End date** in Step 1, or remove it."
                     }
                   ]
                 }
@@ -1299,36 +1597,69 @@ const SITE_DATA = {
         },
         {
           "id": "voucher-code-campaign",
-          "title": "Create Voucher Code Campaign",
-          "description": "Create custom voucher codes for marketing campaigns and customer rewards.",
+          "title": "Voucher Code & Claim Link (Simple Claim)",
+          "description": "Make a voucher that customers claim with a code or a link, or that you send to chosen members: the Simple claim trigger, the voucher code, and Share / Send.",
           "tags": [
             "connect",
             "voucher",
-            "code",
-            "campaign"
+            "voucher code",
+            "promo code",
+            "claim link",
+            "simple claim",
+            "share",
+            "send voucher"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_a_Voucher_Code__jDYZkUUwSmiJVhqb3RR8wA",
+          "icon": "🔑",
+          "intro": "**Example used in this guide:** **Welcome RM5 Code**: an **RM5 OFF** voucher with the code **WELCOME5**.\n\nUse the **Simple claim** trigger when **you** hand out the voucher: with a code on a poster, a link on social media, or by sending it to chosen members. The other steps are the same as in **Voucher: Spend & Get, Welcome and Other Vouchers**.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Custom voucher codes can be used for targeted marketing campaigns."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Create the Voucher with \"Simple claim\"",
+              "subtitle": "Connect → Campaign → Voucher → Create campaign",
+              "icon": "✏️",
+              "tone": "red",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Voucher Codes",
-                      "text": "Navigate to **Connect → Voucher Codes**."
+                      "title": "Choose the \"Simple claim\" trigger, then click \"Next\"",
+                      "text": "Go to **Connect → Campaign → Voucher → Create campaign → Custom Campaign**. Enter the **Campaign name**, e.g. *Welcome RM5 Code*, choose **Simple claim**, then click **Next**.",
+                      "images": [
+                        "img/connect-voucher/vc-01-trigger.webp"
+                      ]
                     },
                     {
-                      "title": "Create Campaign",
-                      "text": "Click **\"+ Create Campaign\"**, enter the campaign name and set a custom voucher code prefix."
+                      "title": "Set the discount and the limits",
+                      "text": "Do **Step 2** and **Step 3** as in the Spend & Get guide:\n- the discount, e.g. **Bill discount**, **Amount**, **5**\n- the **Voucher name**, e.g. *RM5 OFF*\n- **Max per user**, e.g. **1**\n- **Max distribute**, e.g. **100** for the first 100 people\n- the expiry, e.g. **Expires** after **30** days"
                     },
                     {
-                      "title": "Set Rules and Publish",
-                      "text": "Define redemption rules, expiry date, and usage limits. Click **\"Publish\"** to activate."
+                      "title": "Enter the voucher code, then click \"Submit\"",
+                      "text": "In **Step 4**, under **Redemption**:\n\n1. **Code** (optional): e.g. **WELCOME5**. Use up to 15 letters and numbers, with no spaces. Each voucher needs its own code.\n2. Leave **Send notification** off.\n3. Click **Submit**.",
+                      "note": "Try the code yourself before you put it on a poster or social media.",
+                      "images": [
+                        "img/connect-voucher/vc-02-code.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Share the Link or Send It to Members",
+              "subtitle": "The ⋮ menu on the Voucher page",
+              "icon": "📣",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Use \"Share\" or \"Send\"",
+                      "text": "On the **Voucher** page, find your **Simple claim voucher** and click **⋮**:\n\n- **Share**: copies the voucher link. Paste it in WhatsApp, Facebook or Instagram. Customers open the link to collect the voucher; they sign in as a member.\n- **Send**: choose members to give the voucher to straight away.\n- **Duplicate** / **Remove**: copy or delete the voucher.",
+                      "note": "**Send** gives the voucher to real members at once. Check the discount, limits and expiry first.",
+                      "images": [
+                        "img/connect-voucher/vc-03-menu.webp"
+                      ]
                     }
                   ]
                 }
@@ -1338,40 +1669,139 @@ const SITE_DATA = {
         },
         {
           "id": "broadcast-campaign",
-          "title": "Create Broadcast Campaign",
-          "description": "Send targeted broadcast messages to your customer base.",
+          "title": "Broadcast: Send an SMS, Email or App Message",
+          "description": "Send a message to your members from FeedMe Connect by SMS, email, app inbox, push or WhatsApp: once or repeating, to all or some members, with the cost per message.",
           "tags": [
             "connect",
             "broadcast",
+            "sms",
+            "email",
+            "whatsapp",
+            "message",
             "marketing",
-            "message"
+            "blast",
+            "credit",
+            "notification"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Broadcast_Campaign__0H2HgNLERSaacY_6NHyWDQ",
+          "icon": "📣",
+          "intro": "**Example used in this guide:** **Weekend Promo**: one SMS to all members about a weekend offer.\n\nBroadcasts are made in **FeedMe Portal → Connect → Campaign → Broadcast**.\n\n**Every message costs money** and is paid from your **credit balance**; the price shows under each channel, e.g. **RM0.20 per SMS**. After you click **Submit**, the messages go to **real customers** at the time you set.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Broadcast campaigns allow you to send push notifications or messages to your customers."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Open the Broadcast Page",
+              "subtitle": "Connect → Campaign → Broadcast",
+              "icon": "🧭",
+              "tone": "gray",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Broadcasts",
-                      "text": "Go to **Connect → Broadcast**."
-                    },
-                    {
-                      "title": "Create New Broadcast",
-                      "text": "Click **\"+ Create Broadcast\"**. Choose your target audience and message type."
-                    },
-                    {
-                      "title": "Compose and Send",
-                      "text": "Write your broadcast message, attach any images or promotions, and schedule or send immediately."
+                      "title": "Open \"Broadcast\" and check your credit",
+                      "text": "Open the apps menu at the top left, choose **Connect**, then click **Campaign → Broadcast**.\n\n1. **Broadcast**: your broadcasts. **Dispatched** shows how many messages were sent.\n2. **Credit balance**: the money available for messages.\n3. **Purchase credits**: top up before you send.\n4. **Create campaign**: make a new broadcast.\n5. **Copy** or **delete** a broadcast.",
+                      "images": [
+                        "img/connect-broadcast/bc-01-page.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Name and Send Time",
+              "subtitle": "General information",
+              "icon": "✏️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Create campaign\", then a template or \"Custom Campaign\"",
+                      "text": "Templates: **New product announcement**, **Monthly newsletter**, **Apology for bad feedback** and **Voucher expiry reminder**. Click **Custom Campaign** for a blank form (used in this guide).",
+                      "images": [
+                        "img/connect-broadcast/bc-02-templates.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the name and when to send, then click \"Next\"",
+                      "text": "1. **Campaign name**: e.g. *Weekend Promo*.\n2. **Trigger**: **Schedule** sends at the time you set. (**Feedback** sends after a customer gives feedback.)\n3. **Broadcast configuration**: **Fixed** = send once. **Repeating** = send again and again.\n4. **Notify time** and **Notify date**: when to send. Pick a time **in the future**. The line below shows when the next message goes out.\n5. Click **Next**.",
+                      "images": [
+                        "img/connect-broadcast/bc-03-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "For a repeating message",
+                      "text": "Choose **Repeating**, click the **Notify date** box, set **Repeat every** (e.g. **1 week**) and click **Apply**. Set an **End date** at the top so it stops one day.",
+                      "images": [
+                        "img/connect-broadcast/bc-04-repeat.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Who Receives It",
+              "subtitle": "Terms and conditions",
+              "icon": "👥",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose the audience, then click \"Next\"",
+                      "text": "- **All audience**: every member.\n- **Member segment** (Premium) or **Custom audience**: only some members, e.g. members with a birthday this month.\n\nThe fewer people, the lower the cost.",
+                      "images": [
+                        "img/connect-broadcast/bc-05-audience.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Channel and Message",
+              "subtitle": "Configuration",
+              "icon": "💬",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose how to send it",
+                      "text": "1. **Delivery**: **Try channels in order** = each customer gets **one** message, on the first channel that reaches them. **Send on every channel** = one message **per channel**, so it costs more.\n2. **Primary channel**: e.g. **SMS**, **Email** or **App Inbox**. The price per message shows under each one. **Push notification** needs your own app. **WhatsApp** must be set up first (**Manage WhatsApp Channel**).\n3. **Fallback channels** (optional): another channel to try if the first one does not reach the customer.",
+                      "images": [
+                        "img/connect-broadcast/bc-06-channels.webp"
+                      ]
+                    },
+                    {
+                      "title": "Write the message",
+                      "text": "1. Check the cost: **price per message × messages** (the number of people). Make sure your **Credit balance** is enough.\n2. Type your message, e.g. *This weekend only: 10% off your bill at Mipos Cafe. Show this SMS at the counter.*\n3. Click **+** to add member details, e.g. **User name**, **Point Balance** or **Expiring vouchers in 7 days**.\n4. **Preview** shows the message as customers will see it.\n5. For SMS, your **sender prefix** (shop name) is added at the start. **Used** and **Estimation** show the length and how many SMS each message takes (160 characters per SMS). A longer message can cost 2 SMS.",
+                      "images": [
+                        "img/connect-broadcast/bc-07-message.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the outlets and click \"Submit\"",
+                      "text": "1. **Location**: the outlets this broadcast is for.\n2. Click **Submit**. The messages are sent at the time you set.",
+                      "note": "Messages cannot be called back after they are sent. Check the audience, channel, message and time before you click **Submit**.",
+                      "images": [
+                        "img/connect-broadcast/bc-08-submit.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Things to Know",
+              "subtitle": "Cost, credit and stopping a broadcast",
+              "icon": "💡",
+              "tone": "green",
+              "text": "- **Credit**: keep enough credit balance. The portal warns that broadcasts stop running without it.\n- **Stop a scheduled or repeating broadcast**: delete it on the Broadcast page, or set an **End date**.\n- **Vouchers can send messages too**: **Send notification** on a voucher also uses credit."
             }
           ]
         },
