@@ -3511,27 +3511,158 @@ const SITE_DATA = {
       "icon": "🔌",
       "color": "#10B981",
       "bgColor": "#ECFDF5",
-      "description": "Payment integration (DuitNow QR & card), e-invoicing and accounting software integration setup guides.",
+      "description": "Payment integration (Payout Account for online orders, FassPay for DuitNow QR & card at the counter), e-invoicing and accounting software integration setup guides.",
       "articles": [
         {
-          "id": "payment-integration",
-          "title": "Payment Integration: DuitNow QR & Card Payments (FassPay)",
-          "description": "Let your FeedMe POS take DuitNow QR and card payments at the counter (FassPay) and online payments for QR, pickup and delivery orders: documents to prepare, the Payout Account and FassPay applications, and review times.",
+          "id": "payout-account",
+          "title": "Payout Account: Online Payments for Table QR, Pickup & Delivery",
+          "description": "Apply for a FeedMe Payout Account so customers can pay online for Table QR, Pickup and Delivery orders: online payment rates, the 4 documents, the application steps and approval.",
           "tags": [
+            "payout account",
+            "online payment",
+            "e-payment",
             "payment integration",
+            "table qr",
+            "pickup",
+            "delivery",
+            "ordering",
+            "payment rates",
+            "fees"
+          ],
+          "icon": "🏦",
+          "intro": "**What it is:** the bank account FeedMe pays your **online payments** into. Online payments are orders that customers pay for through the **FeedMe link**: **Table QR, Pickup and Delivery**. The money reaches your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Get the **Payment Integration Module** from MIPOS and prepare 4 documents.\n2. In **FeedMe Portal → Payment → Payout Account**, apply for **each outlet**.\n3. WhatsApp MIPOS. We ask FeedMe to approve it.\n\n> To take **DuitNow QR and card payments at the counter**, apply for FassPay as well: [FassPay: DuitNow QR & Card Payments at the Counter](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Online Payment Rates",
+              "subtitle": "Charged on each online payment",
+              "icon": "💰",
+              "tone": "green",
+              "text": "| Payment method | Online rate |\n|---|---|\n| Local debit card | 2% |\n| Local credit card | 2% |\n| Foreign debit card | 3.5% |\n| Foreign credit card | 3.5% |\n| DuitNow / e-wallet | 2% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards: **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- Payments **at the counter** (FassPay) have lower rates: see the [FassPay guide](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)."
+            },
+            {
+              "style": "accordion",
+              "title": "Before You Start",
+              "subtitle": "The module and the 4 documents",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Get the Payment Integration Module from MIPOS",
+                      "text": "Payment integration needs the **Payment Integration Module** on your FeedMe account. Contact MIPOS to add it **before** you apply, so your application is not delayed."
+                    },
+                    {
+                      "title": "Prepare 4 documents",
+                      "text": "| Document | What it must show |\n|---|---|\n| **Exterior photo** | The whole shop front, with the signboard and **\"Dimiliki oleh\"** clearly readable |\n| **Bank statement** (PDF) | The page with the bank name, account number and **account holder name** |\n| **SSM certificate (Form D)** (PDF) | The registered company name and number. **Sabah:** your Business Registration Certificate |\n| **IC of the key person** | Front and back of the owner's or a director's IC (or passport) |\n\n**The names must all match:** the company name you enter, the bank account holder name, the SSM certificate and the bank statement.\n\n**Files:** photos as .jpg, .jpeg, .png or .webp. The file ending must be in small letters (.jpg, not .JPG).",
+                      "note": "No \"Dimiliki oleh\" on your signboard, and the signboard name is different from your SSM or FeedMe outlet name? Take a photo in front of the shop **holding your menu and SSM Section 17** instead. Don't add \"Dimiliki oleh\" to the photo with an app."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Apply for the Payout Account",
+              "subtitle": "Payment → Payout Account → Ordering → Apply",
+              "icon": "🏦",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Payout Account\" and click \"Apply\" on the outlet",
+                      "text": "Open the apps menu at the top left and choose **Payment**.\n\n1. Click **Payout Account**.\n2. **Marketing** is only for sales in a Connect online store. You don't need it for Table QR, Pickup and Delivery.\n3. **Ordering**: each outlet has its own account.\n4. **Status** shows *Not set up*, *Pending* or *Approved*.\n5. Click **Apply** on the outlet.",
+                      "images": [
+                        "img/payment-integration/pg-01-payout-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 1: Account and business",
+                      "text": "1. **Account type**: **Ordering**.\n2. **Restaurant**: the outlet.\n3. **Registration No** and **Company Name**: copy them **exactly** from your SSM certificate, e.g. with *Sdn. Bhd.* or *Enterprise* and no extra spaces. Not your shop's brand name. (Sabah: use your Business Registration number and name.)\n4. The box on the right lists the common reasons for delays.\n5. Click **Continue**.",
+                      "note": "Another outlet of the same company? Use **Copy from an existing account** in the form, then change only the outlet and upload its photo.",
+                      "images": [
+                        "img/payment-integration/pg-02-payout-step1.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 2: Bank account",
+                      "text": "1. **Bank** and account **Type**, e.g. *Current account*.\n2. **Account Number**: digits only, no spaces or dashes.\n3. **Holder Name**: the company name, e.g. *SAMPLE ENTERPRISE*.\n4. The holder name must match the company name in Step 1, your SSM certificate and your bank statement. An account in the owner's personal name will not match a company and delays approval.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-03-payout-step2.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Key person",
+                      "text": "1. **Name**: the owner or a director, as on their IC.\n2. **Phone No**.\n3. **Email**: one that someone checks **every day**. Review results and payout notices are sent here.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-04-payout-step3.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 4: Upload 4 documents, then review and submit",
+                      "text": "1. **Exterior Photo**: the whole shop front with the signboard readable.\n2. **Bank Statement**: the first page showing the bank name, account number and holder name (PDF). You may hide the transactions.\n3. **SSM Certificate (Form D)** of the company in Step 1 (PDF).\n4. **Authorised Person IC**: front and back of the key person's IC or passport.\n5. **Upload tips**: all four corners of the page visible, text sharp, no password-protected PDFs, no screenshots cropped to hide the holder name.\n\nClick **Continue**, check everything on **Step 5: Review** and submit. The status changes to **Pending**.",
+                      "images": [
+                        "img/payment-integration/pg-05-payout-step4.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "After You Apply",
+              "subtitle": "Tell MIPOS and wait for approval",
+              "icon": "💬",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "WhatsApp MIPOS",
+                      "text": "Send MIPOS the **outlet name(s)** and tell us the Payout Account is submitted. We ask FeedMe to approve it, usually within a few working days.\n\nWhen FeedMe approves it, the status changes to **Approved** and MIPOS will let you know."
+                    },
+                    {
+                      "title": "Common reasons for delays",
+                      "text": "- The bank account holder name doesn't match the company name, e.g. the account is in the **owner's personal name**\n- The **brand name** is used instead of the registered company name, or the name is shortened\n- The bank statement is cropped, so the holder name or account number can't be seen\n- The exterior photo doesn't show the signboard clearly, or \"Dimiliki oleh\" was added with an app\n- The wrong kind of file, e.g. a photo of the bank statement instead of a PDF, or a password-protected PDF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "payment-integration",
+          "title": "FassPay: DuitNow QR & Card Payments at the Counter",
+          "description": "Let your FeedMe POS take DuitNow QR and card payments at the counter through FassPay: in-store payment rates, the documents for each business type, the FassPay application steps and review times.",
+          "tags": [
             "fasspay",
+            "payment integration",
             "softspace",
             "duitnow",
             "qr payment",
             "card payment",
             "softpos",
-            "payout account",
+            "nfc",
+            "payment rates",
+            "fees",
             "e-payment",
             "integration"
           ],
           "icon": "💳",
-          "intro": "**What you get:** your FeedMe POS can take **DuitNow QR** and **card** payments at the counter through **FassPay**, and online payments for **Table QR, Pickup and Delivery** orders. The money is paid into your bank account **the next working day (T+1)**. Payment fees are charged to the merchant: ask MIPOS for the current rates.\n\n**How it works:**\n1. Buy the **Payment Integration Module** from MIPOS and prepare your documents.\n2. In **FeedMe Portal → Payment**, apply for a **Payout Account** (Part 1) and **FassPay** (Part 2) for **each outlet**.\n3. Tell MIPOS. We send the request to FeedMe and follow up until it is approved.",
+          "intro": "**What you get:** your FeedMe POS takes **DuitNow QR** and **card** payments (tap to pay) at the counter through **FassPay**. The money is paid into your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Get the **Payment Integration Module** from MIPOS and prepare your documents.\n2. In **FeedMe Portal → Payment → Payment Onboarding**, apply for FassPay for **each outlet**.\n3. WhatsApp MIPOS. We send the request to FeedMe and follow up until it is approved.\n\n> For customers to pay online for **Table QR, Pickup and Delivery** orders, apply for a Payout Account as well: [Payout Account: Online Payments for Table QR, Pickup & Delivery](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)",
           "sections": [
+            {
+              "style": "accordion",
+              "title": "In-store Payment Rates",
+              "subtitle": "Charged on each payment at the counter",
+              "icon": "💰",
+              "tone": "green",
+              "text": "| Payment method | In-store rate |\n|---|---|\n| Local debit card | 0.5% |\n| Local credit card | 1.1% |\n| Foreign debit card | 3% |\n| Foreign credit card | 3% |\n| DuitNow QR / e-wallet | 0.8% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards are **tapped** (NFC): **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- **Online** orders (Table QR, Pickup, Delivery) have different rates: see the [Payout Account guide](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)."
+            },
             {
               "style": "accordion",
               "title": "Before You Start",
@@ -3556,56 +3687,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Part 1: Payout Account (Online Orders)",
-              "subtitle": "Payment → Payout Account → Ordering → Apply",
-              "icon": "🏦",
-              "tone": "blue",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Open \"Payout Account\" and click \"Apply\" on the outlet",
-                      "text": "The payout account is the bank account FeedMe pays your **online order** money into (Table QR, Pickup and Delivery paid through FeedMe).\n\nOpen the apps menu at the top left and choose **Payment**.\n\n1. Click **Payout Account**.\n2. **Marketing** is only for sales in a Connect online store. You don't need it for payment integration.\n3. **Ordering**: each outlet has its own account.\n4. **Status** shows *Not set up*, *Pending* or *Approved*.\n5. Click **Apply** on the outlet.",
-                      "images": [
-                        "img/payment-integration/pg-01-payout-page.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 1: Account and business",
-                      "text": "1. **Account type**: **Ordering**.\n2. **Restaurant**: the outlet.\n3. **Registration No** and **Company Name**: copy them **exactly** from your SSM certificate, e.g. with *Sdn. Bhd.* or *Enterprise* and no extra spaces. Not your shop's brand name.\n4. The box on the right lists the common reasons for delays.\n5. Click **Continue**.",
-                      "note": "Another outlet of the same company? Use **Copy from an existing account** in the form, then change only the outlet and upload its photo.",
-                      "images": [
-                        "img/payment-integration/pg-02-payout-step1.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 2: Bank account",
-                      "text": "1. **Bank** and account **Type**, e.g. *Current account*.\n2. **Account Number**: digits only, no spaces or dashes.\n3. **Holder Name**: the company name, e.g. *SAMPLE ENTERPRISE*.\n4. The holder name must match the company name in Step 1, your SSM certificate and your bank statement. An account in the owner's personal name will not match a company and delays approval.\n\nClick **Continue**.",
-                      "images": [
-                        "img/payment-integration/pg-03-payout-step2.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 3: Key person",
-                      "text": "1. **Name**: the owner or a director, as on their IC.\n2. **Phone No**.\n3. **Email**: one that someone checks **every day**. Review results and payout notices are sent here.\n\nClick **Continue**.",
-                      "images": [
-                        "img/payment-integration/pg-04-payout-step3.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 4: Upload 4 documents, then review and submit",
-                      "text": "1. **Exterior Photo**: the whole shop front with the signboard readable.\n2. **Bank Statement**: the first page showing the bank name, account number and holder name (PDF). You may hide the transactions.\n3. **SSM Certificate (Form D)** of the company in Step 1 (PDF).\n4. **Authorised Person IC**: front and back of the key person's IC or passport.\n5. **Upload tips**: all four corners of the page visible, text sharp, no password-protected PDFs, no screenshots cropped to hide the holder name.\n\nClick **Continue**, check everything on **Step 5: Review** and submit. The status changes to **Pending** until FeedMe approves it.",
-                      "images": [
-                        "img/payment-integration/pg-05-payout-step4.webp"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "style": "accordion",
-              "title": "Part 2: FassPay (DuitNow QR & Card at the Counter)",
+              "title": "Apply for FassPay",
               "subtitle": "Payment → Payment Onboarding → FassPay → Apply",
               "icon": "💳",
               "tone": "amber",
@@ -3614,7 +3696,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Open \"Payment Onboarding\" and apply for FassPay",
-                      "text": "FassPay lets your POS take **DuitNow QR** and **SoftPOS card** payments at the counter. Apply **for each outlet**.\n\n1. Click **Payment Onboarding**.\n2. **Choose the outlet** at the top.\n3. **FassPay** shows under *Available for this restaurant*.\n4. Click **Apply**.",
+                      "text": "Open the apps menu at the top left and choose **Payment**. Apply **for each outlet**.\n\n1. Click **Payment Onboarding**.\n2. **Choose the outlet** at the top.\n3. **FassPay** shows under *Available for this restaurant*.\n4. Click **Apply**.",
                       "images": [
                         "img/payment-integration/pg-06-onboard-page.webp"
                       ]
@@ -3678,7 +3760,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Part 3: Tell MIPOS",
+              "title": "Tell MIPOS",
               "subtitle": "We send the request to FeedMe and follow up",
               "icon": "💬",
               "tone": "purple",
@@ -3687,7 +3769,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "WhatsApp MIPOS when you have applied",
-                      "text": "Send MIPOS:\n- the **outlet name(s)**\n- the payments you need: **DuitNow QR**, **card payments** and/or **online payments** (Table QR, Pickup, Delivery)\n- that your **Payout Account** and **FassPay** applications are submitted\n\nMIPOS sends the request to FeedMe for each outlet and follows up for you. When it is approved, MIPOS will let you know."
+                      "text": "Send MIPOS:\n- the **outlet name(s)**\n- the payments you need: **DuitNow QR** and/or **card payments**, plus **online payments** if you also applied for a Payout Account\n- that your **FassPay** application is submitted\n\nMIPOS sends the request to FeedMe for each outlet and follows up for you. When it is approved, MIPOS will let you know."
                     }
                   ]
                 }

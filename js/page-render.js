@@ -31,7 +31,12 @@
     const codes = [];
     return esc(s)
       .replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; })
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      // Links to another wiki page open in the same tab (relative, so they also work on a test server).
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) => {
+        const own = url.match(/^https:\/\/feedme-wiki\.mipos\.me(\/\?[^\s]*)$/);
+        return own ? `<a class="wk-link" href="${own[1]}">${label}</a>`
+          : `<a class="wk-link" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+      })
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>')
       .replace(/\u0000(\d+)\u0000/g, (m, i) => '<code>' + codes[i] + '</code>');

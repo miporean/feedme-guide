@@ -1731,6 +1731,18 @@ img {
   color: #991B1B;
 }
 
+/* Links written in page text: [label](https://...) */
+.wk-link {
+  color: #C2410C;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wk-link:hover {
+  color: var(--primary);
+}
+
 .wk-table-wrap {
   overflow-x: auto;
   margin: 12px 0 16px;
