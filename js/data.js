@@ -3511,8 +3511,211 @@ const SITE_DATA = {
       "icon": "🔌",
       "color": "#10B981",
       "bgColor": "#ECFDF5",
-      "description": "E-invoicing and accounting software integration setup guides.",
+      "description": "Payment integration (DuitNow QR & card), e-invoicing and accounting software integration setup guides.",
       "articles": [
+        {
+          "id": "payment-integration",
+          "title": "Payment Integration: DuitNow QR & Card Payments (FassPay)",
+          "description": "Let your FeedMe POS take DuitNow QR and card payments at the counter (FassPay) and online payments for QR, pickup and delivery orders: documents to prepare, the Payout Account and FassPay applications, and review times.",
+          "tags": [
+            "payment integration",
+            "fasspay",
+            "softspace",
+            "duitnow",
+            "qr payment",
+            "card payment",
+            "softpos",
+            "payout account",
+            "e-payment",
+            "integration"
+          ],
+          "icon": "💳",
+          "intro": "**What you get:** your FeedMe POS can take **DuitNow QR** and **card** payments at the counter through **FassPay**, and online payments for **Table QR, Pickup and Delivery** orders. The money is paid into your bank account **the next working day (T+1)**. Payment fees are charged to the merchant: ask MIPOS for the current rates.\n\n**How it works:**\n1. Buy the **Payment Integration Module** from MIPOS and prepare your documents.\n2. In **FeedMe Portal → Payment**, apply for a **Payout Account** (Part 1) and **FassPay** (Part 2) for **each outlet**.\n3. Tell MIPOS. We send the request to FeedMe and follow up until it is approved.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Before You Start",
+              "subtitle": "The module and the documents you need",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Get the Payment Integration Module from MIPOS",
+                      "text": "Payment integration needs the **Payment Integration Module** on your FeedMe account. Contact MIPOS to add it **before** you apply, so your application is not delayed.\n\nNew applications use **FassPay**. (Fiuu is no longer offered.)"
+                    },
+                    {
+                      "title": "Prepare your documents",
+                      "text": "Your **business registration documents** depend on your business type:\n\n| Business type | Registration documents |\n|---|---|\n| Sole proprietorship or partnership (Peninsular Malaysia & Federal Territories) | SSM certificate (Form B or Form D/E) **not older than 3 months**, with the business and owner details |\n| Sdn Bhd or Berhad | Companies Act 2016: Section 14, 15, 17, 58 and 236(2). Older companies: Form 9, 24, 49 and the Memorandum & Articles. Add Section 58 / 78 if directors or shareholders changed |\n| LLP | Certificate of Registration of LLP and the LLP profile |\n| Sabah sole proprietorship or partnership | Business Registration Certificate / Trade Licence, not older than 3 months |\n| Sarawak sole proprietorship or partnership | Registration Certificate, Borang I and Extract of Registration of Business Name |\n\n**Every business also needs:**\n- **IC** (or passport) of the owner and **every** partner / director, front and back\n- **Bank statement**: every page of the **latest full month** for the business bank account\n- **Shop photos**: front, a close-up of the signboard with **\"Dimiliki oleh\"**, left side, right side, from the entrance looking in and from inside looking out (upper floor: from the staircase)\n- **Company stamp**: a clear designed / digital copy\n\n**Only if needed:** a tenancy agreement (signboard without \"Dimiliki oleh\"), a liquor licence (if you sell liquor), a Letter of Authorisation (no bank statement yet).",
+                      "note": "The FassPay form shows the full checklist for your business type in its Step 2. Not sure which business type to choose (e.g. LLP)? Ask MIPOS."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Part 1: Payout Account (Online Orders)",
+              "subtitle": "Payment → Payout Account → Ordering → Apply",
+              "icon": "🏦",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Payout Account\" and click \"Apply\" on the outlet",
+                      "text": "The payout account is the bank account FeedMe pays your **online order** money into (Table QR, Pickup and Delivery paid through FeedMe).\n\nOpen the apps menu at the top left and choose **Payment**.\n\n1. Click **Payout Account**.\n2. **Marketing** is only for sales in a Connect online store. You don't need it for payment integration.\n3. **Ordering**: each outlet has its own account.\n4. **Status** shows *Not set up*, *Pending* or *Approved*.\n5. Click **Apply** on the outlet.",
+                      "images": [
+                        "img/payment-integration/pg-01-payout-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 1: Account and business",
+                      "text": "1. **Account type**: **Ordering**.\n2. **Restaurant**: the outlet.\n3. **Registration No** and **Company Name**: copy them **exactly** from your SSM certificate, e.g. with *Sdn. Bhd.* or *Enterprise* and no extra spaces. Not your shop's brand name.\n4. The box on the right lists the common reasons for delays.\n5. Click **Continue**.",
+                      "note": "Another outlet of the same company? Use **Copy from an existing account** in the form, then change only the outlet and upload its photo.",
+                      "images": [
+                        "img/payment-integration/pg-02-payout-step1.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 2: Bank account",
+                      "text": "1. **Bank** and account **Type**, e.g. *Current account*.\n2. **Account Number**: digits only, no spaces or dashes.\n3. **Holder Name**: the company name, e.g. *SAMPLE ENTERPRISE*.\n4. The holder name must match the company name in Step 1, your SSM certificate and your bank statement. An account in the owner's personal name will not match a company and delays approval.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-03-payout-step2.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Key person",
+                      "text": "1. **Name**: the owner or a director, as on their IC.\n2. **Phone No**.\n3. **Email**: one that someone checks **every day**. Review results and payout notices are sent here.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-04-payout-step3.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 4: Upload 4 documents, then review and submit",
+                      "text": "1. **Exterior Photo**: the whole shop front with the signboard readable.\n2. **Bank Statement**: the first page showing the bank name, account number and holder name (PDF). You may hide the transactions.\n3. **SSM Certificate (Form D)** of the company in Step 1 (PDF).\n4. **Authorised Person IC**: front and back of the key person's IC or passport.\n5. **Upload tips**: all four corners of the page visible, text sharp, no password-protected PDFs, no screenshots cropped to hide the holder name.\n\nClick **Continue**, check everything on **Step 5: Review** and submit. The status changes to **Pending** until FeedMe approves it.",
+                      "images": [
+                        "img/payment-integration/pg-05-payout-step4.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Part 2: FassPay (DuitNow QR & Card at the Counter)",
+              "subtitle": "Payment → Payment Onboarding → FassPay → Apply",
+              "icon": "💳",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Payment Onboarding\" and apply for FassPay",
+                      "text": "FassPay lets your POS take **DuitNow QR** and **SoftPOS card** payments at the counter. Apply **for each outlet**.\n\n1. Click **Payment Onboarding**.\n2. **Choose the outlet** at the top.\n3. **FassPay** shows under *Available for this restaurant*.\n4. Click **Apply**.",
+                      "images": [
+                        "img/payment-integration/pg-06-onboard-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 1: Owner / director",
+                      "text": "1. The form has **4 steps**: Outlet Information, Guidelines, Document Submission and Declaration.\n2. **Full name** and **role** of the owner or a director.\n3. **Email** and **contact number**: enter them correctly. FassPay contacts you here, and the number should be on WhatsApp.\n4. **IC number** (foreigners: passport number).",
+                      "images": [
+                        "img/payment-integration/pg-08-fass-owner.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 1: Outlet and business details, then \"Next\"",
+                      "text": "1. **Trading Name**: exactly as shown on your **signboard**. Then the outlet address.\n2. **Full Registered Company Name**: exactly as on **SSM**.\n3. **Type**: choose your business type correctly (Sole Proprietorship, Partnership, Sdn Bhd or Berhad). **It decides which documents you must upload.**\n4. **Business Registration Number**: as on SSM.\n5. **Tax Identification No (TIN)**: your income tax number. SST number is optional.\n6. Tick that the outlet is **at least 80% complete** in renovation, then click **Next**.",
+                      "images": [
+                        "img/payment-integration/pg-09-fass-outlet.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 2: Read the guidelines",
+                      "text": "1. Read the **document checklist for your business type**. Click the ↗ icon to open it in full.\n2. Tick **I/We have read and understand the guidelines above** and click **Next**.",
+                      "images": [
+                        "img/payment-integration/pg-10-fass-guidelines.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Upload the documents (owner, business)",
+                      "text": "1. **IC of the owner / every director**: front and back combined in one image. No watermark, or only an *\"ACSM use only\"* strike-off. The IC should fill most of the picture. Don't photograph a screen.\n2. **Signboard photo**: shows the trading name and **\"Dimiliki oleh\"** with the registered name and number. If it doesn't, upload the full **tenancy agreement**.\n3. **Business registration document**: the full set of SSM documents for your business type (PDF).\n4. **Interior photo**: shows where the **cashier counter** is.\n5. The panel on the right shows tips and correct / wrong examples for each document.",
+                      "images": [
+                        "img/payment-integration/pg-11-fass-docs-ic.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Bank details and shop photos",
+                      "text": "1. **Bank**, **Beneficiary Name** (as on SSM) and **Account Number**: where FassPay pays your money.\n2. **Latest bank statement**: **every page** of the last full month, e.g. applying in September → August statement. The business name must match SSM (PDF).\n3. **5 shop photos**: left, right, front, from the entrance looking in and from inside looking out. Match the sample angle and take them in daylight.\n4. **Documents in this step** shows what is still missing.",
+                      "images": [
+                        "img/payment-integration/pg-12-fass-docs-bank.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Optional documents, then \"Next\"",
+                      "text": "1. **Liquor licence**: required if the outlet sells liquor.\n2. **Letter of Authorisation (Appendix C)**: only if you give just the statement's first page, or the bank account is new and has no statement yet. Click **Download sample**, fill it in, sign it and upload it as a PDF.\n3. Tick the **80% renovation** box again.\n4. Click **Next** to go to **Declaration**.",
+                      "images": [
+                        "img/payment-integration/pg-13-fass-docs-extra.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 4: Declaration, then \"Submit\"",
+                      "text": "1. Read the terms and tick **I/We have read and agree to the Terms & Conditions**.\n2. **Signature**: signed by an **active owner or director**. Signatures from managers, accountants or other staff are not accepted.\n3. **Company stamp**: upload a clear **designed / digital copy**. A **scanned** stamp is not accepted.\n4. Click **Submit**.\n\nIf FassPay needs anything else, the update shows on the **Payment Onboarding** page. Check it every few days."
+                    },
+                    {
+                      "title": "Check the status",
+                      "text": "The **Payment Onboarding** page shows each outlet's providers and their status, e.g. *Approved. Your merchant account is being set up.*",
+                      "images": [
+                        "img/payment-integration/pg-07-onboard-status.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Part 3: Tell MIPOS",
+              "subtitle": "We send the request to FeedMe and follow up",
+              "icon": "💬",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "WhatsApp MIPOS when you have applied",
+                      "text": "Send MIPOS:\n- the **outlet name(s)**\n- the payments you need: **DuitNow QR**, **card payments** and/or **online payments** (Table QR, Pickup, Delivery)\n- that your **Payout Account** and **FassPay** applications are submitted\n\nMIPOS sends the request to FeedMe for each outlet and follows up for you. When it is approved, MIPOS will let you know."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Review Time & Common Problems",
+              "subtitle": "How long it takes and what delays it",
+              "icon": "⏱️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "How long it takes",
+                      "text": "| Stage | Time |\n|---|---|\n| FeedMe checks your application | 3–5 working days |\n| FassPay reviews it | 7–14 working days |\n| A document must be corrected | about 5 working days after you send it again |\n| Credit cards (if chosen) | 3–5 more working days. DuitNow QR and debit cards are approved first |\n\nFassPay may ask for a correct document, an extra document, or more details about a document."
+                    },
+                    {
+                      "title": "Common reasons for delays",
+                      "text": "- The form is signed by someone who is **not an active owner or director**\n- **SSM expired**, or older than 3 months (sole proprietorship / partnership)\n- Bank statement **not the latest month**, pages missing, or the account number is not visible\n- Bank account **not in the business name**\n- Company name shortened, or the **brand name** used instead of the registered name\n- **Wrong business type** chosen, so the wrong documents were uploaded\n- Photos or documents unclear, incomplete, or a **scanned** company stamp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "e-invoice-setup",
           "title": "E-Invoice Introduction & Setup Guide",
