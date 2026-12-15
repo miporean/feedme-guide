@@ -1706,6 +1706,49 @@ img {
   transform: translate(-50%, 0);
 }
 
+/* Staff: the Cloudflare Access login ran out (js/app.js showLoginBanner). Sits above the page editor. */
+.wk-login-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2200;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 10px 10px 16px;
+  border: 1px solid #FDBA74;
+  border-radius: var(--radius-md);
+  background: #FFF7ED;
+  color: #9A3412;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+}
+
+.wk-login-banner span { flex: 1 1 220px; }
+.wk-login-banner .wk-btn { text-decoration: none; white-space: nowrap; }
+
+.wk-login-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.wk-login-banner.wk-login-ok {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+  color: #166534;
+  padding-right: 16px;
+}
+
 @media (max-width: 768px) {
   .wk-nav-staff {
     flex-wrap: wrap;

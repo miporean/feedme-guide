@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=31">
+  <link rel="stylesheet" href="/css/styles.css?v=32">
   <link rel="icon" href="/img/mipos-logo.svg" type="image/svg+xml">
   <style>
     .adm { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
@@ -146,10 +146,16 @@
             fetch('/admin/api/trash', {
               method: 'POST',
               credentials: 'same-origin',
+              redirect: 'manual',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'restore', kind: t.kind, id: t.id })
             })
-              .then(function (r) { if (!r.ok) throw new Error('Restore failed (' + r.status + ')'); return loadLists(); })
+              .then(function (r) {
+                // Cloudflare Access redirects to its login when the session has run out.
+                if (r.type === 'opaqueredirect' || r.status === 401) throw new Error('Your staff login has expired. Refresh this page to log in again, then press Restore again.');
+                if (!r.ok) throw new Error('Restore failed (' + r.status + ')');
+                return loadLists();
+              })
               .catch(function (e) { alert(e.message); btn.disabled = false; });
           });
         });

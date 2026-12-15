@@ -400,9 +400,8 @@
     const btn = app.querySelector('[data-arrange-save]');
     if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
     try {
-      const res = await fetch('/admin/api/order', {
+      const res = await adminFetch('/admin/api/order', {
         method: 'POST',
-        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category: arrange.catId, ids: arrange.ids })
       });
@@ -411,7 +410,7 @@
       await reloadCustomPages();
       render();
     } catch (e) {
-      alert(e.message);
+      staffError(e);
       if (btn) { btn.disabled = false; btn.textContent = '✓ Save order'; }
     }
   }
@@ -1159,6 +1158,74 @@
     return res.json();
   }
 
+  // ===== STAFF LOGIN EXPIRED =====
+  // Cloudflare Access guards /admin. When its login runs out, Access answers every staff request
+  // with a redirect to its login site. A normal fetch follows it and fails with "Failed to fetch".
+  // Staff saves stop at the redirect instead and offer a fresh login in a small window, so the
+  // unsaved work (page edit, new order) stays on screen and can be saved again afterwards.
+  async function adminFetch(url, opts) {
+    let res;
+    try {
+      res = await fetch(url, Object.assign({ credentials: 'same-origin', redirect: 'manual' }, opts));
+    } catch (e) {
+      throw new Error('Could not reach the wiki server. Check the internet connection, then try again.');
+    }
+    if (res.type === 'opaqueredirect' || res.status === 401) {
+      showLoginBanner(false);
+      const err = new Error('Your staff login has expired, so nothing was saved. Press "Log in again" at the top of the page, then save again.');
+      err.loginExpired = true;
+      throw err;
+    }
+    return res;
+  }
+  window.wikiAdminFetch = adminFetch; // used by js/editor.js
+
+  // A failed staff action: the login banner already explains an expired login.
+  function staffError(e) {
+    if (!e.loginExpired) alert(e.message);
+  }
+
+  // onLoad: the login had already run out when the page opened, so the staff tools are hidden;
+  // after logging in again the page simply reloads.
+  function showLoginBanner(onLoad) {
+    let el = document.querySelector('.wk-login-banner');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'wk-login-banner';
+      el.setAttribute('role', 'alert');
+      document.body.appendChild(el);
+    }
+    el.classList.remove('wk-login-ok');
+    el.dataset.reload = onLoad ? '1' : '';
+    el.innerHTML = `
+      <span>🔒 ${onLoad ? 'Your staff login has expired, so the edit tools are hidden.' : 'Your staff login has expired. Nothing was saved. Your changes are still on this page.'}</span>
+      <a class="wk-btn wk-btn-primary" href="/admin/relogin.html" target="_blank">Log in again</a>
+      <button type="button" class="wk-login-close" aria-label="Close" title="Close">×</button>`;
+    el.querySelector('a').addEventListener('click', e => {
+      // A small window keeps this page (and its unsaved changes) as it is; a new tab if pop-ups are blocked.
+      if (window.open('/admin/relogin.html', 'wikiLogin', 'popup,width=520,height=720')) e.preventDefault();
+    });
+    el.querySelector('.wk-login-close').addEventListener('click', () => el.remove());
+  }
+
+  function loggedInAgain() {
+    const el = document.querySelector('.wk-login-banner');
+    if (!el || el.classList.contains('wk-login-ok')) return;
+    if (el.dataset.reload) { location.reload(); return; }
+    el.classList.add('wk-login-ok');
+    el.innerHTML = '<span>✓ Logged in again. Press Save again.</span>';
+    setTimeout(() => el.remove(), 8000);
+  }
+
+  // /admin/relogin.html announces a fresh login; also check when staff come back to this tab
+  // (covers a login made some other way, e.g. on the Staff page).
+  try { new BroadcastChannel('wiki-staff').onmessage = e => { if (e.data === 'login') loggedInAgain(); }; } catch (e) {}
+  window.addEventListener('focus', async () => {
+    const el = document.querySelector('.wk-login-banner');
+    if (!el || el.classList.contains('wk-login-ok')) return;
+    try { await getJson('/admin/api/me'); loggedInAgain(); } catch (e) {}
+  });
+
   // Article fields are inserted as HTML by the templates above, so escape
   // page text before it joins SITE_DATA.
   function toArticle(page, opts) {
@@ -1264,6 +1331,8 @@
       } catch (e) {
         admin = null;
         console.warn('FeedMe Wiki: staff login check failed (' + e.message + '). Open /admin for details.');
+        // 0 = redirected to the Cloudflare Access login, 401 = no valid login.
+        if (e.message === '0' || e.message === '401') showLoginBanner(true);
       }
     }
     try {
@@ -1333,7 +1402,7 @@
       await reloadCustomPages();
       navigate({});
     } catch (e) {
-      alert(e.message);
+      staffError(e);
     }
   }
 
@@ -1371,7 +1440,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=31';
+        s.src = 'js/editor.js?v=32';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
@@ -1397,9 +1466,8 @@
 
   // Moves a page or category to the Staff page's "Deleted" list.
   async function moveToTrash(kind, id, title) {
-    const res = await fetch('/admin/api/trash', {
+    const res = await adminFetch('/admin/api/trash', {
       method: 'POST',
-      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'delete', kind, id, title })
     });
@@ -1418,7 +1486,7 @@
     if (!confirm(question)) return;
     try {
       if (restore) {
-        const res = await fetch('/admin/api/pages/' + encodeURIComponent(id), { method: 'DELETE', credentials: 'same-origin' });
+        const res = await adminFetch('/admin/api/pages/' + encodeURIComponent(id), { method: 'DELETE' });
         if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Restore failed');
       } else {
         await moveToTrash('page', id, title);
@@ -1427,7 +1495,7 @@
       if (restore) navigate({ article: id });
       else navigate({ category: found.category.id });
     } catch (e) {
-      alert(e.message);
+      staffError(e);
     }
   }
 
@@ -1446,7 +1514,7 @@
       renderAdminBar();
       navigate(sec !== id && sectionCats(sec).length ? { category: sec } : {});
     } catch (e) {
-      alert(e.message);
+      staffError(e);
     }
   }
 

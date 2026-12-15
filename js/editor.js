@@ -149,7 +149,7 @@
     const link = document.createElement('link');
     link.id = 'wkeCss';
     link.rel = 'stylesheet';
-    link.href = 'css/editor.css?v=31';
+    link.href = 'css/editor.css?v=32';
     document.head.appendChild(link);
   }
 
@@ -241,14 +241,12 @@
   async function postCard(body) {
     const url = card.create ? '/admin/api/categories' : '/admin/api/cards';
     const extra = card.create ? { action: 'create', section: card.create.section } : { kind: card.kind, id: card.id };
-    const res = await fetch(url, {
+    const res = await window.wikiAdminFetch(url, {
       method: 'POST',
-      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign(extra, body))
     });
     const data = await res.json().catch(() => ({}));
-    if (res.status === 401) throw new Error('Your MIPOS login has expired. Open /admin in a new tab to log in again, then try again.');
     if (!res.ok) throw new Error(data.error || 'Save failed (' + res.status + ')');
     return data;
   }
@@ -582,9 +580,8 @@
   }
 
   async function uploadBlob(blob) {
-    const res = await fetch('/admin/api/images', {
+    const res = await window.wikiAdminFetch('/admin/api/images', {
       method: 'POST',
-      credentials: 'same-origin',
       headers: { 'Content-Type': blob.type },
       body: blob
     });
@@ -797,14 +794,12 @@
     saving = true;
     render();
     try {
-      const res = await fetch('/admin/api/pages', {
+      const res = await window.wikiAdminFetch('/admin/api/pages', {
         method: 'POST',
-        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(state)
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 401) throw new Error('Your MIPOS login has expired. Open /admin in a new tab to log in again, then click Save.');
       if (!res.ok) throw new Error(data.error || 'Save failed (' + res.status + ')');
       dirty = false;
       saving = false;
