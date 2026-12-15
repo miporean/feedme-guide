@@ -3502,109 +3502,41 @@ const SITE_DATA = {
       "color": "#4A6CF7",
       "bgColor": "#EEF2FF",
       "description": "FeedMe POS setup and usage guides.",
-      "articles": []
-    },
-    {
-      "id": "integration-setup",
-      "section": "integration",
-      "name": "Integration Setup",
-      "icon": "🔌",
-      "color": "#10B981",
-      "bgColor": "#ECFDF5",
-      "description": "Payment integration (Payout Account for online orders, FassPay for DuitNow QR & card at the counter), e-invoicing and accounting software integration setup guides.",
       "articles": [
         {
-          "id": "payout-account",
-          "title": "Payout Account: Online Payments for Table QR, Pickup & Delivery",
-          "description": "Apply for a FeedMe Payout Account so customers can pay online for Table QR, Pickup and Delivery orders: online payment rates, the 4 documents, the application steps and approval.",
+          "id": "pos-bind-device",
+          "title": "Bind a Device to FeedMe POS v7",
+          "description": "Install FeedMe POS v7, get a one-time password (OTP) in FeedMe Portal and bind the device as the main POS. Also: how to log out by clearing the app's storage on Android.",
           "tags": [
-            "payout account",
-            "online payment",
-            "e-payment",
-            "payment integration",
-            "table qr",
-            "pickup",
-            "delivery",
-            "ordering",
-            "payment rates",
-            "fees"
+            "bind device",
+            "pos v7",
+            "install pos",
+            "otp",
+            "add device",
+            "main pos",
+            "main server",
+            "device",
+            "log out",
+            "clear storage",
+            "me store"
           ],
-          "icon": "🏦",
-          "intro": "**What it is:** the bank account FeedMe pays your **online payments** into. Online payments are orders that customers pay for through the **FeedMe link**: **Table QR, Pickup and Delivery**. The money reaches your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Get the **Payment Integration Module** from MIPOS and prepare 4 documents.\n2. In **FeedMe Portal → Payment → Payout Account**, apply for **each outlet**.\n3. WhatsApp MIPOS. We ask FeedMe to approve it.\n\n> To take **DuitNow QR and card payments at the counter**, apply for FassPay as well: [FassPay: DuitNow QR & Card Payments at the Counter](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)",
+          "icon": "🔗",
+          "intro": "**What it is:** a new POS device must be **bound** to your outlet before you can use it. You add the device in FeedMe Portal, which gives you a one-time password (**OTP**). Then you enter the OTP in the POS app.\n\n**How it works:**\n1. Install **FeedMe POS v7**.\n2. In FeedMe Portal, **add the device** to get the OTP.\n3. In the POS app, choose **Main**, enter the OTP and finish the setup.",
           "sections": [
             {
               "style": "accordion",
-              "title": "Online Payment Rates",
-              "subtitle": "Charged on each online payment",
-              "icon": "💰",
-              "tone": "green",
-              "text": "| Payment method | Online rate |\n|---|---|\n| Local debit card | 2% |\n| Local credit card | 2% |\n| Foreign debit card | 3.5% |\n| Foreign credit card | 3.5% |\n| DuitNow / e-wallet | 2% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards: **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- Payments **at the counter** (FassPay) have lower rates: see the [FassPay guide](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)."
-            },
-            {
-              "style": "accordion",
-              "title": "Before You Start",
-              "subtitle": "The module and the 4 documents",
-              "icon": "📋",
-              "tone": "gray",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Get the Payment Integration Module from MIPOS",
-                      "text": "Payment integration needs the **Payment Integration Module** on your FeedMe account. Contact MIPOS to add it **before** you apply, so your application is not delayed."
-                    },
-                    {
-                      "title": "Prepare 4 documents",
-                      "text": "| Document | What it must show |\n|---|---|\n| **Exterior photo** | The whole shop front, with the signboard and **\"Dimiliki oleh\"** clearly readable |\n| **Bank statement** (PDF) | The page with the bank name, account number and **account holder name** |\n| **SSM certificate (Form D)** (PDF) | The registered company name and number. **Sabah:** your Business Registration Certificate |\n| **IC of the key person** | Front and back of the owner's or a director's IC (or passport) |\n\n**The names must all match:** the company name you enter, the bank account holder name, the SSM certificate and the bank statement.\n\n**Files:** photos as .jpg, .jpeg, .png or .webp. The file ending must be in small letters (.jpg, not .JPG).",
-                      "note": "No \"Dimiliki oleh\" on your signboard, and the signboard name is different from your SSM or FeedMe outlet name? Take a photo in front of the shop **holding your menu and SSM Section 17** instead. Don't add \"Dimiliki oleh\" to the photo with an app."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "style": "accordion",
-              "title": "Apply for the Payout Account",
-              "subtitle": "Payment → Payout Account → Ordering → Apply",
-              "icon": "🏦",
+              "title": "Step 1: Install FeedMe POS v7",
+              "subtitle": "From the FeedMe app store",
+              "icon": "⬇️",
               "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Open \"Payout Account\" and click \"Apply\" on the outlet",
-                      "text": "Open the apps menu at the top left and choose **Payment**.\n\n1. Click **Payout Account**.\n2. **Marketing** is only for sales in a Connect online store. You don't need it for Table QR, Pickup and Delivery.\n3. **Ordering**: each outlet has its own account.\n4. **Status** shows *Not set up*, *Pending* or *Approved*.\n5. Click **Apply** on the outlet.",
+                      "title": "Download POS v7",
+                      "text": "Open the FeedMe app store: [me-store.feedme.cc](https://me-store.feedme.cc/).\n1. Find **POS v7**.\n2. Download it for your device: **Android**, **Windows** or the **App Store**.\n\nUse **POS v7**, not *POS v8 (Preview)*, unless MIPOS tells you otherwise.",
                       "images": [
-                        "img/payment-integration/pg-01-payout-page.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 1: Account and business",
-                      "text": "1. **Account type**: **Ordering**.\n2. **Restaurant**: the outlet.\n3. **Registration No** and **Company Name**: copy them **exactly** from your SSM certificate, e.g. with *Sdn. Bhd.* or *Enterprise* and no extra spaces. Not your shop's brand name. (Sabah: use your Business Registration number and name.)\n4. The box on the right lists the common reasons for delays.\n5. Click **Continue**.",
-                      "note": "Another outlet of the same company? Use **Copy from an existing account** in the form, then change only the outlet and upload its photo.",
-                      "images": [
-                        "img/payment-integration/pg-02-payout-step1.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 2: Bank account",
-                      "text": "1. **Bank** and account **Type**, e.g. *Current account*.\n2. **Account Number**: digits only, no spaces or dashes.\n3. **Holder Name**: the company name, e.g. *SAMPLE ENTERPRISE*.\n4. The holder name must match the company name in Step 1, your SSM certificate and your bank statement. An account in the owner's personal name will not match a company and delays approval.\n\nClick **Continue**.",
-                      "images": [
-                        "img/payment-integration/pg-03-payout-step2.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 3: Key person",
-                      "text": "1. **Name**: the owner or a director, as on their IC.\n2. **Phone No**.\n3. **Email**: one that someone checks **every day**. Review results and payout notices are sent here.\n\nClick **Continue**.",
-                      "images": [
-                        "img/payment-integration/pg-04-payout-step3.webp"
-                      ]
-                    },
-                    {
-                      "title": "Step 4: Upload 4 documents, then review and submit",
-                      "text": "1. **Exterior Photo**: the whole shop front with the signboard readable.\n2. **Bank Statement**: the first page showing the bank name, account number and holder name (PDF). You may hide the transactions.\n3. **SSM Certificate (Form D)** of the company in Step 1 (PDF).\n4. **Authorised Person IC**: front and back of the key person's IC or passport.\n5. **Upload tips**: all four corners of the page visible, text sharp, no password-protected PDFs, no screenshots cropped to hide the holder name.\n\nClick **Continue**, check everything on **Step 5: Review** and submit. The status changes to **Pending**.",
-                      "images": [
-                        "img/payment-integration/pg-05-payout-step4.webp"
+                        "img/pos-setup/bd-01-mestore-pos.webp"
                       ]
                     }
                   ]
@@ -3613,20 +3545,91 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "After You Apply",
-              "subtitle": "Tell MIPOS and wait for approval",
-              "icon": "💬",
-              "tone": "purple",
+              "title": "Step 2: Get the OTP in FeedMe Portal",
+              "subtitle": "Settings → Device Management → Device",
+              "icon": "🔑",
+              "tone": "amber",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "WhatsApp MIPOS",
-                      "text": "Send MIPOS the **outlet name(s)** and tell us the Payout Account is submitted. We ask FeedMe to approve it, usually within a few working days.\n\nWhen FeedMe approves it, the status changes to **Approved** and MIPOS will let you know."
+                      "title": "Open Settings in FeedMe Portal",
+                      "text": "Log in to **FeedMe Portal**.\n1. Click the **apps menu** at the top left.\n2. Click **Settings** at the bottom.",
+                      "images": [
+                        "img/pos-setup/st-01-apps-settings.webp"
+                      ]
                     },
                     {
-                      "title": "Common reasons for delays",
-                      "text": "- The bank account holder name doesn't match the company name, e.g. the account is in the **owner's personal name**\n- The **brand name** is used instead of the registered company name, or the name is shortened\n- The bank statement is cropped, so the holder name or account number can't be seen\n- The exterior photo doesn't show the signboard clearly, or \"Dimiliki oleh\" was added with an app\n- The wrong kind of file, e.g. a photo of the bank statement instead of a PDF, or a password-protected PDF"
+                      "title": "Open \"Device\" and click \"Add device\"",
+                      "text": "1. Click **Device Management**, then **Device**. The list shows the POS, KDS and kiosk devices of your outlets.\n2. Click **Add device**.",
+                      "images": [
+                        "img/pos-setup/bd-03-device-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Create the device",
+                      "text": "1. **Restaurant name**: your outlet.\n2. **Name**: a name you will recognise, e.g. *Counter 1*.\n3. **Type**: **Counter** for a POS.\n4. **Printer**: choose this POS's printer if you want to set it now.\n5. Click **Create**.",
+                      "images": [
+                        "img/pos-setup/bd-04-create-device.webp"
+                      ]
+                    },
+                    {
+                      "title": "Copy the OTP",
+                      "text": "The **OTP** appears. It **expires in 7 days**. Click **Regenerate** if you need a new one.",
+                      "images": [
+                        "img/pos-setup/bd-05-otp.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Bind the POS",
+              "subtitle": "In the FeedMe POS app",
+              "icon": "🖥️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose \"Main\"",
+                      "text": "Open **FeedMe POS** on the device. On **Setup your POS system**, choose **Main**.",
+                      "images": [
+                        "img/pos-setup/bd-06-pos-main.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the OTP",
+                      "text": "1. Enter the **OTP** from FeedMe Portal.\n2. Tap **Confirm**.",
+                      "images": [
+                        "img/pos-setup/bd-07-pos-otp.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set up the database",
+                      "text": "On **main POS**:\n1. Choose **Main Server**.\n2. **Port**: **http**.\n3. **Sync days**: **3**.\n4. Tap **Next**.",
+                      "images": [
+                        "img/pos-setup/bd-08-pos-mainserver.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Log Out of the POS (Android)",
+              "subtitle": "Clear the app's storage",
+              "icon": "🧹",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Clear the FeedMe POS storage",
+                      "text": "To log the POS out of the current account:\n1. Open the device's **Settings → Apps → FeedMe POS** (App info).\n2. Tap **Storage & cache**.\n3. Tap **Clear storage**.\n\n! This removes everything saved in the app on this device. Make sure all orders have synced before you do it."
                     }
                   ]
                 }
@@ -3635,9 +3638,165 @@ const SITE_DATA = {
           ]
         },
         {
+          "id": "pos-hub-setup",
+          "title": "Hub Setup on Windows (CouchDB & FeedMe Hub)",
+          "description": "Set up a Windows PC as the FeedMe Hub: open ports 5984, 6984 and 7984 in Windows Defender Firewall, download CouchDB and install the FeedMe Hub.",
+          "tags": [
+            "hub",
+            "hub installer",
+            "couchdb",
+            "windows",
+            "firewall",
+            "port 5984",
+            "port 6984",
+            "port 7984",
+            "server",
+            "main server"
+          ],
+          "icon": "🗄️",
+          "intro": "**What it is:** the **Hub** is a Windows PC at your outlet that holds the POS database (**CouchDB**). Your POS devices connect to it over the shop network.\n\n**How it works:**\n1. Open ports **5984, 6984 and 7984** in Windows Defender Firewall.\n2. Download **CouchDB** for Windows.\n3. Install the **FeedMe Hub**. It installs CouchDB for you.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open the Firewall Ports",
+              "subtitle": "Windows Defender Firewall → Inbound Rules → New Rule",
+              "icon": "🧱",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Windows Defender Firewall",
+                      "text": "Search the Start menu for **Windows Defender Firewall** and open it. Click **Advanced settings** on the left.",
+                      "images": [
+                        "img/pos-setup/hb-01-firewall.webp"
+                      ]
+                    },
+                    {
+                      "title": "Inbound Rules → New Rule",
+                      "text": "1. Click **Inbound Rules** on the left.\n2. Click **New Rule...** on the right.",
+                      "images": [
+                        "img/pos-setup/hb-02-inbound.webp"
+                      ]
+                    },
+                    {
+                      "title": "Rule Type: Port",
+                      "text": "1. Choose **Port**.\n2. Click **Next**.",
+                      "images": [
+                        "img/pos-setup/hb-03-rule-type.webp"
+                      ]
+                    },
+                    {
+                      "title": "Protocol and Ports",
+                      "text": "1. Choose **TCP**.\n2. Choose **Specific local ports** and enter **5984,6984,7984**.\n3. Click **Next**.",
+                      "images": [
+                        "img/pos-setup/hb-04-ports.webp"
+                      ]
+                    },
+                    {
+                      "title": "Action: Allow the connection",
+                      "text": "1. Choose **Allow the connection**.\n2. Click **Next**.",
+                      "images": [
+                        "img/pos-setup/hb-05-action.webp"
+                      ]
+                    },
+                    {
+                      "title": "Profile: all three",
+                      "text": "1. Tick **Domain**, **Private** and **Public**.\n2. Click **Next**.",
+                      "images": [
+                        "img/pos-setup/hb-06-profile.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name the rule and finish",
+                      "text": "1. **Name**: **5984,6984,7984**.\n2. Click **Finish**. The rule now shows in **Inbound Rules**.",
+                      "images": [
+                        "img/pos-setup/hb-07-name.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Download CouchDB",
+              "subtitle": "couchdb.apache.org → Windows (x64)",
+              "icon": "💾",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Download CouchDB for Windows",
+                      "text": "Go to [couchdb.apache.org](https://couchdb.apache.org/), scroll down to **Download** and click **Windows (x64)**. Keep the file (e.g. *apache-couchdb-3.5.x.msi*) in **Downloads**. The Hub installs it for you in Step 3.",
+                      "images": [
+                        "img/pos-setup/hb-09-couchdb.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Install the FeedMe Hub",
+              "subtitle": "Hub Installer from the FeedMe app store",
+              "icon": "🖥️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Download the Hub Installer",
+                      "text": "On [me-store.feedme.cc](https://me-store.feedme.cc/), find **Hub Installer**, click **Download for Windows**, then install and open it.",
+                      "images": [
+                        "img/pos-setup/hb-08-mestore-hub.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pick the CouchDB installer",
+                      "text": "1. Click **Pick CouchDB installer** and choose the CouchDB file from Step 2.\n2. Click **Continue**.",
+                      "images": [
+                        "img/pos-setup/hb-10-pick-installer.webp"
+                      ]
+                    },
+                    {
+                      "title": "Configure the database",
+                      "text": "The Hub fills in the database settings. Scroll down and click **Continue**. The Hub installs CouchDB and **restarts by itself**.",
+                      "note": "These settings include the database **admin password**. Keep it private and don't share photos of this screen.",
+                      "images": [
+                        "img/pos-setup/hb-11-configure.webp"
+                      ]
+                    },
+                    {
+                      "title": "Done: the Hub dashboard",
+                      "text": "When the installation is finished, the Hub opens its **Dashboard** with the database settings. The Hub is ready: tell MIPOS so we can connect your POS devices to it.",
+                      "images": [
+                        "img/pos-setup/hb-12-dashboard.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integration-setup",
+      "section": "integration",
+      "name": "Integration Setup",
+      "icon": "🔌",
+      "color": "#10B981",
+      "bgColor": "#ECFDF5",
+      "description": "Payment integration (offline FassPay and online Payout Account), delivery platform integration (GrabFood, foodpanda, ShopeeFood) and e-invoice setup guides.",
+      "articles": [
+        {
           "id": "payment-integration",
-          "title": "FassPay: DuitNow QR & Card Payments at the Counter",
-          "description": "Let your FeedMe POS take DuitNow QR and card payments at the counter through FassPay: in-store payment rates, the documents for each business type, the FassPay application steps and review times.",
+          "title": "Payment Integration (Offline): DuitNow QR & Card at the Counter (FassPay)",
+          "description": "Take DuitNow QR and card payments at the counter through FassPay: in-store rates, the documents for each business type, applying in FeedMe Portal, the Payment Integration Request Form and processing time.",
           "tags": [
             "fasspay",
             "payment integration",
@@ -3650,10 +3809,13 @@ const SITE_DATA = {
             "payment rates",
             "fees",
             "e-payment",
-            "integration"
+            "integration",
+            "offline payment",
+            "payment integration request form",
+            "lark form"
           ],
           "icon": "💳",
-          "intro": "**What you get:** your FeedMe POS takes **DuitNow QR** and **card** payments (tap to pay) at the counter through **FassPay**. The money is paid into your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Get the **Payment Integration Module** from MIPOS and prepare your documents.\n2. In **FeedMe Portal → Payment → Payment Onboarding**, apply for FassPay for **each outlet**.\n3. WhatsApp MIPOS. We send the request to FeedMe and follow up until it is approved.\n\n> For customers to pay online for **Table QR, Pickup and Delivery** orders, apply for a Payout Account as well: [Payout Account: Online Payments for Table QR, Pickup & Delivery](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)",
+          "intro": "**What you get:** your FeedMe POS takes **DuitNow QR** and **card** payments (tap to pay) at the counter through **FassPay**. The money is paid into your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Apply for **Payment Onboarding (FassPay)** in FeedMe Portal **first**.\n2. Fill in the **Payment Integration Request Form**.\n3. Tell MIPOS.\n\n| Payment | Processing time |\n|---|---|\n| QR payment | around **14 working days** |\n| Card payment | around **30 working days** |\n\n> For customers to pay online for **Table QR, Pickup and Delivery** orders, apply for the Payout Account as well: [Payment Integration (Online): Payout Account for Table QR, Pickup & Delivery](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)",
           "sections": [
             {
               "style": "accordion",
@@ -3661,7 +3823,7 @@ const SITE_DATA = {
               "subtitle": "Charged on each payment at the counter",
               "icon": "💰",
               "tone": "green",
-              "text": "| Payment method | In-store rate |\n|---|---|\n| Local debit card | 0.5% |\n| Local credit card | 1.1% |\n| Foreign debit card | 3% |\n| Foreign credit card | 3% |\n| DuitNow QR / e-wallet | 0.8% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards are **tapped** (NFC): **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- **Online** orders (Table QR, Pickup, Delivery) have different rates: see the [Payout Account guide](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)."
+              "text": "| Payment method | In-store rate |\n|---|---|\n| Local debit card | 0.5% |\n| Local credit card | 1.1% |\n| Foreign debit card | 3% |\n| Foreign credit card | 3% |\n| DuitNow QR / e-wallet | 0.8% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards are **tapped** (NFC): **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- **Online** orders (Table QR, Pickup, Delivery) have different rates: see [Payment Integration (Online)](https://feedme-wiki.mipos.me/?category=integration-setup&article=payout-account)."
             },
             {
               "style": "accordion",
@@ -3687,7 +3849,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Apply for FassPay",
+              "title": "Step 1: Apply for Payment Onboarding (FassPay)",
               "subtitle": "Payment → Payment Onboarding → FassPay → Apply",
               "icon": "💳",
               "tone": "amber",
@@ -3760,16 +3922,23 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Tell MIPOS",
-              "subtitle": "We send the request to FeedMe and follow up",
-              "icon": "💬",
-              "tone": "purple",
+              "title": "Step 2: Payment Integration Request Form",
+              "subtitle": "Tell FeedMe which outlet and provider",
+              "icon": "📝",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "WhatsApp MIPOS when you have applied",
-                      "text": "Send MIPOS:\n- the **outlet name(s)**\n- the payments you need: **DuitNow QR** and/or **card payments**, plus **online payments** if you also applied for a Payout Account\n- that your **FassPay** application is submitted\n\nMIPOS sends the request to FeedMe for each outlet and follows up for you. When it is approved, MIPOS will let you know."
+                      "title": "Copy your FeedMe Restaurant ID",
+                      "text": "In **FeedMe Portal → Settings**:\n1. Click **My business**.\n2. Find your **outlet** in the list.\n3. Click the **copy** icon at the end of its row.\n4. **Copied** appears with the ID. Paste it into the form.",
+                      "images": [
+                        "img/payment-integration/rid-01-copy-id.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fill in the form and submit",
+                      "text": "Open the [Payment Integration Request Form](https://feedmepos.sg.larksuite.com/share/base/form/shrlgAmhJe2IP1hzf9dwqYZDsic) and fill in one form **per outlet**:\n\n| Field | What to enter |\n|---|---|\n| Restaurant Name | your outlet name in FeedMe |\n| Country | Malaysia |\n| Restaurant ID | the ID you copied |\n| SSM Registered Name | exactly as on your SSM certificate |\n| Payment Provider | **SOFTSPACE/FASSPAY** |\n| Dealer | **FM035D** |\n\nClick **Submit**."
                     }
                   ]
                 }
@@ -3777,7 +3946,24 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Review Time & Common Problems",
+              "title": "Step 3: Tell MIPOS",
+              "subtitle": "We follow up with FeedMe for you",
+              "icon": "💬",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "WhatsApp the MIPOS POS team",
+                      "text": "Tell MIPOS:\n- the **outlet name(s)**\n- that your **FassPay application** and the **request form** are submitted\n- the payments you need: **QR**, **card**, and **online** if you also applied for the Payout Account\n\nWe follow up with FeedMe and let you know when it is approved."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Processing Time & Common Problems",
               "subtitle": "How long it takes and what delays it",
               "icon": "⏱️",
               "tone": "green",
@@ -3786,11 +3972,419 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "How long it takes",
-                      "text": "| Stage | Time |\n|---|---|\n| FeedMe checks your application | 3–5 working days |\n| FassPay reviews it | 7–14 working days |\n| A document must be corrected | about 5 working days after you send it again |\n| Credit cards (if chosen) | 3–5 more working days. DuitNow QR and debit cards are approved first |\n\nFassPay may ask for a correct document, an extra document, or more details about a document."
+                      "text": "| Payment | Processing time |\n|---|---|\n| QR payment | around **14 working days** |\n| Card payment | around **30 working days** |\n\nCard payments take longer to approve than QR payments. If FassPay asks for a corrected or extra document, it takes longer: send it as soon as you can. Updates show on the **Payment Onboarding** page."
                     },
                     {
                       "title": "Common reasons for delays",
                       "text": "- The form is signed by someone who is **not an active owner or director**\n- **SSM expired**, or older than 3 months (sole proprietorship / partnership)\n- Bank statement **not the latest month**, pages missing, or the account number is not visible\n- Bank account **not in the business name**\n- Company name shortened, or the **brand name** used instead of the registered name\n- **Wrong business type** chosen, so the wrong documents were uploaded\n- Photos or documents unclear, incomplete, or a **scanned** company stamp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "payout-account",
+          "title": "Payment Integration (Online): Payout Account for Table QR, Pickup & Delivery",
+          "description": "Let customers pay online for Table QR, Pickup and Delivery orders: online rates, the 4 documents, applying for the Payout Account in FeedMe Portal and processing time.",
+          "tags": [
+            "payout account",
+            "online payment",
+            "e-payment",
+            "payment integration",
+            "table qr",
+            "pickup",
+            "delivery",
+            "ordering",
+            "payment rates",
+            "fees",
+            "payment integration online"
+          ],
+          "icon": "🏦",
+          "intro": "**What it is:** the bank account FeedMe pays your **online payments** into. Online payments are orders that customers pay for through the **FeedMe link**: **Table QR, Pickup and Delivery**. The money reaches your bank account **the next working day (T+1)**.\n\n**How it works:**\n1. Apply for the **Payout Account** in FeedMe Portal **first**.\n2. Tell MIPOS.\n\n| Payment | Processing time |\n|---|---|\n| QR payment | around **14 working days** |\n| Card payment | around **30 working days** |\n\n> To take **DuitNow QR and card payments at the counter**, apply for FassPay as well: [Payment Integration (Offline): DuitNow QR & Card at the Counter (FassPay)](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Online Payment Rates",
+              "subtitle": "Charged on each online payment",
+              "icon": "💰",
+              "tone": "green",
+              "text": "| Payment method | Online rate |\n|---|---|\n| Local debit card | 2% |\n| Local credit card | 2% |\n| Foreign debit card | 3.5% |\n| Foreign credit card | 3.5% |\n| DuitNow / e-wallet | 2% |\n\n- **Local** means a card from a Malaysian bank. **Foreign** means a card from an overseas bank.\n- The rate is a percentage of each payment and is **charged to the merchant**.\n- Cards: **Visa** and **Mastercard**. E-wallets: Touch 'n Go eWallet, GrabPay, Boost, ShopeePay, Maybank QRPay, Alipay, WeChat Pay and PrestoPay.\n- Payments **at the counter** (FassPay) have lower rates: see [Payment Integration (Offline)](https://feedme-wiki.mipos.me/?category=integration-setup&article=payment-integration)."
+            },
+            {
+              "style": "accordion",
+              "title": "Before You Start",
+              "subtitle": "The module and the 4 documents",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Get the Payment Integration Module from MIPOS",
+                      "text": "Payment integration needs the **Payment Integration Module** on your FeedMe account. Contact MIPOS to add it **before** you apply, so your application is not delayed."
+                    },
+                    {
+                      "title": "Prepare 4 documents",
+                      "text": "| Document | What it must show |\n|---|---|\n| **Exterior photo** | The whole shop front, with the signboard and **\"Dimiliki oleh\"** clearly readable |\n| **Bank statement** (PDF) | The page with the bank name, account number and **account holder name** |\n| **SSM certificate (Form D)** (PDF) | The registered company name and number. **Sabah:** your Business Registration Certificate |\n| **IC of the key person** | Front and back of the owner's or a director's IC (or passport) |\n\n**The names must all match:** the company name you enter, the bank account holder name, the SSM certificate and the bank statement.\n\n**Files:** photos as .jpg, .jpeg, .png or .webp. The file ending must be in small letters (.jpg, not .JPG).",
+                      "note": "No \"Dimiliki oleh\" on your signboard, and the signboard name is different from your SSM or FeedMe outlet name? Take a photo in front of the shop **holding your menu and SSM Section 17** instead. Don't add \"Dimiliki oleh\" to the photo with an app."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Apply for the Payout Account",
+              "subtitle": "Payment → Payout Account → Ordering → Apply",
+              "icon": "🏦",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open \"Payout Account\" and click \"Apply\" on the outlet",
+                      "text": "Open the apps menu at the top left and choose **Payment**.\n\n1. Click **Payout Account**.\n2. **Marketing** is only for sales in a Connect online store. You don't need it for Table QR, Pickup and Delivery.\n3. **Ordering**: each outlet has its own account.\n4. **Status** shows *Not set up*, *Pending* or *Approved*.\n5. Click **Apply** on the outlet.",
+                      "images": [
+                        "img/payment-integration/pg-01-payout-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 1: Account and business",
+                      "text": "1. **Account type**: **Ordering**.\n2. **Restaurant**: the outlet.\n3. **Registration No** and **Company Name**: copy them **exactly** from your SSM certificate, e.g. with *Sdn. Bhd.* or *Enterprise* and no extra spaces. Not your shop's brand name. (Sabah: use your Business Registration number and name.)\n4. The box on the right lists the common reasons for delays.\n5. Click **Continue**.",
+                      "note": "Another outlet of the same company? Use **Copy from an existing account** in the form, then change only the outlet and upload its photo.",
+                      "images": [
+                        "img/payment-integration/pg-02-payout-step1.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 2: Bank account",
+                      "text": "1. **Bank** and account **Type**, e.g. *Current account*.\n2. **Account Number**: digits only, no spaces or dashes.\n3. **Holder Name**: the company name, e.g. *SAMPLE ENTERPRISE*.\n4. The holder name must match the company name in Step 1, your SSM certificate and your bank statement. An account in the owner's personal name will not match a company and delays approval.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-03-payout-step2.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 3: Key person",
+                      "text": "1. **Name**: the owner or a director, as on their IC.\n2. **Phone No**.\n3. **Email**: one that someone checks **every day**. Review results and payout notices are sent here.\n\nClick **Continue**.",
+                      "images": [
+                        "img/payment-integration/pg-04-payout-step3.webp"
+                      ]
+                    },
+                    {
+                      "title": "Step 4: Upload 4 documents, then review and submit",
+                      "text": "1. **Exterior Photo**: the whole shop front with the signboard readable.\n2. **Bank Statement**: the first page showing the bank name, account number and holder name (PDF). You may hide the transactions.\n3. **SSM Certificate (Form D)** of the company in Step 1 (PDF).\n4. **Authorised Person IC**: front and back of the key person's IC or passport.\n5. **Upload tips**: all four corners of the page visible, text sharp, no password-protected PDFs, no screenshots cropped to hide the holder name.\n\nClick **Continue**, check everything on **Step 5: Review** and submit. The status changes to **Pending**.",
+                      "images": [
+                        "img/payment-integration/pg-05-payout-step4.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Tell MIPOS",
+              "subtitle": "We follow up with FeedMe for you",
+              "icon": "💬",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "WhatsApp the MIPOS POS team",
+                      "text": "Send MIPOS the **outlet name(s)** and tell us the Payout Account is submitted (status **Pending**). We follow up with FeedMe and let you know when it is **Approved**.\n\n| Payment | Processing time |\n|---|---|\n| QR payment | around **14 working days** |\n| Card payment | around **30 working days** |"
+                    },
+                    {
+                      "title": "Common reasons for delays",
+                      "text": "- The bank account holder name doesn't match the company name, e.g. the account is in the **owner's personal name**\n- The **brand name** is used instead of the registered company name, or the name is shortened\n- The bank statement is cropped, so the holder name or account number can't be seen\n- The exterior photo doesn't show the signboard clearly, or \"Dimiliki oleh\" was added with an app\n- The wrong kind of file, e.g. a photo of the bank statement instead of a PDF, or a password-protected PDF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "delivery-integration",
+          "title": "Delivery Integration: GrabFood, foodpanda & ShopeeFood",
+          "description": "Get GrabFood, foodpanda and ShopeeFood orders straight into FeedMe POS: what to prepare, where to find each Store ID, the DPI Request Form and approval time.",
+          "tags": [
+            "delivery integration",
+            "dpi",
+            "grabfood",
+            "grab",
+            "foodpanda",
+            "shopeefood",
+            "shopee",
+            "store id",
+            "merchant id",
+            "catalog",
+            "delivery platform"
+          ],
+          "icon": "🛵",
+          "intro": "**What you get:** orders from **GrabFood, foodpanda and ShopeeFood** come straight into your FeedMe POS.\n\n**How it works:**\n1. Prepare your store details for each platform.\n2. Fill in the **DPI Request Form**.\n3. Tell MIPOS. FeedMe checks the details. Approval takes about **1–2 weeks**.\n\n> After the integration, change your delivery menu in **FeedMe Portal** only. You can no longer edit it on the delivery platform: all delivery menus follow your FeedMe menu settings.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Before You Start",
+              "subtitle": "What your account needs",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Check your FeedMe plan",
+                      "text": "Delivery integration needs **FeedMe Premium POS** or the **foodpanda Integration Module** on your FeedMe account. Ask MIPOS if you are not sure which one you have."
+                    },
+                    {
+                      "title": "Your delivery menu comes from a catalog",
+                      "text": "Each platform shows the menu of the **catalog** you choose in FeedMe (items, prices, photos and availability). Set up the catalog first: [Catalog (Menus for Delivery & Other Channels)](https://feedme-wiki.mipos.me/?category=menu-setup&article=catalog-guide)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Prepare Your Store Details",
+              "subtitle": "For each platform and each outlet",
+              "icon": "🗂️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Details to prepare",
+                      "text": "For **each** platform and outlet:\n\n| Detail | Example |\n|---|---|\n| **Store link** | foodpanda: *https://www.foodpanda.my/restaurant/v8e5/...* |\n| **Store name** on the platform | *ABC Restaurant Cheras* |\n| **Store ID** (merchant ID) | GrabFood *1-C32UMBD2ATAVTN* · foodpanda *y653* · ShopeeFood *20468480* |\n| **Catalog** in FeedMe for this platform | *GrabFood Menu* |\n| **Commission (%)** the platform charges | for reference only |\n\n**foodpanda only:** running a discount campaign? Also note each campaign's **name**, **date range** and the **% you pay** (vendor share)."
+                    },
+                    {
+                      "title": "GrabFood: find the Store ID",
+                      "text": "In the **GrabMerchant** app:\n1. Tap **More**.\n2. Tap **Store**.\n3. **Store ID** is at the bottom. Tap the copy icon.",
+                      "images": [
+                        "img/delivery-integration/dl-02-grab-id.webp"
+                      ]
+                    },
+                    {
+                      "title": "ShopeeFood: find the Store ID",
+                      "text": "In the **Shopee Partner** app:\n1. Tap the **profile** icon.\n2. Open the **Store** tab.\n3. Tap **Basic Information**.\n4. **Store ID** is under your store name.",
+                      "images": [
+                        "img/delivery-integration/dl-03-shopee-id.webp"
+                      ]
+                    },
+                    {
+                      "title": "foodpanda: find the Store ID",
+                      "text": "On the **Panda Partner** website:\n1. Click **Settings**.\n2. Click **User Management**.\n3. Open the **Hierarchy** tab.\n4. The Store ID is the code in brackets after your branch, e.g. *Branch (Main) (h0s4)* → **h0s4**.",
+                      "images": [
+                        "img/delivery-integration/dl-04-foodpanda-id.webp"
+                      ]
+                    },
+                    {
+                      "title": "Your FeedMe Restaurant ID",
+                      "text": "In **FeedMe Portal → Settings**:\n1. Click **My business**.\n2. Find your **outlet** in the list.\n3. Click the **copy** icon at the end of its row.\n4. **Copied** appears with the ID. Paste it into the form.",
+                      "images": [
+                        "img/payment-integration/rid-01-copy-id.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Fill In the DPI Request Form",
+              "subtitle": "One form per platform per outlet",
+              "icon": "📝",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Fill in the form and submit",
+                      "text": "Open the [DPI Request Form](https://feedmepos.sg.larksuite.com/share/base/form/shrlgxClo6NOksvxZGGsY8iy32b) and fill in one form **per platform per outlet**:\n\n| Field | What to enter |\n|---|---|\n| Country | MALAYSIA |\n| Restaurant Name In FeedMe | your outlet name in FeedMe |\n| FeedMe Restaurant ID | the ID you copied |\n| Delivery Platform | Grab Food, Food Panda or Shopee Food |\n| Catalogue Used in FeedMe | the catalog for this platform |\n| Store Name in Delivery Platform | the store name |\n| DP Merchant ID | the Store ID |\n| Store Link | the store link |\n| Commission (%) | the platform's commission |\n| DPI Remarks | foodpanda discount campaigns, or anything FeedMe should know |\n| Dealer | **FM035D** |\n\nTick **Reintegration** if this store was integrated before, or **Additional Store** if you are adding another outlet. Click **Submit**.",
+                      "note": "Prefer not to fill it in yourself? Send MIPOS the details from Step 1 and we will submit the form for you."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Tell MIPOS",
+              "subtitle": "FeedMe checks your details",
+              "icon": "💬",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "WhatsApp the MIPOS POS team",
+                      "text": "Tell MIPOS the form is submitted. We ask FeedMe to check that the details are valid.\n\nOnce they are, approval takes about **1–2 weeks**. After that, delivery orders come into your POS automatically. MIPOS will let you know."
+                    },
+                    {
+                      "title": "After the integration",
+                      "text": "- Change delivery items, prices and availability in **FeedMe Portal** (in the catalog), not on the delivery platform.\n- Adding another outlet or platform later? Fill in a new form and tick **Additional Store**."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-invoice-integration",
+          "title": "E-Invoice Integration: LHDN e-Invoice through FeedMe (MyInvois)",
+          "description": "Let FeedMe submit your e-invoices to LHDN: set up the E-Invoice profile in FeedMe Portal, add FeedMe as your intermediary in MyInvois, run the test submission and tell MIPOS.",
+          "tags": [
+            "e-invoice",
+            "einvoice",
+            "lhdn",
+            "myinvois",
+            "mytax",
+            "intermediary",
+            "tin",
+            "sst",
+            "msic",
+            "tax",
+            "consolidated"
+          ],
+          "icon": "🧾",
+          "intro": "**What it does:** FeedMe consolidates your sales and submits your e-invoice to **LHDN every month**, as your **intermediary**.\n\n**How it works:**\n1. Set up the **E-Invoice profile** for each outlet in FeedMe Portal.\n2. Add **FeedMe as intermediary** in the **MyInvois portal**.\n3. Run the **test submission** and tell MIPOS. FeedMe verifies your profile and confirms your start date.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Before You Start",
+              "subtitle": "What you need",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Details and access you need",
+                      "text": "- Your business **Registration Name** (as on SSM), **Register no.** (12-digit SSM format), **TIN** and **SST number** (if registered)\n- Your **MSIC code**, e.g. *56101 Restaurants*\n- A **MyTax** login (your IC number) with the **director / business owner** role for the company\n\nThe names and numbers must be **exactly the same** in FeedMe and in MyInvois.",
+                      "note": "No role for the company in MyTax yet? Apply early: approval takes about **3–5 working days** (see Step 2)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 1: Set Up the E-Invoice Profile in FeedMe Portal",
+              "subtitle": "Settings → E-invoice → Setting",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Settings in FeedMe Portal",
+                      "text": "Log in to **FeedMe Portal**.\n1. Click the **apps menu** at the top left.\n2. Click **Settings** at the bottom.",
+                      "images": [
+                        "img/pos-setup/st-01-apps-settings.webp"
+                      ]
+                    },
+                    {
+                      "title": "Open \"E-invoice\" and click \"Setting\"",
+                      "text": "1. Click **E-invoice** on the left.\n2. Click **Setting** at the top right.",
+                      "images": [
+                        "img/e-invoice-integration/ei-01-einvoice-page.webp"
+                      ]
+                    },
+                    {
+                      "title": "Edit your outlet's profile",
+                      "text": "The **E-Invoice Integration** panel opens.\n1. **Each outlet** has its own profile. It shows *Not activated* until FeedMe activates it.\n2. Click the **pencil** to edit it.\n3. **Membership store**: set it up too if you sell **marketing bundle** packages to customers.\n4. **Exempted tax reason**: see the last step below.",
+                      "images": [
+                        "img/e-invoice-integration/ei-02-profiles.webp"
+                      ]
+                    },
+                    {
+                      "title": "General info and business identity",
+                      "text": "1. **Registration Name**: as registered with **SSM**, not your trading name.\n2. **Phone no** and **Email** of the business.\n3. **Register no.**: 12-digit SSM format. Click **Search LHDN** to verify it and your TIN with LHDN. This is needed before activation.\n4. **TIN no.**: e.g. *IG115002000* (sole proprietor) or *C20880050010* (company).",
+                      "images": [
+                        "img/e-invoice-integration/ei-03-profile-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "MSIC code, SST and address",
+                      "text": "1. **MSIC code**: your business activity, e.g. *56101 Restaurants and restaurant cum night clubs*.\n2. **SST Register no.**: enter **NA** if you are not registered for SST.\n3. **Address** of the outlet.",
+                      "images": [
+                        "img/e-invoice-integration/ei-04-profile-tax.webp"
+                      ]
+                    },
+                    {
+                      "title": "Save the profile",
+                      "text": "1. Click **Save profile**.\n2. **Save & Test Submit**: do this **after Step 2**, once FeedMe is your intermediary (see Step 3).\n3. **Activation** shows what is still missing. FeedMe staff verify your profile and confirm your start date with you.",
+                      "images": [
+                        "img/e-invoice-integration/ei-05-profile-activate.webp"
+                      ]
+                    },
+                    {
+                      "title": "Reasons for 0% SST items (if you have any)",
+                      "text": "Items that are **SST exempted (0%)** need a reason on the e-invoice. In the **E-Invoice Integration** panel, under **Exempted tax reason**:\n1. Click the pencil on **Menu items** (or **Marketing bundle**).\n2. Enter the **Exempted reason** for each item. Tick *Show exempted only* to see just those items.\n3. Click **Save settings**.\n\nLeft empty, FeedMe submits the reason as **NA**."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Add FeedMe as Intermediary in MyInvois",
+              "subtitle": "In the LHDN MyTax / MyInvois portal",
+              "icon": "🏛️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Log in to MyTax and check your role",
+                      "text": "1. Go to [mytax.hasil.gov.my](https://mytax.hasil.gov.my/) and log in with your **IC number**.\n2. Click **Profile → Role Application**.\n3. Scroll down and check that you are registered in your **company's list**.\n4. Not registered? Choose **New Application** and your **Type of Role**, e.g. *Directors of the company / organization administrator* (company) or *Business Owner* (sole proprietorship).",
+                      "note": "MyTax approves a role application in about **3–5 working days**. Continue only after it is approved."
+                    },
+                    {
+                      "title": "Open MyInvois and switch to your company",
+                      "text": "1. Click **MyInvois**. First time? Scroll down, click **Continue**, check your details, click **Save** and then **Finish Setup**.\n2. Click the **dropdown at the top right** → **Switch Taxpayer**.\n3. Choose your **company name** and click **Switch**. Not in the list? Your role application is not approved yet.\n4. Click **View Taxpayer Profile** and check that **Taxpayer Name** shows your company."
+                    },
+                    {
+                      "title": "Update the taxpayer profile",
+                      "text": "Click the **edit** icon and fill in:\n- **SST Registration Number**: **NA** if not registered for SST\n- **Tourism Tax Registration Number**: **NA** if not registered"
+                    },
+                    {
+                      "title": "Add FeedMe as intermediary",
+                      "text": "Click **Intermediaries → Add Intermediary** and enter FeedMe's details exactly:\n\n| Field | Enter |\n|---|---|\n| TIN | **C25817841080** |\n| BRN | **201801046117** |\n| Taxpayer Name | **FEEDME POS SDN.BHD.** |\n\nThen:\n1. Fill in the **Captcha** and click the **Search** icon. FeedMe must show with status **Active**. Click **Continue**.\n2. **Date range**: from **today** to **5 years** later.\n3. Turn on **All Permissions** and save.\n4. FeedMe now shows in your **Intermediaries** with status **Active**.",
+                      "note": "Taxpayer Name: no space in \"SDN.BHD.\", and keep both dots."
+                    },
+                    {
+                      "title": "Screenshots of every MyInvois step",
+                      "text": "FeedMe's step-by-step guide with screenshots: [How to add FeedMe as intermediary in MyInvois](https://scribehow.com/viewer/How_To_Add_FeedMe_as_Intermediary_In_MyInvois_Portal__XjtXLm5GQk6FStB7tltsBw)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Test Submission & Tell MIPOS",
+              "subtitle": "Check the link with LHDN, then we activate it",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Run the test submission",
+                      "text": "Back in **FeedMe Portal → Settings → E-invoice → Setting**, edit the outlet and click **Save & Test Submit**. It sends a **zero-value** test document to LHDN through FeedMe.\n\nThe integration works only when the test submission record shows **Valid**."
+                    },
+                    {
+                      "title": "WhatsApp the MIPOS team",
+                      "text": "Tell MIPOS when Steps 1 and 2 are done. We ask FeedMe to verify your profile. FeedMe confirms your **start date** and activates e-invoice. From then on, your sales are consolidated and submitted **every month**."
+                    },
+                    {
+                      "title": "More outlets?",
+                      "text": "Set up the **profile** and run the **test submission** for each outlet. FeedMe needs to be added as intermediary only **once per company** (TIN)."
                     }
                   ]
                 }
