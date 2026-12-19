@@ -53,7 +53,12 @@
     'cashback-program': 'loyalty-cashback',
     'spin-win-game': 'loyalty-spin-win',
     'mission-program': 'loyalty-mission',
-    'points-redeem-reward': 'loyalty-points-redeem'
+    'points-redeem-reward': 'loyalty-points-redeem',
+    // Promotion and Voucher guides merged into one page each (19 Dec 2026)
+    'promotion-bill-discount': 'promotion-campaign',
+    'promotion-item-discount': 'promotion-campaign',
+    'voucher-campaign-bill': 'voucher-campaign',
+    'voucher-code-campaign': 'voucher-campaign'
   };
 
   // ===== HELPERS =====
@@ -1531,7 +1536,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=45';
+        s.src = 'js/editor.js?v=46';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

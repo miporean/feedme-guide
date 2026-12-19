@@ -84,7 +84,7 @@ const SITE_DATA = {
     "popular": [
       "printer-troubleshooting",
       "edit-product-guide",
-      "promotion-bill-discount",
+      "promotion-campaign",
       "pos-v7-discount",
       "print-route-setup",
       "pos-bind-device",
@@ -1607,9 +1607,9 @@ const SITE_DATA = {
       "description": "Promotions, vouchers, broadcasts, memberships, loyalty programs and reward campaigns.",
       "articles": [
         {
-          "id": "promotion-bill-discount",
-          "title": "Promotion: Discount on the Whole Bill",
-          "description": "Create a promotion in FeedMe Connect that takes RM or % off the whole bill: minimum spend, days and times (e.g. Monday to Friday), outlets, and auto apply at the POS.",
+          "id": "promotion-campaign",
+          "title": "Promotion: Bill Discount, Item Discount & Buy 1 Free 1",
+          "description": "Create a promotion in FeedMe Connect: RM or % off the whole bill, % or RM off chosen items, or Buy 1 Free 1, with min spend, days and times (e.g. Monday to Friday), outlets and auto apply at the POS.",
           "tags": [
             "connect",
             "promotion",
@@ -1620,10 +1620,17 @@ const SITE_DATA = {
             "min spend",
             "happy hour",
             "weekday",
-            "percent"
+            "percent",
+            "item discount",
+            "buy 1 free 1",
+            "b1f1",
+            "buy x get y",
+            "combo",
+            "product discount",
+            "free item"
           ],
           "icon": "🏷️",
-          "intro": "**Example used in this guide:** **Weekday Lunch 10% Off**: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n\nA **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
+          "intro": "A **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**Examples in this guide:**\n- **Bill discount**: *Weekday Lunch 10% Off*: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n- **Item discount**: *Roasted Meat 20% Off*: 20% off every item in the *Roasted Delight* category.\n- **Buy 1 Free 1**: buy 1 *Roasted Pork*, get 1 free.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
           "sections": [
             {
               "style": "accordion",
@@ -1675,19 +1682,25 @@ const SITE_DATA = {
             {
               "style": "accordion",
               "title": "Step 2: Set the Discount",
-              "subtitle": "Bill discount: RM or % off the whole bill",
+              "subtitle": "Bill discount, item discount or Buy 1 Free 1",
               "icon": "💰",
               "tone": "amber",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Click \"Apply discount\" and choose \"Bill discount\"",
-                      "text": "Click **+ Apply discount**. Open **Campaign type** and choose **Bill discount** for money off the whole bill.\n\nThe other types give a discount on chosen items, e.g. **Item discount** or **Buy X get Y**. See the guide **Promotion: Discount on Items & Buy 1 Free 1**.",
+                      "title": "Click \"Apply discount\" and choose the campaign type",
+                      "text": "Click **+ Apply discount** and open **Campaign type**. Choose the kind of discount, then follow **A**, **B** or **C** below:\n- **Bill discount**: money off the whole bill (**A**).\n- **Item discount**: % or RM off chosen items (**B**).\n- **Buy X get Y**: e.g. Buy 1 Free 1 (**C**).",
                       "images": [
                         "img/connect-promotion/pr-04-types.webp"
                       ]
-                    },
+                    }
+                  ]
+                },
+                {
+                  "label": "A",
+                  "title": "Bill discount: RM or % off the whole bill",
+                  "steps": [
                     {
                       "title": "Set the amount and auto apply",
                       "text": "1. **Campaign type**: **Bill discount**.\n2. **Discount type**: **Amount** for RM off (e.g. RM5), or **Percent** for % off (e.g. 10%).\n3. **Discount amount**: e.g. **10** for 10%.\n4. **Auto apply**: turn it on so the POS gives the discount **by itself** when the bill qualifies (POS v4.1 or above). Leave it off if the cashier should choose the promotion on the POS.",
@@ -1702,7 +1715,57 @@ const SITE_DATA = {
                       "images": [
                         "img/connect-promotion/pr-06-settings.webp"
                       ]
+                    }
+                  ]
+                },
+                {
+                  "label": "B",
+                  "title": "Item discount: % or RM off some items",
+                  "steps": [
+                    {
+                      "title": "Choose \"Item discount\" and click \"Select item\"",
+                      "text": "1. **Campaign type**: choose **Item discount**.\n2. **Select product**: click **Select item** to choose the products.",
+                      "images": [
+                        "img/connect-promotion/pi-01-type.webp"
+                      ]
                     },
+                    {
+                      "title": "Tick the items, then click \"Confirm\"",
+                      "text": "1. **Search** to find an item quickly.\n2. Tick a **category** to select all of its items.\n3. Or tick **single items** only.\n4. Click **Confirm**. The top shows how many products are selected.",
+                      "note": "Ticking a category selects the items that are in it **now**. Items you add to the menu later are **not** included: edit the promotion and tick them too. If you delete and re-create an item, choose it again.",
+                      "images": [
+                        "img/connect-promotion/pi-02-pick.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the discount, then click \"Confirm\"",
+                      "text": "1. **Discount type**: **Amount** (RM off each item), **Percent** (% off) or **Fixed price** (the item sells at this price). Then enter the **Discount amount**, e.g. **20** for 20%.\n2. **Auto apply**: turn on so the POS gives the discount by itself (POS v4.1 or above).\n3. **Apply discount to**: **Base item** = the main item (usual). **Topping** = the add-on.\n4. **Max product discount** (optional): the most items that get the discount in one order.\n5. **Exclude addon price** and **Required add-on** (POS 4.1 or above) change how add-ons count. Leave them off unless you need them.\n6. **Min spend**, **Capped at** and **Available for mobile** work the same as for a bill discount.\n7. Click **Confirm**.",
+                      "images": [
+                        "img/connect-promotion/pi-03-settings.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "C",
+                  "title": "Buy 1 Free 1 (Buy X get Y)",
+                  "steps": [
+                    {
+                      "title": "Choose \"Buy X get Y (same product set)\"",
+                      "text": "1. **Campaign type**: **Buy X get Y (same product set)**: the customer buys items from your list and gets another item from the **same** list.\n2. **Select product**: click **Select item** and tick the items, e.g. *Roasted Pork*.\n3. **Buy X / Get Y**: **1** to **1** = buy 1, get 1.\n4. **Discount type**: **Fixed price** with **Discount amount 0** makes the second item **free**. For *buy 1, get the 2nd at half price*, use **Percent** **50**.\n5. **Max set discount** (optional): the most sets in one order.\n6. Click **Confirm**.",
+                      "images": [
+                        "img/connect-promotion/pi-04-b1f1.webp"
+                      ]
+                    },
+                    {
+                      "title": "Other item deals",
+                      "text": "| Campaign type | Use it for |\n|---|---|\n| **Buy X get Y (different product set)** | Buy from one list, get an item from another list, e.g. buy a main, get a free drink. Choose **Select product X** and **Select product Y** |\n| **Combo** | A deal when the customer buys from each group, e.g. 1 main + 1 drink. Add a group for each part and set **Min. purchase** |\n| **Use different price** | The items use another of their prices from your menu (POS v7.12.18 or above) |\n\nFor **Buy X get Y (mixed product)** and **Payment**, ask MIPOS support before you use them."
+                    }
+                  ]
+                },
+                {
+                  "title": "Then",
+                  "steps": [
                     {
                       "title": "Check the discount, then click \"Next\"",
                       "text": "1. Your discount shows here, e.g. *Bill Discount: 10% discount with min spend RM30*. Click the bin to remove it and set it again.\n2. **Promotion Image** (optional): a picture for the promotion (best size 950 × 600 px).\n3. The **Campaign summary** on the right shows your settings so far.\n4. Click **Next**.",
@@ -1760,7 +1823,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Check it on the POS",
-                      "text": "The promotion is sent to your POS by itself. If it does not show after a few minutes, click **Force sync** on the Promotion page and check **Queue**.\n\nMake a test order on the POS:\n- With **Auto apply** on, the discount appears by itself when the bill reaches the min spend, on the days you chose.\n- With **Auto apply** off, the cashier chooses the promotion on the POS."
+                      "text": "The promotion is sent to your POS by itself. If it does not show after a few minutes, click **Force sync** on the Promotion page and check **Queue**.\n\nMake a test order on the POS:\n- **Bill discount**: with **Auto apply** on, the discount appears by itself when the bill reaches the min spend, on the days you chose. With it off, the cashier chooses the promotion on the POS.\n- **Item discount**: each chosen item shows the discount.\n- **Buy 1 Free 1**: add **2** of the item. The second one should become free.\n\nIf nothing changes, check that the day, time and outlet rules in **Step 3** match your test."
                     },
                     {
                       "title": "Change, copy or stop a promotion",
@@ -1777,106 +1840,9 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "promotion-item-discount",
-          "title": "Promotion: Discount on Items & Buy 1 Free 1",
-          "description": "Create a promotion in FeedMe Connect for chosen items: % or RM off some products, a special price, or Buy 1 Free 1 (Buy X get Y), plus combo deals.",
-          "tags": [
-            "connect",
-            "promotion",
-            "campaign",
-            "item discount",
-            "buy 1 free 1",
-            "b1f1",
-            "buy x get y",
-            "combo",
-            "product discount",
-            "free item"
-          ],
-          "icon": "🎁",
-          "intro": "**Example used in this guide:** **Roasted Meat 20% Off**: 20% off every item in the *Roasted Delight* category. The guide also shows a **Buy 1 Free 1**.\n\nThe steps are the same as in **Promotion: Discount on the Whole Bill**, except **Step 2**, where you choose the items:\n1. Go to **Connect → Campaign → Promotion → Create campaign → Custom Campaign**.\n2. Fill in **Step 1** (name, dates) and click **Next**.\n3. Do **Step 2** as shown below, then **Step 3** (days, customers, outlets) and **Submit**.",
-          "sections": [
-            {
-              "style": "accordion",
-              "title": "Item Discount: % or RM Off Some Items",
-              "subtitle": "e.g. 20% off all roasted meat",
-              "icon": "🍗",
-              "tone": "amber",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Choose \"Item discount\" and click \"Select item\"",
-                      "text": "In **Step 2**, click **+ Apply discount**.\n\n1. **Campaign type**: choose **Item discount**.\n2. **Select product**: click **Select item** to choose the products.",
-                      "images": [
-                        "img/connect-promotion/pi-01-type.webp"
-                      ]
-                    },
-                    {
-                      "title": "Tick the items, then click \"Confirm\"",
-                      "text": "1. **Search** to find an item quickly.\n2. Tick a **category** to select all of its items.\n3. Or tick **single items** only.\n4. Click **Confirm**. The top shows how many products are selected.",
-                      "note": "Ticking a category selects the items that are in it **now**. Items you add to the menu later are **not** included: edit the promotion and tick them too. If you delete and re-create an item, choose it again.",
-                      "images": [
-                        "img/connect-promotion/pi-02-pick.webp"
-                      ]
-                    },
-                    {
-                      "title": "Set the discount, then click \"Confirm\"",
-                      "text": "1. **Discount type**: **Amount** (RM off each item), **Percent** (% off) or **Fixed price** (the item sells at this price). Then enter the **Discount amount**, e.g. **20** for 20%.\n2. **Auto apply**: turn on so the POS gives the discount by itself (POS v4.1 or above).\n3. **Apply discount to**: **Base item** = the main item (usual). **Topping** = the add-on.\n4. **Max product discount** (optional): the most items that get the discount in one order.\n5. **Exclude addon price** and **Required add-on** (POS 4.1 or above) change how add-ons count. Leave them off unless you need them.\n6. **Min spend**, **Capped at** and **Available for mobile** work the same as for a bill discount.\n7. Click **Confirm**, then **Next**, and finish **Step 3**.",
-                      "images": [
-                        "img/connect-promotion/pi-03-settings.webp"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "style": "accordion",
-              "title": "Buy 1 Free 1 (Buy X Get Y)",
-              "subtitle": "e.g. buy 1 Roasted Pork, get 1 free",
-              "icon": "🎉",
-              "tone": "green",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Choose \"Buy X get Y (same product set)\"",
-                      "text": "1. **Campaign type**: **Buy X get Y (same product set)**: the customer buys items from your list and gets another item from the **same** list.\n2. **Select product**: click **Select item** and tick the items, e.g. *Roasted Pork*.\n3. **Buy X / Get Y**: **1** to **1** = buy 1, get 1.\n4. **Discount type**: **Fixed price** with **Discount amount 0** makes the second item **free**. For *buy 1, get the 2nd at half price*, use **Percent** **50**.\n5. **Max set discount** (optional): the most sets in one order.\n6. Click **Confirm**.",
-                      "images": [
-                        "img/connect-promotion/pi-04-b1f1.webp"
-                      ]
-                    },
-                    {
-                      "title": "Other item deals",
-                      "text": "| Campaign type | Use it for |\n|---|---|\n| **Buy X get Y (different product set)** | Buy from one list, get an item from another list, e.g. buy a main, get a free drink. Choose **Select product X** and **Select product Y** |\n| **Combo** | A deal when the customer buys from each group, e.g. 1 main + 1 drink. Add a group for each part and set **Min. purchase** |\n| **Use different price** | The items use another of their prices from your menu (POS v7.12.18 or above) |\n\nFor **Buy X get Y (mixed product)** and **Payment**, ask MIPOS support before you use them."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "style": "accordion",
-              "title": "Check It on the POS",
-              "subtitle": "Make a test order",
-              "icon": "✅",
-              "tone": "blue",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Make a test order",
-                      "text": "After you **Submit**, make a test order on the POS with the chosen items:\n- **Item discount**: each chosen item shows the discount.\n- **Buy 1 Free 1**: add **2** of the item. The second one should become free.\n\nIf nothing changes, click **Force sync** on the Promotion page and try again. Check that the day, time and outlet rules in **Step 3** match your test."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "voucher-campaign-bill",
-          "title": "Voucher: Spend & Get, Welcome and Other Vouchers",
-          "description": "Create a voucher in FeedMe Connect that members collect and use later, e.g. spend RM50 and get an RM5 voucher for the next visit: trigger, discount, limits, expiry and outlets.",
+          "id": "voucher-campaign",
+          "title": "Voucher: Spend & Get, Welcome, Voucher Code & Claim Link",
+          "description": "Create a voucher in FeedMe Connect that members collect and use later: spend & get (e.g. spend RM50, get RM5), welcome or birthday vouchers, or a voucher code / claim link you share or send (Simple claim).",
           "tags": [
             "connect",
             "voucher",
@@ -1886,10 +1852,16 @@ const SITE_DATA = {
             "birthday voucher",
             "reward",
             "member",
-            "expiry"
+            "expiry",
+            "voucher code",
+            "promo code",
+            "claim link",
+            "simple claim",
+            "share",
+            "send voucher"
           ],
           "icon": "🎟️",
-          "intro": "**Example used in this guide:** **Spend RM50 Get RM5**: a member who spends **RM50** gets an **RM5 OFF** voucher for a later visit. It is valid for **30 days**, once per member.\n\nA **voucher** is a reward a **member** collects and uses on a later bill. A **promotion** is a discount for everyone at checkout (see the Promotion guides). Vouchers are made in **FeedMe Portal → Connect → Campaign → Voucher**.",
+          "intro": "A **voucher** is a reward a **member** collects and uses on a later bill. A **promotion** is a discount for everyone at checkout: see [Promotion](https://feedme-wiki.mipos.me/?article=promotion-campaign). Vouchers are made in **FeedMe Portal → Connect → Campaign → Voucher**.\n\n**Examples in this guide:**\n- *Spend RM50 Get RM5*: a member who spends **RM50** gets an **RM5 OFF** voucher for a later visit, valid **30 days**, once per member (trigger **Bill complete**).\n- *Welcome RM5 Code*: an **RM5 OFF** voucher customers claim with the code **WELCOME5** or a link (trigger **Simple claim**).",
           "sections": [
             {
               "style": "accordion",
@@ -1929,9 +1901,16 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Name it and choose the trigger, then click \"Next\"",
-                      "text": "1. **Campaign name**: e.g. *Spend RM50 Get RM5*.\n2. **Start date / End date** (optional): the period when members can get the voucher.\n3. **Trigger**: when the member gets the voucher. This guide uses **Bill complete**.\n4. Click **Next**.\n\n| Trigger | The member gets the voucher when … |\n|---|---|\n| **Bill complete** | they finish a bill. You can set a minimum spend in Step 3 |\n| **Feedback** | they give feedback |\n| **Member joined** | they join your membership (welcome voucher) |\n| **Tier upgrade** | they move up a membership tier |\n| **Schedule** | on a date or time you set, e.g. every month |\n| **Simple claim** | they claim it with a link or code, or you send it. See **Voucher Code & Claim Link** |",
+                      "text": "1. **Campaign name**: e.g. *Spend RM50 Get RM5*.\n2. **Start date / End date** (optional): the period when members can get the voucher.\n3. **Trigger**: when the member gets the voucher. This guide uses **Bill complete**.\n4. Click **Next**.\n\n| Trigger | The member gets the voucher when … |\n|---|---|\n| **Bill complete** | they finish a bill. You can set a minimum spend in Step 3 |\n| **Feedback** | they give feedback |\n| **Member joined** | they join your membership (welcome voucher) |\n| **Tier upgrade** | they move up a membership tier |\n| **Schedule** | on a date or time you set, e.g. every month |\n| **Simple claim** | they claim it with a code or a link, or you send it to them (see the next step) |",
                       "images": [
                         "img/connect-voucher/vo-03-trigger.webp"
+                      ]
+                    },
+                    {
+                      "title": "Voucher code or claim link? Choose \"Simple claim\"",
+                      "text": "Use **Simple claim** when **you** hand out the voucher: a code on a poster, a link on social media, or sending it to chosen members. Example: *Welcome RM5 Code*.\n\nEnter the **Campaign name**, choose **Simple claim**, then click **Next**. Steps 2 and 3 are the same as for other vouchers.",
+                      "images": [
+                        "img/connect-voucher/vc-01-trigger.webp"
                       ]
                     }
                   ]
@@ -1950,7 +1929,7 @@ const SITE_DATA = {
                     {
                       "title": "Set the discount and name the voucher, then click \"Next\"",
                       "text": "1. Click **+ Apply discount** and set it like a promotion: e.g. **Bill discount**, **Amount**, **5** = RM5 off. You can also turn on **Min spend** for using the voucher. Click **Confirm**.\n2. **Voucher name**: what the member sees, e.g. *RM5 OFF*.\n3. **Voucher description** (optional): e.g. *RM5 off your next bill*.\n4. **Voucher image** (optional).\n5. Click **Next**.",
-                      "note": "The discount types are explained in **Promotion: Discount on the Whole Bill** and **Promotion: Discount on Items & Buy 1 Free 1**.",
+                      "note": "The discount types are explained in [Promotion: Bill Discount, Item Discount & Buy 1 Free 1](https://feedme-wiki.mipos.me/?article=promotion-campaign).",
                       "images": [
                         "img/connect-voucher/vo-04-discount.webp"
                       ]
@@ -1970,7 +1949,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Add the minimum spend to get the voucher",
-                      "text": "**Spending criteria** shows for the **Bill complete** trigger. Click **+ Add condition → Minimum spend**, enter **50**, then click **Save**. Only bills of **RM50 or more** give the voucher.\n\n**Time limitation** and **Target audience** work the same as for promotions.",
+                      "text": "**Spending criteria** shows for the **Bill complete** trigger. Click **+ Add condition → Minimum spend**, enter **50**, then click **Save**. Only bills of **RM50 or more** give the voucher.\n\n**Time limitation** and **Target audience** work the same as for promotions. For a **Simple claim** voucher there is no spending rule: set the limits below, e.g. **Max distribute 100** for the first 100 people.",
                       "images": [
                         "img/connect-voucher/vo-05-criteria.webp"
                       ]
@@ -1988,7 +1967,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Step 4: Outlets and Message",
+              "title": "Step 4: Outlets, Code and Message",
               "subtitle": "Configuration",
               "icon": "🏪",
               "tone": "blue",
@@ -2000,6 +1979,35 @@ const SITE_DATA = {
                       "text": "1. **Location**: the outlets where the voucher can be used.\n2. **Send notification**: sends the member a message when they get the voucher. Messages **cost credits** (see **Broadcast**), so leave it off unless you have credits.\n3. Click **Submit** to save. The voucher starts working at once.",
                       "images": [
                         "img/connect-voucher/vo-07-config.webp"
+                      ]
+                    },
+                    {
+                      "title": "Simple claim only: enter the voucher code",
+                      "text": "Under **Redemption**:\n\n1. **Code** (optional): e.g. **WELCOME5**. Use up to 15 letters and numbers, with no spaces. Each voucher needs its own code.\n2. Leave **Send notification** off.\n3. Click **Submit**.",
+                      "note": "Try the code yourself before you put it on a poster or social media.",
+                      "images": [
+                        "img/connect-voucher/vc-02-code.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Simple Claim: Share the Link or Send It",
+              "subtitle": "The ⋮ menu on the Voucher page",
+              "icon": "📣",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Use \"Share\" or \"Send\"",
+                      "text": "On the **Voucher** page, find your **Simple claim voucher** and click **⋮**:\n\n- **Share**: copies the voucher link. Paste it in WhatsApp, Facebook or Instagram. Customers open the link to collect the voucher; they sign in as a member.\n- **Send**: choose members to give the voucher to straight away.\n- **Duplicate** / **Remove**: copy or delete the voucher.",
+                      "note": "**Send** gives the voucher to real members at once. Check the discount, limits and expiry first.",
+                      "images": [
+                        "img/connect-voucher/vc-03-menu.webp"
                       ]
                     }
                   ]
@@ -2018,78 +2026,6 @@ const SITE_DATA = {
                     {
                       "title": "Manage your vouchers",
                       "text": "- **Change**: click the voucher's name, make the change, then save. If members already have the voucher, the portal may ask whether to change theirs too.\n- **⋮ → Duplicate**: make a copy to start a similar voucher.\n- **⋮ → Remove**: delete the voucher. It can be brought back from **Connect → Bin**.\n- **Stop giving it out**: set an **End date** in Step 1, or remove it."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "voucher-code-campaign",
-          "title": "Voucher Code & Claim Link (Simple Claim)",
-          "description": "Make a voucher that customers claim with a code or a link, or that you send to chosen members: the Simple claim trigger, the voucher code, and Share / Send.",
-          "tags": [
-            "connect",
-            "voucher",
-            "voucher code",
-            "promo code",
-            "claim link",
-            "simple claim",
-            "share",
-            "send voucher"
-          ],
-          "icon": "🔑",
-          "intro": "**Example used in this guide:** **Welcome RM5 Code**: an **RM5 OFF** voucher with the code **WELCOME5**.\n\nUse the **Simple claim** trigger when **you** hand out the voucher: with a code on a poster, a link on social media, or by sending it to chosen members. The other steps are the same as in **Voucher: Spend & Get, Welcome and Other Vouchers**.",
-          "sections": [
-            {
-              "style": "accordion",
-              "title": "Create the Voucher with \"Simple claim\"",
-              "subtitle": "Connect → Campaign → Voucher → Create campaign",
-              "icon": "✏️",
-              "tone": "red",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Choose the \"Simple claim\" trigger, then click \"Next\"",
-                      "text": "Go to **Connect → Campaign → Voucher → Create campaign → Custom Campaign**. Enter the **Campaign name**, e.g. *Welcome RM5 Code*, choose **Simple claim**, then click **Next**.",
-                      "images": [
-                        "img/connect-voucher/vc-01-trigger.webp"
-                      ]
-                    },
-                    {
-                      "title": "Set the discount and the limits",
-                      "text": "Do **Step 2** and **Step 3** as in the Spend & Get guide:\n- the discount, e.g. **Bill discount**, **Amount**, **5**\n- the **Voucher name**, e.g. *RM5 OFF*\n- **Max per user**, e.g. **1**\n- **Max distribute**, e.g. **100** for the first 100 people\n- the expiry, e.g. **Expires** after **30** days"
-                    },
-                    {
-                      "title": "Enter the voucher code, then click \"Submit\"",
-                      "text": "In **Step 4**, under **Redemption**:\n\n1. **Code** (optional): e.g. **WELCOME5**. Use up to 15 letters and numbers, with no spaces. Each voucher needs its own code.\n2. Leave **Send notification** off.\n3. Click **Submit**.",
-                      "note": "Try the code yourself before you put it on a poster or social media.",
-                      "images": [
-                        "img/connect-voucher/vc-02-code.webp"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "style": "accordion",
-              "title": "Share the Link or Send It to Members",
-              "subtitle": "The ⋮ menu on the Voucher page",
-              "icon": "📣",
-              "tone": "blue",
-              "phases": [
-                {
-                  "steps": [
-                    {
-                      "title": "Use \"Share\" or \"Send\"",
-                      "text": "On the **Voucher** page, find your **Simple claim voucher** and click **⋮**:\n\n- **Share**: copies the voucher link. Paste it in WhatsApp, Facebook or Instagram. Customers open the link to collect the voucher; they sign in as a member.\n- **Send**: choose members to give the voucher to straight away.\n- **Duplicate** / **Remove**: copy or delete the voucher.",
-                      "note": "**Send** gives the voucher to real members at once. Check the discount, limits and expiry first.",
-                      "images": [
-                        "img/connect-voucher/vc-03-menu.webp"
-                      ]
                     }
                   ]
                 }
@@ -2297,7 +2233,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Pick the benefit",
-                      "text": "Click **Add benefit** on a tier and pick the type:\n- **Promotion**: a discount for this tier, e.g. 10% off for Gold members.\n- **Voucher**: e.g. a voucher the member gets when they move up to this tier.\n- **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nYou then set it up like a normal campaign. For a voucher, choose the **Trigger** (when the member gets it), then the discount. See [Voucher: Spend & Get, Welcome and Other Vouchers](https://feedme-wiki.mipos.me/?article=voucher-campaign-bill) and [Promotion: Discount on the Whole Bill](https://feedme-wiki.mipos.me/?article=promotion-bill-discount).",
+                      "text": "Click **Add benefit** on a tier and pick the type:\n- **Promotion**: a discount for this tier, e.g. 10% off for Gold members.\n- **Voucher**: e.g. a voucher the member gets when they move up to this tier.\n- **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nYou then set it up like a normal campaign. For a voucher, choose the **Trigger** (when the member gets it), then the discount. See [Voucher](https://feedme-wiki.mipos.me/?article=voucher-campaign) and [Promotion](https://feedme-wiki.mipos.me/?article=promotion-campaign).",
                       "images": [
                         "img/portal-ops/ly-tr-03-benefit.webp"
                       ]
@@ -2492,7 +2428,7 @@ const SITE_DATA = {
             "loyalty"
           ],
           "icon": "🪙",
-          "intro": "**What it is:** members earn **points** when they spend, e.g. **1 point for every RM1**. They use the points to get rewards from your **Store**, e.g. 100 points for a free drink: see [Points Redeem Reward](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem). *Premium feature.*",
+          "intro": "**What it is:** members earn **points** when they spend, e.g. **1 point for every RM1**. They redeem the points for a gift in your **Store**, e.g. 100 points for a free drink: see [Points Redeem](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem). *Premium feature.*",
           "sections": [
             {
               "style": "accordion",
@@ -2560,11 +2496,11 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Next: Let Members Use Their Points",
-              "subtitle": "Store bundles",
+              "title": "Step 4: Set Up the Redeem Gift in the Store",
+              "subtitle": "Connect → Store",
               "icon": "💡",
               "tone": "green",
-              "text": "Points are used in the **Store**: make a reward and a bundle that costs points. See [Points Redeem Reward](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem)."
+              "text": "Members use their points on a **redeem gift** in your **Store**, e.g. 100 points = a free drink. Set it up in **Connect → Store**:\n1. **Manage reward → Create reward → General Reward**: the gift, e.g. *Free Drink*.\n2. **Add bundle**: put the gift in the bundle and set **Point Needed**, e.g. **100**.\n\nStep by step: [Points Redeem: Set Up the Redeem Gift in the Store](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem)."
             }
           ]
         },
@@ -2890,8 +2826,8 @@ const SITE_DATA = {
         },
         {
           "id": "loyalty-points-redeem",
-          "title": "Points Redeem Reward: Swap Points for a Reward",
-          "description": "Let members use their points for a reward, e.g. 100 points = a free drink: create the reward, then a Store bundle that costs points.",
+          "title": "Points Redeem: Set Up the Redeem Gift in the Store",
+          "description": "Members redeem their points for a gift in your Store, e.g. 100 points = a free drink: set up the redeem gift in Connect → Store (Manage reward, then Add bundle with Point Needed).",
           "tags": [
             "connect",
             "redeem",
@@ -2906,11 +2842,11 @@ const SITE_DATA = {
             "loyalty"
           ],
           "icon": "🎁",
-          "intro": "**What it is:** members use their points to get a reward, e.g. **100 points = a free drink**. You do it in two parts:\n1. Create the **reward** (a voucher).\n2. Put it in a **Store bundle** that costs points.\n\nMembers earn the points from the [Point Program](https://feedme-wiki.mipos.me/?article=loyalty-point-program). *Points in the Store are a Premium feature.*",
+          "intro": "**What it is:** members redeem their points for a **gift** in your **Store**, e.g. **100 points = a free drink**. The redeem gift is set up in **Connect → Store**, in two parts:\n1. **Manage reward**: create the gift (a voucher).\n2. **Add bundle**: put the gift in the Store and set the **Point Needed**.\n\nMembers earn the points from the [Point Program](https://feedme-wiki.mipos.me/?article=loyalty-point-program). *Points in the Store are a Premium feature.*",
           "sections": [
             {
               "style": "accordion",
-              "title": "Step 1: Create the Reward",
+              "title": "Step 1: Create the Gift",
               "subtitle": "Connect → Store → Manage reward",
               "icon": "🎟️",
               "tone": "blue",
@@ -2933,7 +2869,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Set up the voucher, then \"Submit\"",
-                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what it gives, e.g. a free item or RM5 off. It works like a voucher: see [Voucher: Spend & Get, Welcome and Other Vouchers](https://feedme-wiki.mipos.me/?article=voucher-campaign-bill).\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
+                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what it gives, e.g. a free item or RM5 off. It works like a voucher: see [Voucher](https://feedme-wiki.mipos.me/?article=voucher-campaign).\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
                       "images": [
                         "img/portal-ops/ly-rd-03-voucher.webp"
                       ]
@@ -2944,7 +2880,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Step 2: Make a Bundle That Costs Points",
+              "title": "Step 2: Put the Gift in the Store for Points",
               "subtitle": "Connect → Store → Add bundle",
               "icon": "🛍️",
               "tone": "green",
