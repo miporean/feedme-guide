@@ -4713,6 +4713,135 @@ const SITE_DATA = {
               "text": "| Problem | What to do |\n|---|---|\n| A new ingredient is missing when you click **Add Item** in a purchase or transfer order | Publish inventory to that outlet (**Step 5**). |\n| Stock does not go down when the item is sold | Check the product's **Inventory** link (**Step 4**), click **Update**, publish the menu, publish inventory (**Step 5**), then restart the POS. |\n| A recipe amount is 1000 times too big (e.g. 750000 g) | Open the recipe, choose the unit first, then type the amount again, and save. |\n| I marked a purchase order completed but the stock did not go up | **Mark completed** only closes the order. Add the stock with a **Stock adjustment**, type *Purchase*. |\n| **Days remaining** shows *No data* | It needs usage history for the item. It is a BETA feature. |\n| **Settings** says *Please contact an administrator* | Ask your account administrator or FeedMe support to change inventory settings. |"
             }
           ]
+        },
+        {
+          "id": "inventory-closing-history",
+          "title": "Inventory: Closing History & Daily Stock Snapshots",
+          "description": "See past stock closings and each ingredient's balance at that time, and the daily stock snapshots of the last 30 days.",
+          "tags": [
+            "inventory",
+            "closing",
+            "closing history",
+            "stock closing",
+            "snapshot",
+            "stock balance",
+            "stock take"
+          ],
+          "icon": "📦",
+          "intro": "**Closing history** keeps every stock closing of the outlet, with each ingredient's balance at that moment. **Snapshots** keep a copy of the stock every day.\n\n> **Closing template** and **Closing draft** are Premium features.\n\nFor ingredients, recipes, purchases and stock adjustments, see [Inventory Guide](https://feedme-wiki.mipos.me/?article=inventory-setup-guide).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Closings",
+              "subtitle": "Inventory → Closing → Closing history",
+              "icon": "📦",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "The list of closings",
+                      "text": "In FeedMe Portal open **Inventory → Closing → Closing history** and choose the outlet. The **Closings** tab shows the last 30 closings with their date and time. Click a row to see it.",
+                      "images": [
+                        "img/portal-ops/iv-cl-01-closings.webp"
+                      ]
+                    },
+                    {
+                      "title": "Closing details",
+                      "text": "The details show the **Closing ID**, the date and the **Ingredient Balances**: each ingredient's balance at that closing. Some columns, such as costing, are Premium.",
+                      "images": [
+                        "img/portal-ops/iv-cl-02-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Daily Snapshots",
+              "subtitle": "The Snapshots tab",
+              "icon": "🗓️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "One snapshot per day",
+                      "text": "The **Snapshots** tab shows the last 30 daily stock snapshots, made from the stock adjustments of the last 60 days. Click a row to see the stock on that day.",
+                      "images": [
+                        "img/portal-ops/iv-cl-03-snapshots.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inventory-warehouse-transfer",
+          "title": "Inventory: Warehouses & Transfer Out",
+          "description": "Add a warehouse (company, address and contact) and see the stock transferred out of an outlet.",
+          "tags": [
+            "inventory",
+            "warehouse",
+            "transfer out",
+            "stock transfer",
+            "central kitchen",
+            "add warehouse"
+          ],
+          "icon": "🏭",
+          "intro": "A **warehouse** is a place that holds stock, e.g. a central store. **Transfer out** lists stock sent from an outlet to another place.\n\n> **Order → Template** (reusable purchase-order and transfer templates) is a Premium feature.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Warehouses",
+              "subtitle": "Inventory → Warehouse",
+              "icon": "🏭",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Your warehouses",
+                      "text": "In FeedMe Portal open **Inventory → Warehouse**. The list shows each warehouse with its contact, email and address. Click **Add warehouse**.",
+                      "images": [
+                        "img/portal-ops/iv-wh-01-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add a warehouse",
+                      "text": "Fill in:\n1. **Company name** and **Registration no.**\n2. **Address:** line 1, city, postal code, state and country (**Add coordinate** is optional).\n3. **Contact:** phone number and email (optional).\n4. Click **Add**.",
+                      "images": [
+                        "img/portal-ops/iv-wh-02-add.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Transfer Out",
+              "subtitle": "Inventory → Order → Transfer out",
+              "icon": "🚚",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "See what was sent out",
+                      "text": "Open **Inventory → Order → Transfer out**. Choose the **outlet** and **dates**, or use **Filter**. Each transfer shows where the stock went (**Transfer to**), the number of items, the reference and the status.",
+                      "images": [
+                        "img/portal-ops/iv-to-01-transfer-out.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4819,6 +4948,78 @@ const SITE_DATA = {
                       "text": "1. Set the **date range** (and outlets) the same way as the Overview.\n2. **Download** saves the report to your computer.\n3. **Send Email** sends it by email.\n\nThe **Grand total** row is the total for the whole period.",
                       "images": [
                         "img/portal-ops/rp-04-daily-sales.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portal-payment",
+      "section": "portal",
+      "name": "Payment",
+      "icon": "💳",
+      "color": "#0EA5E9",
+      "bgColor": "#E0F2FE",
+      "description": "Online payment transactions, settlements, fee invoices and e-Invoices.",
+      "articles": [
+        {
+          "id": "payment-transactions-settlements",
+          "title": "Payment: Online Transactions & Settlements",
+          "description": "See every online payment (card, e-wallet) with its status, and the settlements and fee invoices paid out to your payout account, including e-Invoices.",
+          "tags": [
+            "payment",
+            "transaction",
+            "settlement",
+            "payout",
+            "fiuu",
+            "rms",
+            "invoice",
+            "e-invoice",
+            "online payment",
+            "export"
+          ],
+          "icon": "💳",
+          "intro": "**Transactions** are online payments made with cards or e-wallets. **Settlements** are the money paid out to your payout account.\n\n> To start taking online payments, see [Payment Integration (Online): Payout Account](https://feedme-wiki.mipos.me/?article=payout-account).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Transactions",
+              "subtitle": "Payment → Transactions",
+              "icon": "💳",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Find a payment",
+                      "text": "In FeedMe Portal open the **Payment** app, then **Transactions**.\n1. **Search** a transaction, and choose the **status** (e.g. *Success*).\n2. Choose the **outlet** and **dates**.\n3. **Export** downloads the list.\n\n**Switch to old version** (top right) opens the older screen.",
+                      "images": [
+                        "img/portal-ops/py-01-transactions.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Settlements & Invoices",
+              "subtitle": "Payment → Settlements",
+              "icon": "🏦",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "See the payouts",
+                      "text": "Open **Payment → Settlements**.\n1. Choose the **outlet** and **dates**.\n2. Choose the payment provider: **FeedMe** or **Fiuu (RMS)**.\n3. **Settlements** lists the payouts; **Invoices** lists the fee invoices (fees are invoiced on the 7th of each month, one invoice per payout account).\n4. **View Invoices** lets you request, view or download your official e-Invoices.\n\n**Export** downloads the list.",
+                      "images": [
+                        "img/portal-ops/py-02-settlements.webp"
                       ]
                     }
                   ]
