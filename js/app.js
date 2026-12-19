@@ -33,6 +33,11 @@
     render();
   }
 
+  // Old page id → the page that replaced it (used by renderArticle).
+  const MOVED_PAGES = {
+    'pos-v7-daily-use': 'pos-v7-open-counter' // the all-in-one POS v7 guide, split into one page per task (2026-12-19)
+  };
+
   // ===== HELPERS =====
   function findCategory(id) {
     return SITE_DATA.categories.find(c => c.id === id);
@@ -833,7 +838,17 @@
       return;
     }
     const result = findArticle(articleId);
-    if (!result) { renderHome(); return; }
+    if (!result) {
+      // A page that was split or renamed: send old links to its new place instead of Home.
+      const moved = MOVED_PAGES[articleId];
+      if (moved && findArticle(moved)) {
+        history.replaceState({}, '', '/?article=' + encodeURIComponent(moved));
+        renderArticle(moved);
+        return;
+      }
+      renderHome();
+      return;
+    }
 
     const { article, category } = result;
     updateNav(navSection(category.id));
@@ -1440,7 +1455,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=33';
+        s.src = 'js/editor.js?v=34';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

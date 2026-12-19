@@ -3504,73 +3504,92 @@ const SITE_DATA = {
       "description": "FeedMe POS setup and usage guides.",
       "articles": [
         {
-          "id": "pos-v7-daily-use",
-          "title": "FeedMe POS v7: Daily Use Guide",
-          "description": "For cashiers: log in, open the counter, take dine-in and takeaway orders, take payment, give a discount, void an item or a bill, refund a paid bill, reprint a receipt and close the counter.",
+          "id": "pos-v7-open-counter",
+          "title": "POS v7: Log In & Open the Counter",
+          "description": "Start of the day: log in with your staff PIN, open the counter and enter the cash float in the drawer.",
           "tags": [
             "pos v7",
-            "how to use pos",
-            "cashier",
             "open counter",
-            "close counter",
-            "sales",
-            "take order",
-            "dine in",
-            "table",
-            "pax",
-            "takeaway",
-            "delivery",
-            "send to kitchen",
-            "payment",
-            "cash",
-            "change",
-            "receipt",
-            "reprint",
-            "discount",
-            "void",
-            "void item",
-            "void bill",
-            "refund",
-            "transaction",
-            "passcode",
+            "log in",
+            "login",
             "pin",
-            "clock in",
-            "logout",
-            "end of day",
-            "short over"
+            "passcode",
+            "float",
+            "opening cash",
+            "cash drawer",
+            "start of day",
+            "clock in"
           ],
-          "icon": "🧾",
-          "intro": "**Who it's for:** cashiers and staff who use **FeedMe POS v7** every day.\n\n**A normal day:**\n1. **Log in** with your PIN and **open the counter** with the cash in the drawer.\n2. **Take orders** (dine-in tables, takeaway, counter or delivery) and **take payment**.\n3. Fix mistakes with a **discount**, a **void** (before payment) or a **refund** (after payment).\n4. **Close the counter** at the end of the day and count the cash.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment types are your own, and the Android and iPad apps look almost the same.\n\n> Opening and closing the counter, discounts, voids and refunds ask for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.\n\nNew device? First [bind it to your outlet](https://feedme-wiki.mipos.me/?article=pos-bind-device). For what every button on the order screen does, see the [Screen Guide](https://feedme-wiki.mipos.me/?article=how-to-order-wrdf).",
+          "icon": "🔓",
+          "intro": "Do this at the **start of every day**, before you take any order. Have the cash float (the money in the drawer) ready.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu and tables are your own, and the Android and iPad apps look almost the same.\n\n**Next:** [Take a Dine-in Order](https://feedme-wiki.mipos.me/?article=pos-v7-dine-in) or [Takeaway, Counter & Delivery Orders](https://feedme-wiki.mipos.me/?article=pos-v7-takeaway)",
           "sections": [
             {
               "style": "accordion",
-              "title": "Log In & Open the Counter",
-              "subtitle": "Start of the day",
+              "title": "Step 1: Log In",
+              "subtitle": "Your 4-digit staff PIN",
+              "icon": "🔢",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Key in your PIN",
+                      "text": "Key in your **4-digit staff PIN**.\n\n**Clock in/out** under the keypad records your working hours (timesheet). It does not open the counter.",
+                      "images": [
+                        "img/pos-v7/pv-01-login.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Tap Open Counter",
+              "subtitle": "Then your passcode",
               "icon": "🔓",
               "tone": "green",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Log in with your PIN",
-                      "text": "Key in your **4-digit staff PIN**.\n\n**Clock in/out** under the keypad records your working hours (timesheet).",
+                      "title": "Tap Open counter",
+                      "text": "When the counter is closed, the POS shows *Open counter to start order*. Tap **Open counter**.",
                       "images": [
-                        "img/pos-v7/pv-01-login.webp"
+                        "img/pos-v7/pv-02-open-counter.webp"
                       ]
                     },
                     {
-                      "title": "Tap Open counter",
-                      "text": "When the counter is closed, the POS shows *Open counter to start order*.\n1. Tap **Open counter**.\n2. Enter your **passcode**.",
+                      "title": "Enter your passcode",
+                      "text": "Enter your **passcode**.\n\n> This asks for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
                       "images": [
-                        "img/pos-v7/pv-02-open-counter.webp",
                         "img/pos-v7/pv-03-passcode.webp"
                       ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Enter the Cash in the Drawer",
+              "subtitle": "The float",
+              "icon": "💵",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tap the amount",
+                      "text": "Count the cash in the drawer, then tap the **RM0.00** box.",
+                      "images": [
+                        "img/pos-v7/pv-04-float.webp"
+                      ]
                     },
                     {
-                      "title": "Enter the cash in the drawer",
-                      "text": "Count the cash in the drawer (your float).\n1. Tap the **RM0.00** box.\n2. Key in the amount. The pad fills from the right, so **2**, **00**, **00** gives **200.00**.\n3. Tap **Save**.",
+                      "title": "Key in the amount and Save",
+                      "text": "Key in the amount. The pad fills from the right, so **2**, **00**, **00** gives **200.00**. Tap **Save**.",
                       "images": [
-                        "img/pos-v7/pv-04-float.webp",
                         "img/pos-v7/pv-05-amount.webp"
                       ]
                     },
@@ -3580,12 +3599,67 @@ const SITE_DATA = {
                       "images": [
                         "img/pos-v7/pv-06-confirm.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Done: Start Selling",
+              "subtitle": "The main screen",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
                       "title": "The main screen",
-                      "text": "You can start selling:\n- **Tables** on the left are for dine-in.\n- **Counter · Takeaway · Delivery** under *Other bills* (top right) are for orders without a table.",
+                      "text": "The counter is open:\n- **Tables** on the left are for dine-in.\n- **Counter · Takeaway · Delivery** under *Other bills* (top right) are for orders without a table.",
                       "images": [
                         "img/pos-v7/pv-07-main.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-dine-in",
+          "title": "POS v7: Take a Dine-in Order",
+          "description": "Choose a table and the number of guests, add dishes (with options and remarks) and send the order to the kitchen.",
+          "tags": [
+            "pos v7",
+            "dine in",
+            "table",
+            "pax",
+            "guests",
+            "take order",
+            "add item",
+            "remark",
+            "hot cold",
+            "send to kitchen",
+            "order"
+          ],
+          "icon": "🍽️",
+          "intro": "For customers who sit at a table. The counter must be open first: [Open the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-open-counter).\n\n**Next:** [Take Payment](https://feedme-wiki.mipos.me/?article=pos-v7-payment)",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Choose the Table & Guests",
+              "subtitle": "Number of guests (pax)",
+              "icon": "🪑",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tap a free table",
+                      "text": "Tap a free (grey) table. Choose the **number of guests** (pax) and tap **Confirm**.",
+                      "images": [
+                        "img/pos-v7/pv-08-pax.webp"
                       ]
                     }
                   ]
@@ -3594,22 +3668,15 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Take a Dine-in Order",
-              "subtitle": "Table, guests, dishes, send to the kitchen",
-              "icon": "🍽️",
-              "tone": "blue",
+              "title": "Step 2: Add the Dishes",
+              "subtitle": "Category, then dish",
+              "icon": "🍜",
+              "tone": "amber",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Choose the table and number of guests",
-                      "text": "Tap a free (grey) table. Choose the **number of guests** (pax) and tap **Confirm**.",
-                      "images": [
-                        "img/pos-v7/pv-08-pax.webp"
-                      ]
-                    },
-                    {
-                      "title": "Add the dishes",
+                      "title": "Pick the dishes",
                       "text": "1. Pick a **category** on the left.\n2. Tap a **dish** to add it to the order.\n3. The order shows on the right. Items in **red** are not sent to the kitchen yet.\n\nTo change an item that is not sent yet (price, quantity, remark), tap it in the order.",
                       "images": [
                         "img/pos-v7/pv-09-order.webp"
@@ -3621,9 +3688,22 @@ const SITE_DATA = {
                       "images": [
                         "img/pos-v7/pv-10-options.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Send to the Kitchen",
+              "subtitle": "The table shows the total",
+              "icon": "📨",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Send the order to the kitchen",
+                      "title": "Tap Send",
                       "text": "Tap **Send**. The items go to the kitchen and the POS goes back to the tables. The table now shows the **total** and **how long** the guests have been seated.\n\nTo add more dishes later, tap the table again, add them and tap **Send** again.",
                       "images": [
                         "img/pos-v7/pv-11-table-busy.webp"
@@ -3632,26 +3712,65 @@ const SITE_DATA = {
                   ]
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-takeaway",
+          "title": "POS v7: Takeaway, Counter & Delivery Orders",
+          "description": "Orders without a table: start a counter, takeaway or delivery bill from Other bills, send it and find it again.",
+          "tags": [
+            "pos v7",
+            "takeaway",
+            "take away",
+            "counter order",
+            "delivery",
+            "other bills",
+            "bungkus",
+            "order"
+          ],
+          "icon": "🥡",
+          "intro": "For orders without a table. The counter must be open first: [Open the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-open-counter).\n\n**Next:** [Take Payment](https://feedme-wiki.mipos.me/?article=pos-v7-payment)",
+          "sections": [
             {
               "style": "accordion",
-              "title": "Takeaway, Counter & Delivery Orders",
-              "subtitle": "Orders without a table",
+              "title": "Step 1: Start the Order",
+              "subtitle": "Other bills, top right",
               "icon": "🥡",
               "tone": "purple",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Start the order",
-                      "text": "Under **Other bills** (top right of the table screen), tap the **+** on **Counter**, **Takeaway** or **Delivery**. The POS gives the bill a number, e.g. *C01*.\n\nAdd dishes the same way as a dine-in order. Takeaway items are marked **Takeaway**.",
+                      "title": "Tap + on Counter, Takeaway or Delivery",
+                      "text": "On the table screen, under **Other bills** (top right), tap the **+** on **Counter**, **Takeaway** or **Delivery**.",
                       "images": [
-                        "img/pos-v7/pv-14-takeaway.webp"
+                        "img/pos-v7/pv-07-main.webp"
                       ]
                     },
                     {
-                      "title": "Find the bill again",
-                      "text": "After you tap **Send**, the bill stays under **Other bills** until it is paid. Tap it to open it again.",
+                      "title": "Add the dishes",
+                      "text": "The POS gives the bill a number, e.g. *C01*. Add dishes the same way as a dine-in order. Takeaway items are marked **Takeaway**.",
+                      "images": [
+                        "img/pos-v7/pv-14-takeaway.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Send & Find the Bill Again",
+              "subtitle": "It waits under Other bills",
+              "icon": "📨",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Find the bill",
+                      "text": "Tap **Send**. The bill stays under **Other bills** until it is paid. Tap it to open it again.",
                       "images": [
                         "img/pos-v7/pv-15-open-bills.webp"
                       ]
@@ -3659,26 +3778,82 @@ const SITE_DATA = {
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-payment",
+          "title": "POS v7: Take Payment",
+          "description": "Take payment by cash or another payment type, give the change and print the receipt. Also: split payment.",
+          "tags": [
+            "pos v7",
+            "payment",
+            "pay",
+            "cash",
+            "change",
+            "receipt",
+            "print receipt",
+            "split payment",
+            "card",
+            "duitnow",
+            "e-wallet",
+            "checkout"
+          ],
+          "icon": "💵",
+          "intro": "When the customer is ready to pay for a [Take a Dine-in Order](https://feedme-wiki.mipos.me/?article=pos-v7-dine-in) or a [Takeaway, Counter & Delivery Orders](https://feedme-wiki.mipos.me/?article=pos-v7-takeaway) bill.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Tap Payment",
+              "subtitle": "Bottom right of the bill",
+              "icon": "🧾",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the bill",
+                      "text": "Open the table or bill and tap **Payment** (bottom right, it shows the total).",
+                      "images": [
+                        "img/pos-v7/pv-09-order.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "style": "accordion",
-              "title": "Take Payment",
-              "subtitle": "Cash, other payment types, change and receipt",
-              "icon": "💵",
+              "title": "Step 2: Choose How the Customer Pays",
+              "subtitle": "Cash, Other or Split payment",
+              "icon": "💳",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose the payment",
+                      "text": "- **Cash:** tap the amount the customer gave you (the POS suggests the exact amount and common notes) or **Custom** to key in another amount.\n- **Other:** card, DuitNow QR, e-wallets and the other payment types set up for your shop.\n- **Split payment** (top right): pay one bill with more than one payment type.\n- **Cancel payment** goes back to the order without paying.",
+                      "images": [
+                        "img/pos-v7/pv-12-payment.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Give the Change & Print the Receipt",
+              "subtitle": "Then start a new order",
+              "icon": "✅",
               "tone": "green",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Choose how the customer pays",
-                      "text": "Open the table or bill and tap **Payment** (bottom right, it shows the total).\n- **Cash:** tap the amount the customer gave you (the POS suggests the exact amount and common notes) or **Custom** to key in another amount.\n- **Other:** card, DuitNow QR, e-wallets and the other payment types set up for your shop.\n- **Split payment** (top right): pay one bill with more than one payment type.\n- **Cancel payment** goes back to the order without paying.",
-                      "images": [
-                        "img/pos-v7/pv-12-payment.webp"
-                      ]
-                    },
-                    {
-                      "title": "Give the change and print the receipt",
-                      "text": "The POS shows the **change** to give back, here **RM3.45** out of RM50.00.\n- **Print receipt** if the customer wants one.\n- **New order** goes back to the tables.\n\n> Took the wrong payment type? Open the bill in **Transaction** (see *Refund a Paid Bill* below) and use **⋯ → Change payment method**.",
+                      "title": "Change and receipt",
+                      "text": "The POS shows the **change** to give back, here **RM3.45** out of RM50.00.\n- **Print receipt** if the customer wants one.\n- **New order** goes back to the tables.\n\n> Took the wrong payment type? See [Reprint a Receipt](https://feedme-wiki.mipos.me/?article=pos-v7-reprint) (Change payment method).",
                       "images": [
                         "img/pos-v7/pv-13-paid.webp"
                       ]
@@ -3686,35 +3861,39 @@ const SITE_DATA = {
                   ]
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-discount",
+          "title": "POS v7: Give a Discount",
+          "description": "Give an amount (RM) or percent (%) discount on the whole bill or on one item, with a reason and passcode.",
+          "tags": [
+            "pos v7",
+            "discount",
+            "bill discount",
+            "item discount",
+            "percent",
+            "potongan",
+            "remove discount"
+          ],
+          "icon": "🏷️",
+          "intro": "Give a discount **before payment**, on the whole bill or on one item.\n\n**Next:** [Take Payment](https://feedme-wiki.mipos.me/?article=pos-v7-payment)",
+          "sections": [
             {
               "style": "accordion",
-              "title": "Give a Discount",
-              "subtitle": "On the whole bill or one item",
+              "title": "Step 1: Open the Actions & Tap Discount",
+              "subtitle": "The square button left of Payment",
               "icon": "🏷️",
               "tone": "amber",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Open the actions and tap Discount",
-                      "text": "Open the bill and tap the **actions button** (the square icon left of **Payment**). Tap **Discount**.",
+                      "title": "Open the actions",
+                      "text": "Open the bill and tap the **actions button** (the square icon left of **Payment**). Tap **Discount**.\n\n> **One item only:** first tap the round number on the left of the item to tick it, then tap **Discount**.",
                       "images": [
                         "img/pos-v7/pv-16-bill-actions.webp"
-                      ]
-                    },
-                    {
-                      "title": "Set the discount",
-                      "text": "1. Choose **Amount** (RM off) or **Percent** (% off).\n2. Key in the number, or tap a quick button (5, 10, 20, 50).\n3. Type the **reason**.\n4. Tap **Apply discount** and enter a **passcode**.",
-                      "images": [
-                        "img/pos-v7/pv-17-discount.webp"
-                      ]
-                    },
-                    {
-                      "title": "Check the bill",
-                      "text": "The bill shows a **Bill discount** line and the new total.\n\n> **One item only:** tap the round number on the left of the item to tick it, then tap **Discount**.\n\n> To take the discount off, open the actions again: **Discount** has become **Remove**.",
-                      "images": [
-                        "img/pos-v7/pv-18-discount-done.webp"
                       ]
                     }
                   ]
@@ -3723,22 +3902,93 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Void an Item (Before Payment)",
-              "subtitle": "The customer cancels one dish",
-              "icon": "➖",
+              "title": "Step 2: Set the Discount",
+              "subtitle": "Amount or percent, reason",
+              "icon": "✏️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set it",
+                      "text": "1. Choose **Amount** (RM off) or **Percent** (% off).\n2. Key in the number, or tap a quick button (5, 10, 20, 50).\n3. Type the **reason**.\n4. Tap **Apply discount** and enter a **passcode**.\n\n> This asks for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v7/pv-17-discount.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Check the Bill",
+              "subtitle": "Bill discount line",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Check",
+                      "text": "The bill shows a **Bill discount** line and the new total.\n\n> To take the discount off, open the actions again: **Discount** has become **Remove**.",
+                      "images": [
+                        "img/pos-v7/pv-18-discount-done.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-void-item",
+          "title": "POS v7: Void an Item",
+          "description": "Before payment: cancel one dish from a bill, choose how many to void, return stock and give a reason.",
+          "tags": [
+            "pos v7",
+            "void",
+            "void item",
+            "cancel item",
+            "remove item",
+            "return stock",
+            "batal"
+          ],
+          "icon": "➖",
+          "intro": "**Before payment**, when the customer cancels one dish. To cancel the whole order, see [Void a Whole Bill](https://feedme-wiki.mipos.me/?article=pos-v7-void-bill). If the bill is already paid, see [Refund a Paid Bill](https://feedme-wiki.mipos.me/?article=pos-v7-refund).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Tick the Item & Tap Void",
+              "subtitle": "Tap the round number",
+              "icon": "☑️",
               "tone": "red",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Tick the item and tap Void",
-                      "text": "Open the bill. Tap the **round number** on the left of the item: it gets a blue tick and the item actions open. Tap **Void** and enter a **passcode**.",
+                      "title": "Select the item",
+                      "text": "Open the bill. Tap the **round number** on the left of the item: it gets a blue tick and the item actions open. Tap **Void** and enter a **passcode**.\n\n> This asks for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
                       "images": [
                         "img/pos-v7/pv-19-item-actions.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Confirm the Void",
+              "subtitle": "Quantity, stock, reason",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Confirm the void",
+                      "title": "Confirm",
                       "text": "1. **Quantity to Void:** how many to cancel.\n2. **Return Stock to Inventory:** how many go back to stock. Set **0** if the dish was already made.\n3. Type the **reason**.\n4. Tap **Void**. The item disappears and the total is updated.",
                       "images": [
                         "img/pos-v7/pv-20-void-item.webp"
@@ -3747,28 +3997,39 @@ const SITE_DATA = {
                   ]
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-void-bill",
+          "title": "POS v7: Void a Whole Bill",
+          "description": "Before payment: cancel the whole order, return stock and give a reason. Paid bills are refunded instead.",
+          "tags": [
+            "pos v7",
+            "void",
+            "void bill",
+            "cancel bill",
+            "cancel order",
+            "delete bill",
+            "batal"
+          ],
+          "icon": "🗑️",
+          "intro": "**Before payment**, when the whole order is cancelled. To cancel only one dish, see [Void an Item](https://feedme-wiki.mipos.me/?article=pos-v7-void-item).\n\n! A **paid** bill cannot be voided. Use [Refund a Paid Bill](https://feedme-wiki.mipos.me/?article=pos-v7-refund) instead.",
+          "sections": [
             {
               "style": "accordion",
-              "title": "Void a Whole Bill (Before Payment)",
-              "subtitle": "Cancel the entire order",
+              "title": "Step 1: Open the Actions & Tap Void",
+              "subtitle": "With no item ticked",
               "icon": "🗑️",
               "tone": "red",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Open the actions with nothing ticked",
-                      "text": "Open the bill. Make sure **no item is ticked**, tap the **actions button**, then **Void**, and enter a **passcode**.",
+                      "title": "Open the actions",
+                      "text": "Open the bill. Make sure **no item is ticked**, tap the **actions button** (left of Payment), then **Void**, and enter a **passcode**.\n\n> This asks for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
                       "images": [
                         "img/pos-v7/pv-21-void-bill-actions.webp"
-                      ]
-                    },
-                    {
-                      "title": "Confirm the void",
-                      "text": "Set **Return Stock to Inventory** for each item, type the **reason** and tap **Void**. The bill closes and the table is free again. It stays in **Transaction**, marked as void (red ✕).\n\n! A **paid** bill cannot be voided. Use **Refund** instead (next section).",
-                      "images": [
-                        "img/pos-v7/pv-22-void-bill.webp"
                       ]
                     }
                   ]
@@ -3777,10 +4038,48 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Refund a Paid Bill & Reprint a Receipt",
-              "subtitle": "In Transaction",
-              "icon": "↩️",
-              "tone": "purple",
+              "title": "Step 2: Confirm the Void",
+              "subtitle": "Stock and reason",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Confirm",
+                      "text": "Set **Return Stock to Inventory** for each item, type the **reason** and tap **Void**. The bill closes and the table is free again. It stays in **Transaction**, marked as void (red ✕).",
+                      "images": [
+                        "img/pos-v7/pv-22-void-bill.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-refund",
+          "title": "POS v7: Refund a Paid Bill",
+          "description": "After payment: find the bill in Transaction, choose the items to refund, the refund method, reason and stock.",
+          "tags": [
+            "pos v7",
+            "refund",
+            "paid bill",
+            "return",
+            "money back",
+            "transaction",
+            "pulangan"
+          ],
+          "icon": "↩️",
+          "intro": "**After payment**, when you give money back. Before payment, use [Void an Item](https://feedme-wiki.mipos.me/?article=pos-v7-void-item) or [Void a Whole Bill](https://feedme-wiki.mipos.me/?article=pos-v7-void-bill) instead.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Transaction",
+              "subtitle": "Menu button, bottom left",
+              "icon": "📋",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
@@ -3790,23 +4089,62 @@ const SITE_DATA = {
                       "images": [
                         "img/pos-v7/pv-23-menu.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Find the Bill & Tap Refund",
+              "subtitle": "Search or date range",
+              "icon": "🔎",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
                     {
                       "title": "Find the bill",
-                      "text": "Today's bills are on the left. Use the search box or the date range for older bills. Tap the bill:\n- **Reprint bill** prints the receipt again.\n- **Refund** gives money back.\n- **⋯** has *Reprint checklist* and *Change payment method*.",
+                      "text": "Today's bills are on the left. Use the search box or the date range for older bills. Tap the bill, then **Refund**, and enter a **passcode**.\n\n> This asks for a **passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
                       "images": [
                         "img/pos-v7/pv-24-transaction.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Choose What to Refund",
+              "subtitle": "Items and quantity",
+              "icon": "☑️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Choose what to refund",
-                      "text": "Tap **Refund** and enter a **passcode**. Tick the items to refund (or **Select all**) and set the quantity. Check the **Nett total**, then tap **Refund**.",
+                      "title": "Tick the items",
+                      "text": "Tick the items to refund (or **Select all**) and set the quantity. Check the **Nett total**, then tap **Refund**.",
                       "images": [
                         "img/pos-v7/pv-25-refund-items.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Confirm the Refund",
+              "subtitle": "Method, reason, stock",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Confirm the refund",
+                      "title": "Confirm",
                       "text": "1. **Refund by:** how you give the money back, e.g. Cash.\n2. Type the **reason**.\n3. **Return stock:** how many go back to stock.\n4. Tap **Refund**.",
                       "images": [
                         "img/pos-v7/pv-26-refund-confirm.webp"
@@ -3822,32 +4160,157 @@ const SITE_DATA = {
                   ]
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-reprint",
+          "title": "POS v7: Reprint a Receipt",
+          "description": "Reprint a paid bill's receipt or checklist from Transaction, or change the payment method of a paid bill.",
+          "tags": [
+            "pos v7",
+            "reprint",
+            "receipt",
+            "print bill",
+            "checklist",
+            "change payment method",
+            "transaction",
+            "resit"
+          ],
+          "icon": "🖨️",
+          "intro": "Print a receipt again, or fix the payment type of a bill that is already paid.",
+          "sections": [
             {
               "style": "accordion",
-              "title": "Close the Counter",
-              "subtitle": "End of the day",
-              "icon": "🔒",
-              "tone": "gray",
+              "title": "Step 1: Open Transaction",
+              "subtitle": "Menu button, bottom left",
+              "icon": "📋",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Tap the Robot, then Close counter",
+                      "title": "Open Transaction",
+                      "text": "Tap the **menu** button (bottom left) and choose **Transaction**.",
+                      "images": [
+                        "img/pos-v7/pv-23-menu.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Find the Bill & Tap Reprint Bill",
+              "subtitle": "Search or date range",
+              "icon": "🖨️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Reprint",
+                      "text": "Today's bills are on the left. Use the search box or the date range for older bills. Tap the bill, then **Reprint bill**.",
+                      "images": [
+                        "img/pos-v7/pv-24-transaction.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "More Options (⋯)",
+              "subtitle": "Checklist and payment method",
+              "icon": "⋯",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "The ⋯ button",
+                      "text": "Tap **⋯** (top right) for:\n- **Reprint checklist:** print the kitchen checklist again.\n- **Change payment method:** if the wrong payment type was chosen, e.g. Cash instead of card.",
+                      "images": [
+                        "img/pos-v7/pv-31-tx-more.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v7-close-counter",
+          "title": "POS v7: Close the Counter",
+          "description": "End of the day: close the counter, count the cash in the drawer, check Short/Over and print the closing report.",
+          "tags": [
+            "pos v7",
+            "close counter",
+            "end of day",
+            "closing",
+            "cash count",
+            "short over",
+            "closing report",
+            "logout",
+            "tutup kaunter"
+          ],
+          "icon": "🔒",
+          "intro": "Do this at the **end of every day**, after the last bill is paid.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Tap the Robot, Then Close Counter",
+              "subtitle": "Bottom right",
+              "icon": "🤖",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the Robot menu",
                       "text": "Tap the **FeedMe Robot** at the bottom right, then **Close counter**, and enter a **passcode**.\n\nThe same menu has **Clock in/out**, **Logout** (back to the PIN screen for the next staff), **Open drawer** and **Close POS**.",
                       "images": [
                         "img/pos-v7/pv-28-robot.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Count the Cash",
+              "subtitle": "Expected cash in drawer",
+              "icon": "💵",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Count the cash",
+                      "title": "Enter the cash you counted",
                       "text": "The POS shows the counter summary. **Expected Cash In Drawer** = opening cash + cash sales − cash refunds.\n1. Count the cash in the drawer.\n2. Tap the **RM0.00** box, key in the amount and tap **Save**.\n3. Tap **Close counter**.",
                       "images": [
                         "img/pos-v7/pv-29-close-counter.webp"
                       ]
-                    },
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Print the Closing Report",
+              "subtitle": "Short / Over",
+              "icon": "🖨️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
                     {
-                      "title": "Print the closing report",
+                      "title": "Print",
                       "text": "Tick the reports you want (Counter, Close up, Product sales, Void and more) and tap **Print**.\n\n**Short/Over** is the difference between the cash you counted and the expected cash: **0.00** means it matches, a minus means cash is short.\n\nAfter closing, the POS shows *Open counter to start order* again.",
                       "images": [
                         "img/pos-v7/pv-30-statement.webp"
@@ -3868,7 +4331,9 @@ const SITE_DATA = {
             "pos v7",
             "install pos",
             "otp",
-            "add device",
+            "unbind device",
+            "rebind",
+            "change pos",
             "main pos",
             "main server",
             "device",
@@ -3877,7 +4342,7 @@ const SITE_DATA = {
             "me store"
           ],
           "icon": "🔗",
-          "intro": "**What it is:** a new POS device must be **bound** to your outlet before you can use it. You add the device in FeedMe Portal, which gives you a one-time password (**OTP**). Then you enter the OTP in the POS app.\n\n**How it works:**\n1. Install **FeedMe POS v7**.\n2. In FeedMe Portal, **add the device** to get the OTP.\n3. In the POS app, choose **Main**, enter the OTP and finish the setup.",
+          "intro": "**What it is:** a new POS device must be **bound** to your outlet before you can use it. In FeedMe Portal you click **Bind device**, which gives you a one-time password (**OTP**). Then you enter the OTP in the POS app.\n\n**How it works:**\n1. Install **FeedMe POS v7**.\n2. In FeedMe Portal, click **Bind device** to get the OTP. If the POS is already bound, click **Unbind device** first.\n3. In the POS app, choose **Main**, enter the OTP and finish the setup.",
           "sections": [
             {
               "style": "accordion",
@@ -3902,7 +4367,7 @@ const SITE_DATA = {
             {
               "style": "accordion",
               "title": "Step 2: Get the OTP in FeedMe Portal",
-              "subtitle": "Settings → Device Management → Device",
+              "subtitle": "Settings → Device → Bind device",
               "icon": "🔑",
               "tone": "amber",
               "phases": [
@@ -3916,17 +4381,17 @@ const SITE_DATA = {
                       ]
                     },
                     {
-                      "title": "Open \"Device\" and click \"Add device\"",
-                      "text": "1. Click **Device Management**, then **Device**. The list shows the POS, KDS and kiosk devices of your outlets.\n2. Click **Add device**.",
+                      "title": "Open \"Device\" and find your POS",
+                      "text": "Click **Device Management**, then **Device**. Find your POS in the list: its Device type is **Main**.\n\n**Already bound** (the row shows **Unbind device**, e.g. when you change or reset the POS): click **Unbind device** first. The button then shows **Bind device**.\n\n> Your POS is already in the list, so you don't need **Add device**.",
                       "images": [
-                        "img/pos-setup/bd-03-device-page.webp"
+                        "img/pos-setup/bd-09-unbind.webp"
                       ]
                     },
                     {
-                      "title": "Create the device",
-                      "text": "1. **Restaurant name**: your outlet.\n2. **Name**: a name you will recognise, e.g. *Counter 1*.\n3. **Type**: **Counter** for a POS.\n4. **Printer**: choose this POS's printer if you want to set it now.\n5. Click **Create**.",
+                      "title": "Click \"Bind device\"",
+                      "text": "Click **Bind device** on your POS row. **New customers** start here.",
                       "images": [
-                        "img/pos-setup/bd-04-create-device.webp"
+                        "img/pos-setup/bd-10-bind.webp"
                       ]
                     },
                     {
