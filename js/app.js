@@ -585,7 +585,7 @@
     const placeIds = new Set([...topSections.map(s => s.id), ...SITE_DATA.categories.map(c => c.id)]);
     const target = l => l.article ? (findArticle(l.article) ? `href="/?article=${encodeURIComponent(l.article)}" data-article="${esc(l.article)}"` : '')
       : l.category ? (placeIds.has(l.category) ? `href="/?category=${encodeURIComponent(l.category)}" data-category="${esc(l.category)}"` : '')
-      : l.href ? `href="${esc(l.href)}"` : '';
+      : l.href ? `href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}` : ''; // web links (WhatsApp) open in a new tab
     const roles = (home.roles || []).map(r => {
       const links = (r.links || []).map(l => { const t = target(l); return t ? `<a ${t}><span>${esc(l.label)}</span><span class="role-arrow" aria-hidden="true">→</span></a>` : ''; }).join('');
       const cta = r.cta && target(r.cta) ? `<a class="role-cta" ${target(r.cta)}>${esc(r.cta.label)}</a>` : '';
@@ -1482,7 +1482,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=41';
+        s.src = 'js/editor.js?v=42';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

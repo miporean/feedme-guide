@@ -82,7 +82,7 @@ const SITE_DATA = {
     ],
     "help": [
       { "mark": "!", "tone": "amber", "title": "Something not working?", "text": "Printer not printing and other fixes", "category": "troubleshooting" },
-      { "mark": "?", "tone": "dark", "title": "Need more help?", "text": "Contact Support", "href": "mailto:support@feedme.com" }
+      { "mark": "?", "tone": "dark", "title": "Need more help?", "text": "WhatsApp MIPOS: 010-831 7630", "href": "https://wa.me/60108317630?text=Hi%20MIPOS%2C%20I%20need%20help%20with%20FeedMe%20(from%20FeedMe%20Wiki)." }
     ]
   },
   "categories": [
