@@ -34,8 +34,18 @@
   }
 
   // Old page id → the page that replaced it (used by renderArticle).
+  // POS v7 guide: all-in-one (2026-12-17) → one page per task → regrouped into 5 pages (2026-12-19).
   const MOVED_PAGES = {
-    'pos-v7-daily-use': 'pos-v7-open-counter' // the all-in-one POS v7 guide, split into one page per task (2026-12-19)
+    'pos-v7-daily-use': 'pos-v7-counter',
+    'pos-v7-open-counter': 'pos-v7-counter',
+    'pos-v7-close-counter': 'pos-v7-counter',
+    'pos-v7-dine-in': 'pos-v7-order-payment',
+    'pos-v7-takeaway': 'pos-v7-order-payment',
+    'pos-v7-payment': 'pos-v7-order-payment',
+    'pos-v7-void-item': 'pos-v7-void',
+    'pos-v7-void-bill': 'pos-v7-void',
+    'pos-v7-refund': 'pos-v7-transaction',
+    'pos-v7-reprint': 'pos-v7-transaction'
   };
 
   // ===== HELPERS =====
@@ -1455,7 +1465,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=35';
+        s.src = 'js/editor.js?v=36';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
