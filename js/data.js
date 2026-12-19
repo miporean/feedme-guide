@@ -2405,6 +2405,606 @@ const SITE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "id": "daily-checkin-program",
+          "title": "Daily Check-in Program (Premium)",
+          "description": "Members check in every day in the member app and get rewards after a number of check-ins: set the rules, milestone rewards, audience, dates and terms.",
+          "tags": [
+            "connect",
+            "daily check-in",
+            "check in",
+            "stamp",
+            "streak",
+            "milestone reward",
+            "premium",
+            "program"
+          ],
+          "icon": "📆",
+          "intro": "**What it is:** members check in once a day in the member app. After a set number of check-ins (a \"card\") they get the rewards you choose, e.g. an RM5 voucher at check-in 3 and a free drink at check-in 7. A business can have **one** daily check-in program. *Premium feature.*",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Daily Check-in",
+              "subtitle": "Connect → Program → Daily check-in",
+              "icon": "📆",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "The program page",
+                      "text": "In FeedMe Portal open **Connect → Program → Daily check-in**. You see the status, the **Rules** and the **Milestone rewards**.\n- **Edit** changes the program.\n- **View analytics** shows how many members checked in and the rewards given.\n- **End program** stops it.",
+                      "images": [
+                        "img/portal-ops/cn-dc-01-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Set the Rules",
+              "subtitle": "Check-ins, streak and grace days",
+              "icon": "📏",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Basics and rules",
+                      "text": "1. **Name** and **Description**.\n2. **Check-ins required:** check-ins needed to complete one card (up to 40).\n3. **Require consecutive check-ins:** missing more days than the grace allows resets the progress to 0.\n4. **Grace days:** missed days a streak survives (0 = no grace).\n5. **Max per user:** leave empty for unlimited.",
+                      "images": [
+                        "img/portal-ops/cn-dc-02-edit.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Milestone Rewards",
+              "subtitle": "What members get, and when",
+              "icon": "🎁",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add the rewards",
+                      "text": "Click **Add Reward**, choose the reward and the check-in it unlocks at, e.g. *RM5 Discount* at check-in 3 and *Drink Voucher* at check-in 7. Each reward is given once per card. The preview on the right shows what members see.",
+                      "images": [
+                        "img/portal-ops/cn-dc-03-rewards.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Audience, Dates and Terms",
+              "subtitle": "Then Save",
+              "icon": "👥",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Who and when",
+                      "text": "1. **Start date** and **End date**.\n2. **Target audience:** **All customers**, or **Custom audience** with conditions, e.g. *Tier is Member Tier 1*.\n3. **Terms and conditions:** shown to members in the check-in details.\n4. Click **Save** (top right).",
+                      "images": [
+                        "img/portal-ops/cn-dc-04-audience.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "members-segments",
+          "title": "Members & Segments",
+          "description": "See every member with their tier, spend and visits, open a member to see their vouchers, credits and missions, and group members into segments.",
+          "tags": [
+            "connect",
+            "member",
+            "member list",
+            "customer",
+            "segment",
+            "tier",
+            "export members",
+            "premium",
+            "loyalty"
+          ],
+          "icon": "👥",
+          "intro": "The **Member** list shows everyone who joined your membership. **Segments** (Premium) group members by rules, e.g. *Birthday this month* or *Tier 1 customers*.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Member List",
+              "subtitle": "Connect → Loyalty → Member",
+              "icon": "📋",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Find a member",
+                      "text": "Open **Connect → Loyalty → Member**. Each row shows the member's name, phone number, join date, tier, spend and last visit. **Export** downloads the list. Click a member to see the details.",
+                      "images": [
+                        "img/portal-ops/cn-mb-01-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Member details",
+                      "text": "The details show the profile (phone, tier, email, birthday) and **Activities**: customer since, outlet joined, visits, last visit and average spend. The tabs show the member's **Loyalty** (experience and credits), **Voucher**, **Mission** and **Game**, plus store bundles, segments and titles.",
+                      "images": [
+                        "img/portal-ops/cn-mb-02-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Segments (Premium)",
+              "subtitle": "Connect → Loyalty → Segments",
+              "icon": "🧩",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Your segments",
+                      "text": "Open **Connect → Loyalty → Segments**. Each segment shows how many members it has and the % of all members. **Refresh segments** recalculates them. Click **Add segment**.",
+                      "images": [
+                        "img/portal-ops/cn-sg-01-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add a segment",
+                      "text": "1. **Segment title**.\n2. **Segment Type:** **Dynamic** (based on rules, recalculated automatically) or **Static** (based on imported data, not recalculated).\n3. **Segment Filter:** click **Add condition** to set the rules.\n4. **Segment Status: Active** recalculates the segment daily.\n5. Click **Review Segment**, then save.",
+                      "images": [
+                        "img/portal-ops/cn-sg-02-add.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "connect-analytics-goals",
+          "title": "Connect Analytics & Goals",
+          "description": "Follow the setup steps for the goals you picked (Goals), and see member numbers: total and active members, member sales, repeat rate and voucher redemption (Analytic).",
+          "tags": [
+            "connect",
+            "analytic",
+            "analytics",
+            "goals",
+            "member sales",
+            "repeat rate",
+            "active members",
+            "funnel",
+            "dashboard"
+          ],
+          "icon": "📈",
+          "intro": "**Goals** turns what you want (e.g. *reward my regular customers*, *win back quiet customers*) into a setup checklist. **Analytic** shows the same checklist plus your member numbers.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Your Goals Checklist",
+              "subtitle": "Connect → Analytic / Goals",
+              "icon": "✅",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Follow the steps",
+                      "text": "Open **Connect → Analytic**. **Your goals** shows how many steps are done. Each step says which Connect section it uses (e.g. *Voucher*, *Review*). Click **Set up** to do the step, or **Mark as done**. **Customise** changes the list.",
+                      "images": [
+                        "img/portal-ops/cn-an-01-goals.webp"
+                      ]
+                    },
+                    {
+                      "title": "Change your goals",
+                      "text": "**Connect → Goals** shows the goals you picked at the top. Click **Change goals** to pick different ones; the setup list follows.",
+                      "images": [
+                        "img/portal-ops/cn-gl-01-goals.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Member Numbers",
+              "subtitle": "Further down Connect → Analytic",
+              "icon": "📊",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Read the dashboard",
+                      "text": "Choose the **outlet** and **dates** (and a period to compare with). The cards show **Total members**, **Active members**, **Member sales**, **Repeat rate**, **Voucher redemption rate** and members **flagged for review**. Below, the **Member funnel** shows how many members buy and come back.",
+                      "images": [
+                        "img/portal-ops/cn-an-02-metrics.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whatsapp-bot",
+          "title": "WhatsApp Bot (Beta)",
+          "description": "Connect your WhatsApp Business number to see your WhatsApp audience, invite members to message you, broadcast deals and auto-reply.",
+          "tags": [
+            "connect",
+            "whatsapp",
+            "whatsapp bot",
+            "auto reply",
+            "broadcast",
+            "beta",
+            "chat"
+          ],
+          "icon": "💬",
+          "intro": "**What it is:** the WhatsApp Bot replies to customers automatically and grows who you can reach on WhatsApp. *Beta feature.*",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Connect Your WhatsApp Number",
+              "subtitle": "Connect → WhatsApp Bot",
+              "icon": "💬",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Connect and use it",
+                      "text": "Open **Connect → WhatsApp Bot** and click **Connect WhatsApp** to connect the WhatsApp Business number your customers already message. After you connect:\n1. **See your audience:** customers who already messaged this number show up automatically.\n2. **Grow it with an audience invite:** FeedMe invites members to message you, with or without a reward.\n3. **Broadcast and auto-reply:** send deals from your own number. Teaching the bot is optional.",
+                      "images": [
+                        "img/portal-ops/cn-wa-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "referral-program",
+          "title": "Referral Program (Premium)",
+          "description": "Let members invite friends with a referral link: set the reward for the member, what the friend must do and the friend's reward, plus progressive rewards for more referrals.",
+          "tags": [
+            "connect",
+            "referral",
+            "refer a friend",
+            "invite",
+            "referral link",
+            "referral reward",
+            "premium"
+          ],
+          "icon": "🤝",
+          "intro": "**What it is:** a member shares a referral link. When the friend joins and meets your criteria, both can get a reward. *Premium feature.*",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Set Up the Referral Program",
+              "subtitle": "Connect → Referral",
+              "icon": "🤝",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "How it works",
+                      "text": "Open **Connect → Referral**. The **How it works** row has four parts:\n1. **Generate link** for a member.\n2. **Referrer** reward: what the member who shares gets (**Manage reward**).\n3. **Referee meet criteria:** what the friend must do (**Manage criteria**).\n4. **Referee** reward: what the friend gets.\n\n**Referral** tiers below: **Add count** creates a progressive reward, e.g. a bigger reward after 5 referrals. The **Record** tab lists every referral. **Terms and conditions** is at the top.",
+                      "images": [
+                        "img/portal-ops/cn-rf-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "connect-store",
+          "title": "Store: Sell Gift Cards and Credit Bundles",
+          "description": "Set up the Connect store, then sell gift cards and reward bundles such as credit top-ups (e.g. pay RM20, get 20 credits) and voucher bundles.",
+          "tags": [
+            "connect",
+            "store",
+            "gift card",
+            "top up",
+            "credit bundle",
+            "voucher bundle",
+            "sell credits",
+            "prepaid"
+          ],
+          "icon": "🎁",
+          "intro": "**What it is:** the store sells **gift cards** and **reward bundles** (e.g. credit top-ups and vouchers) to your customers.\n\n> Gift cards are a Premium feature and need a payout account: see [Payment Integration (Online): Payout Account](https://feedme-wiki.mipos.me/?article=payout-account).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Set Up the Store",
+              "subtitle": "Connect → Store",
+              "icon": "🏪",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Complete the setup",
+                      "text": "Open **Connect → Store**.\n1. **Complete store settings:** add your business and store information (**Store setting**).\n2. **Set up payout accounts** (optional): not needed for bundles, but needed to receive payouts from your sales and to sell gift cards.\n\n**View Store transactions** shows what was sold.",
+                      "images": [
+                        "img/portal-ops/cn-st-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Add Bundles and Gift Cards",
+              "subtitle": "Categories and bundles",
+              "icon": "🛍️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Bundles",
+                      "text": "Bundles are grouped in categories, e.g. **TopUp** (pay RM20, get 20 credits) and **Voucher**. Click **Add bundle** in a category, or **Add category** (top). **Create gift card** sells gift cards.",
+                      "images": [
+                        "img/portal-ops/cn-st-02-bundles.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "connect-transactions",
+          "title": "Connect Transactions: Points, Credits & Store Sales",
+          "description": "See every loyalty transaction (credits, experience and vouchers earned, spent or expired) and store sales, filtered by type, source and date.",
+          "tags": [
+            "connect",
+            "transaction",
+            "credit",
+            "experience",
+            "points",
+            "loyalty transactions",
+            "store sales",
+            "expired"
+          ],
+          "icon": "🧾",
+          "intro": "Every time a member earns, spends or loses credits, experience or vouchers, it is recorded here. Store sales are in their own tab.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "See the Transactions",
+              "subtitle": "Connect → Transaction",
+              "icon": "🧾",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Filter the list",
+                      "text": "Open **Connect → Transaction**.\n1. **Collection** shows credits, experience and vouchers; **Store** shows store sales.\n2. Filter by **Type**, **Source** and **dates**.\n\nEach row shows the date, amount, type (e.g. *Credit*, *Experience*), source (e.g. *Spending*, *Expired*), the member and the status. The icons at the top right search and export.",
+                      "images": [
+                        "img/portal-ops/cn-tx-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "marketing-materials",
+          "title": "Marketing Materials (AI Images and Captions)",
+          "description": "Use the AI tool in Connect to generate marketing images and captions for your social media and other platforms.",
+          "tags": [
+            "connect",
+            "marketing material",
+            "ai",
+            "poster",
+            "caption",
+            "social media",
+            "image"
+          ],
+          "icon": "🎨",
+          "intro": "Connect's AI tool creates marketing **images** and **captions** for the platform you choose.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Generate Material",
+              "subtitle": "Connect → Marketing Materials",
+              "icon": "🎨",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Create a material",
+                      "text": "Open **Connect → Marketing Materials** and click **Generate material**. Follow the steps to choose the platform and what to promote, then use the image and caption it creates.",
+                      "images": [
+                        "img/portal-ops/cn-mm-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "online-reviews",
+          "title": "Online Reviews (Google & Facebook)",
+          "description": "Connect Google and Facebook to bring your online reviews into FeedMe, then see the star summary and filter reviews by source, outlet and date.",
+          "tags": [
+            "connect",
+            "review",
+            "google review",
+            "facebook review",
+            "rating",
+            "online review",
+            "reputation"
+          ],
+          "icon": "⭐",
+          "intro": "Bring your **Google** and **Facebook** reviews into one place.\n\n> Ratings that customers leave after ordering are in [Customer Feedback](https://feedme-wiki.mipos.me/?article=customer-feedback).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Connect Google and Facebook",
+              "subtitle": "Connect → Review → Settings",
+              "icon": "🔗",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Connect your accounts",
+                      "text": "Open **Connect → Review**, tab **Settings**. Click **Connect** next to **Google** and **Facebook** and log in, to start importing reviews.",
+                      "images": [
+                        "img/portal-ops/cn-rv-02-settings.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Read the Reviews",
+              "subtitle": "Connect → Review → Overview",
+              "icon": "⭐",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Summary and filters",
+                      "text": "The **Overview** tab shows the average rating and how many reviews got each star. Filter by **Source**, **Location**, **dates** and review type, and sort by newest or oldest.",
+                      "images": [
+                        "img/portal-ops/cn-rv-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "connect-settings-audit-bin",
+          "title": "Connect Settings, Audit Logs & Bin",
+          "description": "Membership name and join link, counter app devices, SMS / email / WhatsApp senders, loyalty options; who changed what (Audit Logs); and restoring deleted campaigns (Bin).",
+          "tags": [
+            "connect",
+            "setting",
+            "connect setting",
+            "member app url",
+            "join link",
+            "counter app",
+            "sms brand name",
+            "free credit as discount",
+            "auto revert reward",
+            "audit log",
+            "bin",
+            "restore campaign"
+          ],
+          "icon": "⚙️",
+          "intro": "Settings for your membership and loyalty, a log of changes, and a bin for deleted campaigns.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Connect Settings",
+              "subtitle": "Connect → Setting",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Membership and devices",
+                      "text": "Open **Connect → Setting**.\n1. **Membership title** and **Member app URL** (the link customers use to join; copy it).\n2. **Cover image** for the member app.\n3. **Counter App:** **Link Device** to link a counter app device to an outlet.\n4. **Advertisements** (Premium) and the **SMS** brand name for messages.",
+                      "images": [
+                        "img/portal-ops/cn-set-01.webp"
+                      ]
+                    },
+                    {
+                      "title": "Senders and loyalty options",
+                      "text": "1. **Email** and **WhatsApp Channel** used to send broadcasts.\n2. **Free Credit as Discount:** free credit can be used as a discount on the bill (POS v6.56 or later).\n3. **Member Card** (Premium): members can bind a card in the member app.\n4. **Auto Revert Reward:** rewards are taken back automatically when a refund is done on the POS.\n5. **Activation Location** and **Allowed Phone Countries**.\n6. Click **Update**.",
+                      "images": [
+                        "img/portal-ops/cn-set-02.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Audit Logs",
+              "subtitle": "Connect → Audit Logs",
+              "icon": "🕵️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Who changed what",
+                      "text": "Open **Connect → Audit Logs**. Filter by **module**, **request method** and **dates**. Each row shows what was changed, by which user and when.",
+                      "images": [
+                        "img/portal-ops/cn-au-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Bin: Restore a Deleted Campaign",
+              "subtitle": "Connect → Bin",
+              "icon": "🗑️",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Restore",
+                      "text": "Open **Connect → Bin**. It lists deleted promotions, vouchers and programs with the date they were deleted. Click **⋮ → Restore** on a row to bring it back.",
+                      "images": [
+                        "img/portal-ops/cn-bin-01.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
