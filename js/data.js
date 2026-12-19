@@ -1310,6 +1310,205 @@ const SITE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "id": "menu-scheduler-guide",
+          "title": "Menu Scheduler: Sell Items Only at Certain Times",
+          "description": "Create a schedule (e.g. Lunch Set, weekdays 10am to 3pm), link the products to it and publish, so those items are only available at those times.",
+          "tags": [
+            "scheduler",
+            "menu scheduler",
+            "time",
+            "lunch set",
+            "breakfast",
+            "happy hour menu",
+            "availability",
+            "weekdays",
+            "menu time",
+            "jadual"
+          ],
+          "icon": "⏰",
+          "intro": "**What it is:** a schedule decides **when** products can be ordered, e.g. a *Lunch Set* only on weekdays from 10am to 3pm, or a breakfast menu in the morning.\n\n**How it works:**\n1. Add a schedule with its days and time.\n2. Link the products to it.\n3. **Publish** the menu.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Scheduler",
+              "subtitle": "FeedMe Portal → Menu → Scheduler",
+              "icon": "📅",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Your schedules",
+                      "text": "In FeedMe Portal open **Menu**, then **Scheduler** on the left. Each schedule shows its days (**Repeat**), time (**Period**) and how many products are linked. Click **Add scheduler**.",
+                      "images": [
+                        "img/portal-ops/ms-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Set the Days and Time",
+              "subtitle": "Name, Daily or Weekly, time period",
+              "icon": "🕒",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Fill in the schedule",
+                      "text": "1. **Scheduler name**, e.g. *Lunch Set*.\n2. **Availability:** **Daily**, or **Weekly** and tick the days (e.g. Monday to Friday).\n3. **Active period:** **All day**, or **Custom period** and set the start and end time. **Add period** adds a second time slot.\n4. Click **Link product**.",
+                      "images": [
+                        "img/portal-ops/ms-02-add.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Link the Products",
+              "subtitle": "Tick the items for this time",
+              "icon": "🔗",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the products",
+                      "text": "1. Search or open a category.\n2. Tick the products that follow this schedule.\n3. Click **Confirm**, then **Add**.\n\n> To change a schedule later, click it in the list. The bin icon deletes it.",
+                      "images": [
+                        "img/portal-ops/ms-03-link.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Publish the Menu",
+              "subtitle": "So the POS and ordering apps get it",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "Open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right).",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS and ordering apps only get your change after you **Publish**."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "menu-preview-setting",
+          "title": "Preview the Menu & Menu Settings (Tax, Price Groups, Member Pricing)",
+          "description": "See your saved menu as customers will on phone, tablet or kiosk, and set menu-wide settings: tax calculation, group product tax, online stock limit, price groups, member pricing and rule groups.",
+          "tags": [
+            "preview",
+            "menu preview",
+            "menu setting",
+            "tax",
+            "sst inclusive",
+            "tax calculation",
+            "price group",
+            "member pricing",
+            "member price",
+            "rule group",
+            "online stock limit",
+            "threshold"
+          ],
+          "icon": "👁️",
+          "intro": "**Preview** shows your saved menu the way customers will see it, before you publish. **Menu setting** holds the settings that apply to the whole menu.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Preview the Menu",
+              "subtitle": "Menu → Preview",
+              "icon": "👁️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose what to preview",
+                      "text": "Open **Menu → Preview**.\n1. Choose the **outlet**, **catalog** and **scheduler**.\n2. Choose the **menu language**.\n3. Choose **Phone**, **Tablet** or **Kiosk**.\n\nThe preview shows your **saved** menu. Customers keep the published menu until you **Publish**.\n\n> The preview does not show stock or sold-out status, promotions and member prices, tax and service charge, or the delivery apps' own layout.",
+                      "images": [
+                        "img/portal-ops/mp-01-preview.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Menu Configuration: Tax and Online Stock",
+              "subtitle": "Menu → Menu setting",
+              "icon": "🧮",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set and Save",
+                      "text": "Open **Menu → Menu setting**. On the **Menu configuration** tab:\n1. **Tax calculation:** **Automatic** = prices are tax exclusive, and orders through a delivery company automatically become tax inclusive. **Manual** = set your own tax calculation for this catalog, e.g. tick **SST inclusive**.\n2. **Group product tax:** off = items picked from a product's groups (including add-ons) use the main product's tax. On = each uses its own tax.\n3. **Product threshold for online orders:** when stock reaches or drops below this number, the product is prompted to be removed from online ordering.\n4. Click **Save**.",
+                      "images": [
+                        "img/portal-ops/mset-01-config.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Price Group, Member Pricing & Rule Groups",
+              "subtitle": "The other tabs of Menu setting",
+              "icon": "🏷️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Price group",
+                      "text": "**Price group** sets different price groups for your products and links them to catalogs. Click **Add price group**.",
+                      "images": [
+                        "img/portal-ops/mset-02-price-group.webp"
+                      ]
+                    },
+                    {
+                      "title": "Member pricing",
+                      "text": "**Member pricing** creates member tiers. Tiers you add here appear in each product's settings, so you can give members their own price. Click **Add member tier**.",
+                      "images": [
+                        "img/portal-ops/mset-03-member-pricing.webp"
+                      ]
+                    },
+                    {
+                      "title": "Link products rule groups",
+                      "text": "**Link products rule groups** links products automatically based on outlet and item details. Click **Create rule group**.",
+                      "images": [
+                        "img/portal-ops/mset-04-rule-groups.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2846,6 +3045,141 @@ const SITE_DATA = {
                       "text": "On the POS table screen, tap **Delivery +** under *Other bills* and choose the company. Add the dishes, **Send** and take payment the same way as a takeaway order (see [POS v7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)).\n\n> The picture is from FeedMe's demo shop, which only lists *In House*. Your shop lists the companies you turned on in Step 2.",
                       "images": [
                         "img/portal-ops/dm-03-pos-select.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "upselling-settings",
+          "title": "Upselling: Choose Which Items Customers Are Suggested",
+          "description": "Set which products the ordering app recommends to customers: switch a product on and give it a weight (0% excludes it, 100% is the strongest preference), check the customer preview, then Apply.",
+          "tags": [
+            "upselling",
+            "upsell",
+            "recommendation",
+            "suggested items",
+            "cart recommendations",
+            "ai ranking",
+            "weight",
+            "connect upselling"
+          ],
+          "icon": "⭐",
+          "intro": "**What it is:** when customers order by themselves, FeedMe suggests extra items (**Restaurant recommendations** and **Cart recommendations**). By default the suggestions use **AI ranking**. Upselling settings let you push or hide products.\n\n> The same page is also in **Connect → Upselling**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Upselling Settings",
+              "subtitle": "Restaurant Operation → Operation Settings",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set the products",
+                      "text": "In FeedMe Portal open **Restaurant Operation → Operation Settings → Upselling Settings**.\n1. **Editing scope:** **Business defaults** for all outlets, or choose one outlet. Outlet settings override the defaults.\n2. **Search** for a product.\n3. Turn its **switch** on, then drag the weight: **0%** excludes it, **100%** gives it the strongest preference (not a guaranteed place). Products that stay off use **AI ranking**.\n4. **Customer preview** (right) shows the suggestions **Before** and **After** your change, for *Restaurant recommendations* and *Cart recommendations*.\n5. Click **Apply** to save, or **Discard**.",
+                      "images": [
+                        "img/portal-ops/up-01-upselling.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deposit-setup",
+          "title": "Deposit: Booking Deposits, Forfeit and Refund Rules",
+          "description": "Turn on deposits and set whether they can be used at other outlets, returned, forfeited after the booking date or refunded; see every deposit in Restaurant Operation → Deposit.",
+          "tags": [
+            "deposit",
+            "booking deposit",
+            "reservation deposit",
+            "forfeit",
+            "refund deposit",
+            "deposit settings",
+            "cross outlet"
+          ],
+          "icon": "💰",
+          "intro": "**What it is:** a deposit is money a customer pays in advance for a booking. Turn deposits on and set the rules once; the list shows every deposit.\n\n> On the POS, deposits also appear under **Schedule** (the clock icon at the bottom) → **Deposits**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: See the Deposits",
+              "subtitle": "Restaurant Operation → Deposit",
+              "icon": "📋",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "The deposit list",
+                      "text": "In FeedMe Portal open **Restaurant Operation → Deposit**. Choose the **outlet** and **dates**. Each deposit shows its reference number, phone number, who created it, the **booking date**, the outlets it can be used at, status and amount. Click **Deposit settings** (top right) to set the rules.",
+                      "images": [
+                        "img/portal-ops/dp-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Deposit Settings",
+              "subtitle": "Turn on and set the rules",
+              "icon": "⚙️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set the rules",
+                      "text": "1. **Activate deposit:** turn deposits on.\n2. **Allow cross outlets:** the deposit can be used at the outlets you choose, e.g. *All outlets*.\n3. **Return excess deposit amount:** give back the part of the deposit that is not used.\n4. **Allow forfeit deposit after booking date:** keep the deposit if it is not used within this many **days** after the booking date.\n5. **Allow refund deposit:** add refund rules, e.g. cancel **1 day** before → refund **100%**. **Add refund rule** adds more.\n6. Click **Save settings**.",
+                      "images": [
+                        "img/portal-ops/dp-02-settings.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "customer-feedback",
+          "title": "Customer Feedback: See Ratings and Call Customers",
+          "description": "See the star ratings and comments customers leave, filter by outlet, stars and date, and call a customer back.",
+          "tags": [
+            "feedback",
+            "rating",
+            "review",
+            "stars",
+            "customer feedback",
+            "complaint",
+            "call customer"
+          ],
+          "icon": "💬",
+          "intro": "See the ratings and comments customers leave for your outlets, and call a customer back.\n\n> Online reviews are in **Connect → Review**.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "See the Feedback",
+              "subtitle": "Restaurant Operation → Feedback",
+              "icon": "⭐",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Read and follow up",
+                      "text": "In FeedMe Portal open **Restaurant Operation → Feedback**.\n1. Filter by **outlet**, **star rating** and **date**, or search.\n2. Each review shows the stars, date, outlet and comment.\n3. Click **Call customer** to phone the customer.\n\nThe box on the right shows the average rating and how many reviews got each star.",
+                      "images": [
+                        "img/portal-ops/fb-01-feedback.webp"
                       ]
                     }
                   ]
