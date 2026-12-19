@@ -578,30 +578,61 @@
     const topSections = homeItems();
     const arranging = admin && arrange && arrange.catId === '_home';
 
-    // Popular articles from all categories
-    const popularArticles = [];
-    SITE_DATA.categories.forEach(cat => {
-      cat.articles.slice(0, 2).forEach(article => {
-        popularArticles.push({ article, category: cat });
-      });
-    });
+    // "Who are you?" role cards and the help row (SITE_DATA.home). A link whose page or category is
+    // deleted or hidden is left out, so the cards never point at a page customers cannot open.
+    const home = SITE_DATA.home || {};
+    const esc = WikiRender.esc;
+    const placeIds = new Set([...topSections.map(s => s.id), ...SITE_DATA.categories.map(c => c.id)]);
+    const target = l => l.article ? (findArticle(l.article) ? `href="/?article=${encodeURIComponent(l.article)}" data-article="${esc(l.article)}"` : '')
+      : l.category ? (placeIds.has(l.category) ? `href="/?category=${encodeURIComponent(l.category)}" data-category="${esc(l.category)}"` : '')
+      : l.href ? `href="${esc(l.href)}"` : '';
+    const roles = (home.roles || []).map(r => {
+      const links = (r.links || []).map(l => { const t = target(l); return t ? `<a ${t}><span>${esc(l.label)}</span><span class="role-arrow" aria-hidden="true">→</span></a>` : ''; }).join('');
+      const cta = r.cta && target(r.cta) ? `<a class="role-cta" ${target(r.cta)}>${esc(r.cta.label)}</a>` : '';
+      // A card with no guides yet (e.g. POS V8) shows its "soon" note instead of links.
+      const soon = !links && r.soon ? `<div class="role-soon">${esc(r.soon)}</div>` : '';
+      return links || cta || soon ? `
+          <div class="role-card role-${esc(r.tone || 'orange')}">
+            <div class="role-kicker">${esc(r.kicker || '')}</div>
+            <h2 class="role-title">${esc(r.title || '')}</h2>
+            <p class="role-desc">${esc(r.desc || '')}</p>
+            ${links ? `<div class="role-links">${links}</div>` : soon}
+            ${cta}
+          </div>` : '';
+    }).join('');
+    const help = (home.help || []).map(h => {
+      const t = target(h);
+      return t ? `
+          <a class="home-help-card help-${esc(h.tone || 'amber')}" ${t}>
+            <span class="home-help-mark" aria-hidden="true">${esc(h.mark || '')}</span>
+            <span><strong>${esc(h.title)}</strong><span>${esc(h.text || '')}</span></span>
+          </a>` : '';
+    }).join('');
 
     app.innerHTML = `
       <!-- Hero -->
       <section class="hero">
-        <h1>How can we help you?</h1>
-        <p>${SITE_DATA.siteTagline}</p>
+        <h1>${esc(home.title || 'How can we help you?')}</h1>
+        <p>${esc(home.subtitle || SITE_DATA.siteTagline)}</p>
         <div class="search-container">
           <div class="search-box">
             <span class="search-icon">${icons.search}</span>
-            <input type="text" id="searchInput" placeholder="Search for guides... e.g. 'create product', 'promotion'" autocomplete="off">
+            <input type="text" id="searchInput" placeholder="Search, e.g. void bill, publish menu, promotion" autocomplete="off" aria-label="Search guides">
             <div class="search-results" id="searchResults"></div>
           </div>
         </div>
       </section>
 
+      ${roles || help ? `
+      <!-- Who are you? -->
+      <section class="home-roles">
+        ${roles ? `<div class="role-grid">${roles}</div>` : ''}
+        ${help ? `<div class="home-help">${help}</div>` : ''}
+      </section>` : ''}
+
       <!-- Categories -->
-      <section class="categories-section">
+      <section class="categories-section${roles || help ? ' home-browse' : ''}">
+        ${roles || help ? '<h2 class="section-title">Browse all topics</h2>' : ''}
         ${cardsBar('_home', topSections.length)}
         ${arranging ? cardsArrangeGrid('_home') : `
         <div class="categories-grid">
@@ -619,20 +650,6 @@
           `).join('')}
           ${addCategoryCard('home', 'category-card')}
         </div>`}
-      </section>
-
-      <!-- Popular Articles -->
-      <section class="popular-section">
-        <h2 class="section-title">📌 Popular Guides</h2>
-        <div class="article-list">
-          ${popularArticles.map(({ article, category }) => `
-            <a class="article-item" data-article="${article.id}">
-              <span class="article-item-icon">${icons.doc}</span>
-              <span class="article-item-title">${article.title}</span>
-              <span class="article-tag ${getTagClass(category.id)}">${getCatLabel(category.id)}</span>
-            </a>
-          `).join('')}
-        </div>
       </section>
     `;
 
@@ -1465,7 +1482,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=39';
+        s.src = 'js/editor.js?v=40';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

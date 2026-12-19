@@ -11,6 +11,80 @@ const SITE_DATA = {
   "siteName": "FeedMe Wiki",
   "siteTagline": "Setup guides, tutorials, and troubleshooting for FeedMe Portal & POS",
   "portalUrl": "https://portal.feedme.com",
+  "home": {
+    "title": "Hi! What are you working on?",
+    "subtitle": "Choose who you are below, or search all guides.",
+    "roles": [
+      {
+        "kicker": "At the counter (POS V8)",
+        "title": "I use POS V8",
+        "tone": "purple",
+        "desc": "Cashiers and service staff using FeedMe POS V8.",
+        "links": [],
+        "soon": "POS V8 guides are coming soon."
+      },
+      {
+        "kicker": "At the counter (POS V7)",
+        "title": "I use POS V7",
+        "tone": "blue",
+        "desc": "Cashiers and service staff: daily work on FeedMe POS V7.",
+        "links": [
+          {
+            "label": "Open & Close the Counter",
+            "article": "pos-v7-counter"
+          },
+          {
+            "label": "Take an Order & Payment",
+            "article": "pos-v7-order-payment"
+          },
+          {
+            "label": "Void an Item or a Whole Bill",
+            "article": "pos-v7-void"
+          },
+          {
+            "label": "Refund, Reprint & Resend",
+            "article": "pos-v7-transaction"
+          }
+        ],
+        "cta": {
+          "label": "All POS V7 guides",
+          "category": "pos"
+        }
+      },
+      {
+        "kicker": "Owner or manager",
+        "title": "I run the shop",
+        "tone": "orange",
+        "desc": "Menu, promotions, staff and reports in FeedMe Portal.",
+        "links": [
+          {
+            "label": "Create a Product & Publish",
+            "article": "product-setup-guide"
+          },
+          {
+            "label": "Promotions & Vouchers",
+            "category": "connect-setup"
+          },
+          {
+            "label": "Check Sales Reports",
+            "article": "report-check"
+          },
+          {
+            "label": "Staff PIN & POS Role",
+            "article": "employee-pin-setup"
+          }
+        ],
+        "cta": {
+          "label": "All Portal guides",
+          "category": "portal"
+        }
+      }
+    ],
+    "help": [
+      { "mark": "!", "tone": "amber", "title": "Something not working?", "text": "Printer not printing and other fixes", "category": "troubleshooting" },
+      { "mark": "?", "tone": "dark", "title": "Need more help?", "text": "Contact Support", "href": "mailto:support@feedme.com" }
+    ]
+  },
   "categories": [
     {
       "id": "menu-setup",
