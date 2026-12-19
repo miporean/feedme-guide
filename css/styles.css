@@ -143,8 +143,8 @@ img {
 
 /* ===== HERO ===== */
 .hero {
-  background: var(--primary-bg);
-  padding: 64px 40px 112px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 40%, #FFB088 100%);
+  padding: 72px 40px 112px;
   text-align: center;
   position: relative;
   /* Clip the glow below at the sides (it made the page wider than the
@@ -163,7 +163,6 @@ img {
   height: 200%;
   background: radial-gradient(ellipse, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
   pointer-events: none;
-  display: none; /* light orange hero: no glow */
 }
 
 @supports not (overflow-x: clip) {
@@ -182,13 +181,12 @@ img {
   height: 120px;
   background: linear-gradient(180deg, transparent, rgba(255, 107, 53, 0.1));
   pointer-events: none;
-  display: none;
 }
 
 .hero h1 {
   font-size: 44px;
   font-weight: 800;
-  color: var(--text);
+  color: #fff;
   margin-bottom: 12px;
   position: relative;
   z-index: 1;
@@ -197,7 +195,7 @@ img {
 
 .hero p {
   font-size: 18px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 32px;
   position: relative;
   z-index: 1;
