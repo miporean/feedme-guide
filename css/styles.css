@@ -488,7 +488,105 @@ img {
   gap: 6px;
 }
 
-/* ===== HOME: "Browse all topics" — one compact card per topic ===== */
+/* ===== HOME: "Browse by topic" buttons under the search box ===== */
+.hero-topics {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 22px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-topics-label {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.hero-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(160, 50, 0, 0.12);
+  transition: transform var(--transition), color var(--transition), background var(--transition);
+}
+
+.hero-topic:hover {
+  background: #fff;
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.hero-topic-icon {
+  display: inline-flex;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.hero-topic-icon img,
+.hero-topic-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Phones: one row that scrolls sideways, so the orange area stays short */
+@media (max-width: 640px) {
+  .hero-topics {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 18px -20px 0;
+    padding: 2px 20px 6px;
+    scrollbar-width: none;
+  }
+
+  .hero-topics::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-topics-label {
+    display: none;
+  }
+}
+
+/* ===== HOME: "Most popular" ===== */
+.popular-section.home-popular {
+  margin-top: 56px;
+}
+
+.home-popular .article-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-popular .article-item {
+  background: var(--bg);
+}
+
+@media (max-width: 768px) {
+  .home-popular .article-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wk-staff-note {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ===== HOME: topic cards (staff) — one compact card per topic ===== */
 .topics-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

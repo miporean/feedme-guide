@@ -80,6 +80,17 @@ const SITE_DATA = {
         }
       }
     ],
+    "popularTitle": "Most popular",
+    "popular": [
+      "printer-troubleshooting",
+      "edit-product-guide",
+      "promotion-bill-discount",
+      "pos-v7-discount",
+      "print-route-setup",
+      "pos-bind-device",
+      "delivery-manual-order",
+      "receipt-check"
+    ],
     "help": [
       { "mark": "!", "tone": "amber", "title": "Something not working?", "text": "Printer not printing and other fixes", "category": "troubleshooting" },
       { "mark": "?", "tone": "dark", "title": "Need more help?", "text": "WhatsApp MIPOS: 010-831 7630", "href": "https://wa.me/60108317630?text=Hi%20MIPOS%2C%20I%20need%20help%20with%20FeedMe%20(from%20FeedMe%20Wiki)." }

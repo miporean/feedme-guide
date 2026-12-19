@@ -619,6 +619,21 @@
           </a>` : '';
     }).join('');
 
+    // Topic buttons under the search box: every topic, same order as the topic cards.
+    const chips = topics.map(t => `
+          <a class="hero-topic" href="/?category=${encodeURIComponent(t.id)}" data-category="${t.id}"><span class="hero-topic-icon" aria-hidden="true">${t.icon}</span>${t.name}</a>`).join('');
+
+    // "Most popular": the guides listed in SITE_DATA.home.popular (ids; a deleted or hidden page is left out).
+    const popular = (home.popular || []).map(id => findArticle(id)).filter(Boolean).map(({ article, category }) => `
+          <a class="article-item" href="/?article=${encodeURIComponent(article.id)}" data-article="${esc(article.id)}">
+            <span class="article-item-icon">${icons.doc}</span>
+            <span class="article-item-title">${article.title}</span>
+            <span class="article-tag" style="background: ${category.bgColor}; color: ${category.color};">${getCatLabel(category.id)}</span>
+          </a>`).join('');
+
+    // The topic card grid: for staff, or for everyone when the Home page has no role cards / help row.
+    const topicCards = admin || !(roles || help);
+
     app.innerHTML = `
       <!-- Hero -->
       <section class="hero">
@@ -631,6 +646,11 @@
             <div class="search-results" id="searchResults"></div>
           </div>
         </div>
+        ${chips ? `
+        <nav class="hero-topics" aria-label="Browse by topic">
+          <span class="hero-topics-label">Browse by topic:</span>
+          ${chips}
+        </nav>` : ''}
       </section>
 
       ${roles || help ? `
@@ -640,9 +660,18 @@
         ${help ? `<div class="home-help">${help}</div>` : ''}
       </section>` : ''}
 
-      <!-- Categories -->
+      ${popular ? `
+      <!-- Most popular -->
+      <section class="popular-section home-popular">
+        <h2 class="section-title">${esc(home.popularTitle || 'Most popular')}</h2>
+        <div class="article-list">${popular}</div>
+      </section>` : ''}
+
+      ${topicCards ? `
+      <!-- Topic cards: customers see these only when the Home page has no role cards / help row;
+           staff always get them here to edit, delete, arrange or add a category. -->
       <section class="categories-section${roles || help ? ' home-browse' : ''}">
-        ${roles || help ? '<h2 class="section-title">Browse all topics</h2>' : ''}
+        ${roles || help ? '<h2 class="section-title">Topic cards <small class="wk-staff-note">only MIPOS staff see this · customers see the topics at the top</small></h2>' : ''}
         ${cardsBar('_home', topSections.length)}
         ${arranging ? cardsArrangeGrid('_home') : `
         <div class="topics-grid">
@@ -662,7 +691,7 @@
           `).join('')}
           ${addCategoryCard('home', 'category-card topic-card')}
         </div>`}
-      </section>
+      </section>` : ''}
     `;
 
     setupSearch();
@@ -1494,7 +1523,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=43';
+        s.src = 'js/editor.js?v=44';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
