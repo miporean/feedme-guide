@@ -1164,6 +1164,152 @@ const SITE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "id": "print-route-setup",
+          "title": "Print Route: Print Each Item at the Right Printer (Department)",
+          "description": "Create print routes (departments) such as Kitchen and Bar in FeedMe Portal, link products to them, then choose which departments each POS printer prints.",
+          "tags": [
+            "print route",
+            "department",
+            "printer",
+            "kitchen printer",
+            "bar printer",
+            "order slip",
+            "kitchen chit",
+            "routing",
+            "linked routes",
+            "customize department",
+            "print order",
+            "pos v7"
+          ],
+          "icon": "🖨️",
+          "intro": "**What it is:** a **print route** (the POS calls it a **department**) decides which printer prints each item. For example, food prints in the **Kitchen** and drinks print at the **Bar**.\n\n**How it works:**\n1. In **FeedMe Portal**, create the routes and link the products to each route.\n2. **Publish** the menu so the POS gets the change.\n3. On the **POS**, set each printer to print only its department.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Create a Print Route",
+              "subtitle": "FeedMe Portal → Menu → Print route",
+              "icon": "➕",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Print route",
+                      "text": "In FeedMe Portal open **Menu**, then **Print route** on the left. You see your routes and how many products each one has. Click **Add route**.",
+                      "images": [
+                        "img/portal-ops/pr-01-print-route.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name the route",
+                      "text": "Type the **Route name**, e.g. *Drinks*, *Bar* or *Kitchen*. Then click **Link product**.",
+                      "images": [
+                        "img/portal-ops/pr-02-add-route.webp"
+                      ]
+                    },
+                    {
+                      "title": "Link the products",
+                      "text": "1. Search or open a category.\n2. Tick every product that should print on this route.\n3. Click **Confirm**, then **Add**.",
+                      "images": [
+                        "img/portal-ops/pr-03-link-product.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Change a Route",
+              "subtitle": "Add or remove products",
+              "icon": "✏️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Edit the route",
+                      "text": "Click a route in the list. Click **Link product** to add or remove products (or the bin icon next to a product), then click **Update**.",
+                      "images": [
+                        "img/portal-ops/pr-04-route-edit.webp"
+                      ]
+                    },
+                    {
+                      "title": "Or from the product",
+                      "text": "You can also set it on each product: in **Menu → Products**, edit the product and tick its **Linked routes** under *Printing and kitchen*.",
+                      "images": [
+                        "img/product-guide/pe-05-printing.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Publish the Menu",
+              "subtitle": "So the POS gets the routes",
+              "icon": "🚀",
+              "tone": "red",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Go to Menu → Publish and click \"Publish\"",
+                      "text": "Open **Publish** on the left menu. Click **Publish** on the outlet's row, or **Publish all** (top right).",
+                      "images": [
+                        "img/product-guide/pg-18-publish.webp"
+                      ],
+                      "note": "The POS only gets new or changed routes after you **Publish**."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Choose the Departments on Each POS Printer",
+              "subtitle": "POS → Setting → Printer",
+              "icon": "🧾",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Setting on the POS",
+                      "text": "On the POS, tap the **menu** button (bottom left), then **Setting**.",
+                      "images": [
+                        "img/portal-ops/pr-05-pos-setting.webp"
+                      ]
+                    },
+                    {
+                      "title": "Open the Printer settings",
+                      "text": "Tap the group button at the bottom and choose **Printer**.",
+                      "images": [
+                        "img/portal-ops/pr-06-pos-printer-group.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pick the printer",
+                      "text": "Tap the printer you want to set, e.g. *Kitchen*.",
+                      "images": [
+                        "img/portal-ops/pr-07-pos-printer-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Print only its departments",
+                      "text": "1. Under **Config**, tick **Print order**.\n2. Under **Select Item to print**, choose **Customize Department**, tap the **departments** link next to it and tick this printer's departments, e.g. *Kitchen*.\n3. Optional: **Filter Item to print** can print takeaway or dine-in items only.\n4. Tap **Test print** (top right) to check the printer.\n\n> Do this on every printer: the kitchen printer prints *Kitchen*, the bar printer prints *Bar*. With **All**, the printer prints every item.\n\n> Departments not in the list? Check that you published the menu (Step 3).",
+                      "images": [
+                        "img/portal-ops/pr-08-pos-department.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2565,6 +2711,148 @@ const SITE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "id": "receipt-check",
+          "title": "Check a Receipt (Bill) in FeedMe Portal",
+          "description": "Find any past receipt by outlet, date or bill number in Restaurant Operation → Receipt, and see its items, tax, total and payment.",
+          "tags": [
+            "receipt",
+            "bill",
+            "check receipt",
+            "find bill",
+            "invoice no",
+            "bill id",
+            "transaction",
+            "export receipts",
+            "resit"
+          ],
+          "icon": "🧾",
+          "intro": "Use this to look up a past bill, e.g. when a customer asks about a receipt or you check a refund or void.\n\n> To print a receipt again, use the POS: [POS v7: Reprint a Receipt](https://feedme-wiki.mipos.me/?article=pos-v7-reprint).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Find the Receipt",
+              "subtitle": "Apps menu → Restaurant Operation → Receipt",
+              "icon": "🔎",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Receipt",
+                      "text": "In FeedMe Portal click the **apps menu** (top left), choose **Restaurant Operation**, then **Receipt** on the left.\n1. **Outlet:** choose the outlet.\n2. **Date range:** pick a preset (e.g. *Yesterday*, *Last 7 days*) or dates, then click **Apply**.\n3. **Search** by receipt number or bill ID.\n\nEach row shows the receipt number, table, time, status, total and payment type. **Export** downloads the list.",
+                      "images": [
+                        "img/portal-ops/rc-01-receipt-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Open the Receipt",
+              "subtitle": "Items, tax, total and payment",
+              "icon": "📄",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "See the details",
+                      "text": "Click a row. The **Receipt** tab shows the bill: invoice number, date, cashier, table and pax, the items, SST, rounding, total and payment.\n\nThe **Activity**, **Order records** and **Transactions** tabs show the bill's history and payments.",
+                      "images": [
+                        "img/portal-ops/rc-02-receipt-detail.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "delivery-manual-order",
+          "title": "Manual Delivery Orders at the POS (GrabFood, foodpanda, ShopeeFood)",
+          "description": "Without the delivery integration, turn on a local delivery company (e.g. Grab Food) so cashiers can key in delivery orders at the POS with its own menu prices and payment type.",
+          "tags": [
+            "delivery",
+            "manual delivery",
+            "grabfood",
+            "grab food",
+            "foodpanda",
+            "shopeefood",
+            "local delivery company",
+            "delivery order",
+            "order setting",
+            "activate manual integration",
+            "pos v7"
+          ],
+          "icon": "🛵",
+          "intro": "**What it is:** if your shop is **not integrated** with GrabFood, foodpanda or ShopeeFood, cashiers can still key in those orders at the POS under **Delivery**. Turn each company on once in FeedMe Portal.\n\n> For orders that come into the POS automatically from the delivery apps, see [Delivery Integration](https://feedme-wiki.mipos.me/?article=delivery-integration).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Order Setting → Delivery",
+              "subtitle": "Restaurant Operation → Operation Settings",
+              "icon": "⚙️",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Find the delivery company",
+                      "text": "In FeedMe Portal click the **apps menu** (top left) and choose **Restaurant Operation**.\n1. Open **Operation Settings → Order Setting**.\n2. Open the **Delivery** tab and choose your outlet.\n3. Under **Local delivery company**, find the company (use **Search**, e.g. *grab*) and click it.\n\n> **Integrated delivery company** (above it) is for the automatic integration. Leave it as it is.",
+                      "images": [
+                        "img/portal-ops/dm-01-order-setting.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Turn On the Company",
+              "subtitle": "Activate Manual Integration",
+              "icon": "✅",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Set it up and Save",
+                      "text": "1. Turn on **Activate Manual Integration** (\"POS system can add delivery order with this company\").\n2. **Catalog:** the menu and prices for this company, e.g. your delivery catalog with delivery prices (see [Catalog](https://feedme-wiki.mipos.me/?article=catalog-guide)).\n3. **Payment Type:** **Default** records the bill as paid by the company (e.g. *GRAB FOOD*), or choose **Cash**.\n4. **Order Setting:** **Bill Rounding**, **Custom order number** (the cashier types the order number) and **Required remark** (the cashier must type a remark).\n5. Click **Save**.\n\nDo the same for each company you use: Grab Food, foodpanda, ShopeeFood.",
+                      "images": [
+                        "img/portal-ops/dm-02-company.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Take the Order at the POS",
+              "subtitle": "Delivery + → choose the company",
+              "icon": "🛵",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Key in the order",
+                      "text": "On the POS table screen, tap **Delivery +** under *Other bills* and choose the company. Add the dishes, **Send** and take payment the same way as a takeaway order (see [POS v7: Takeaway, Counter & Delivery Orders](https://feedme-wiki.mipos.me/?article=pos-v7-takeaway)).\n\n> The picture is from FeedMe's demo shop, which only lists *In House*. Your shop lists the companies you turned on in Step 2.",
+                      "images": [
+                        "img/portal-ops/dm-03-pos-select.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3489,6 +3777,119 @@ const SITE_DATA = {
               "icon": "🔧",
               "tone": "red",
               "text": "| Problem | What to do |\n|---|---|\n| A new ingredient is missing when you click **Add Item** in a purchase or transfer order | Publish inventory to that outlet (**Step 5**). |\n| Stock does not go down when the item is sold | Check the product's **Inventory** link (**Step 4**), click **Update**, publish the menu, publish inventory (**Step 5**), then restart the POS. |\n| A recipe amount is 1000 times too big (e.g. 750000 g) | Open the recipe, choose the unit first, then type the amount again, and save. |\n| I marked a purchase order completed but the stock did not go up | **Mark completed** only closes the order. Add the stock with a **Stock adjustment**, type *Purchase*. |\n| **Days remaining** shows *No data* | It needs usage history for the item. It is a BETA feature. |\n| **Settings** says *Please contact an administrator* | Ask your account administrator or FeedMe support to change inventory settings. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "section": "portal",
+      "name": "Report",
+      "icon": "📊",
+      "color": "#7C3AED",
+      "bgColor": "#EDE9FE",
+      "description": "Check sales reports for any day, period or outlet, and download or email them.",
+      "articles": [
+        {
+          "id": "report-check",
+          "title": "Check Sales Reports in FeedMe Portal",
+          "description": "Open the Report app to see sales for any day or period and outlet, open ready-made reports like Daily sales, and download or email them.",
+          "tags": [
+            "report",
+            "sales report",
+            "daily sales",
+            "overview",
+            "summary",
+            "close up",
+            "download report",
+            "email report",
+            "top products",
+            "hourly sales",
+            "laporan"
+          ],
+          "icon": "📊",
+          "intro": "Use **Report** in FeedMe Portal to check sales for any day or period, for one outlet or all outlets.\n\n> The POS also prints a report when you close the counter, see [POS v7: Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-close-counter).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Report",
+              "subtitle": "Apps menu → Report",
+              "icon": "📊",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the Report app",
+                      "text": "In FeedMe Portal click the **apps menu** (top left) and choose **Report**.",
+                      "images": [
+                        "img/portal-ops/rp-01-apps-report.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: The Overview",
+              "subtitle": "Outlets, dates and the main numbers",
+              "icon": "📈",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose outlets and dates",
+                      "text": "1. **Outlets:** choose one or more outlets.\n2. **Date range:** pick a preset such as *Today*, *Yesterday*, *Last 7 days* or *Last month*, or pick dates on the calendar, then click **Apply**.\n\nThe cards show **Sales**, **Bill Count**, **Item Count** and **Discount**, with the change from the previous period. Below are **Outlet Sales**, **Top Products** and **Hourly sales**. **Download** saves the overview.",
+                      "images": [
+                        "img/portal-ops/rp-02-overview.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Open a Report",
+              "subtitle": "Ready-made reports",
+              "icon": "📋",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Pick a report",
+                      "text": "Click **Report** on the left. You get ready-made reports such as **Summary**, **Daily sales**, **Close up**, **Hourly sales**, **Receipt**, **Discount**, **Drawer**, **Counter** and **Timesheet**. Search by name, then click the report.",
+                      "images": [
+                        "img/portal-ops/rp-03-report-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Choose Dates, Download or Email",
+              "subtitle": "Inside the report",
+              "icon": "⬇️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Use the report",
+                      "text": "1. Set the **date range** (and outlets) the same way as the Overview.\n2. **Download** saves the report to your computer.\n3. **Send Email** sends it by email.\n\nThe **Grand total** row is the total for the whole period.",
+                      "images": [
+                        "img/portal-ops/rp-04-daily-sales.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
