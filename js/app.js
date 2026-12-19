@@ -578,6 +578,16 @@
     const topSections = homeItems();
     const arranging = admin && arrange && arrange.catId === '_home';
 
+    // "Browse all topics" lists every topic: a Home card that holds several topics (FeedMe Portal) is
+    // opened up into one card per topic, in the Portal page's order; one-topic cards
+    // (POS, Integration, Troubleshooting, categories added on Home) stay as they are.
+    const topics = topSections.flatMap(sec => {
+      const cats = sec.kind !== 'section' ? [] : sec.id === 'portal' ? portalItems() : sectionCats(sec.id);
+      return cats.length > 1
+        ? cats.map(c => ({ kind: 'category', id: c.id, name: c.name, description: c.description, icon: c.icon, color: c.color, bgColor: c.bgColor, count: c.articles.length, group: sec.name }))
+        : [sec];
+    });
+
     // "Who are you?" role cards and the help row (SITE_DATA.home). A link whose page or category is
     // deleted or hidden is left out, so the cards never point at a page customers cannot open.
     const home = SITE_DATA.home || {};
@@ -635,20 +645,22 @@
         ${roles || help ? '<h2 class="section-title">Browse all topics</h2>' : ''}
         ${cardsBar('_home', topSections.length)}
         ${arranging ? cardsArrangeGrid('_home') : `
-        <div class="categories-grid">
-          ${topSections.map((sec, i) => `
-            <a class="category-card animate-in" data-category="${sec.id}" style="animation-delay: ${i * 0.1}s">
-              ${editCardBtn(sec.kind, sec.id)}
-              <div class="card-icon" style="background: ${sec.bgColor}; color: ${sec.color};">${sec.icon}</div>
-              <h3>${sec.name}</h3>
-              <p>${sec.description}</p>
-              <div class="article-count">
-                ${icons.doc}
-                <span>${sec.count}</span> ${sec.count === 1 ? 'article' : 'articles'}
-              </div>
+        <div class="topics-grid">
+          ${topics.map((t, i) => `
+            <a class="category-card topic-card animate-in" href="/?category=${encodeURIComponent(t.id)}" data-category="${t.id}" style="animation-delay: ${Math.min(i, 10) * 0.04}s">
+              ${editCardBtn(t.kind, t.id)}
+              <span class="topic-icon" style="background: ${t.bgColor}; color: ${t.color};">${t.icon}</span>
+              <span class="topic-body">
+                <h3>${t.name}</h3>
+                <p>${t.description}</p>
+                <span class="article-count">
+                  ${icons.doc}
+                  <span>${t.count}</span> ${t.count === 1 ? 'article' : 'articles'}${t.group ? `<em class="topic-group">· ${t.group}</em>` : ''}
+                </span>
+              </span>
             </a>
           `).join('')}
-          ${addCategoryCard('home', 'category-card')}
+          ${addCategoryCard('home', 'category-card topic-card')}
         </div>`}
       </section>
     `;
@@ -1482,7 +1494,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=42';
+        s.src = 'js/editor.js?v=43';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
