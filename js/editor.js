@@ -149,7 +149,7 @@
     const link = document.createElement('link');
     link.id = 'wkeCss';
     link.rel = 'stylesheet';
-    link.href = 'css/editor.css?v=44';
+    link.href = 'css/editor.css?v=45';
     document.head.appendChild(link);
   }
 

@@ -45,7 +45,15 @@
     'pos-v7-void-item': 'pos-v7-void',
     'pos-v7-void-bill': 'pos-v7-void',
     'pos-v7-refund': 'pos-v7-transaction',
-    'pos-v7-reprint': 'pos-v7-transaction'
+    'pos-v7-reprint': 'pos-v7-transaction',
+    // old Connect loyalty placeholders (deleted by staff 19 Dec 2026), redone with screenshots
+    'membership-tiers': 'loyalty-tier-experience',
+    'create-title': 'loyalty-title',
+    'point-program': 'loyalty-point-program',
+    'cashback-program': 'loyalty-cashback',
+    'spin-win-game': 'loyalty-spin-win',
+    'mission-program': 'loyalty-mission',
+    'points-redeem-reward': 'loyalty-points-redeem'
   };
 
   // ===== HELPERS =====
@@ -1523,7 +1531,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=44';
+        s.src = 'js/editor.js?v=45';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

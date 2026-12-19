@@ -2236,184 +2236,541 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "membership-tiers",
-          "title": "Create Membership Tiers and Experience",
-          "description": "Set up membership levels with tiered benefits and rewards for loyal customers.",
+          "id": "loyalty-tier-experience",
+          "title": "Membership Tiers & Experience: Level Up Your Members",
+          "description": "Set up member tiers (e.g. Silver, Gold, Platinum), how members earn experience to move up (e.g. 1 experience for every RM2), and the rewards each tier gets.",
           "tags": [
             "connect",
-            "membership",
-            "tiers",
+            "tier",
+            "membership tier",
+            "member level",
+            "level up",
+            "experience",
+            "exp",
+            "xp",
+            "silver",
+            "gold",
+            "platinum",
+            "benefit",
+            "tier rules",
             "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Membership_Tiers_and_Experience__DdW_kmhzR4e86bm3csIGyA",
+          "icon": "👑",
+          "intro": "**What it is:** members move up **tiers** (e.g. Silver → Gold → Platinum) as they collect **experience** (EXP). You decide:\n- the experience each tier needs, e.g. Tier 1 = 0 to 99, Tier 2 = 100 and above,\n- how members earn experience, e.g. **1 experience for every RM2** spent,\n- the rewards (**benefits**) each tier gets, e.g. a voucher when a member moves up to Gold.\n\nMembers move up by themselves when they reach the experience for the next tier.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Membership tiers create a loyalty hierarchy for your customers with escalating benefits."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Add the Tiers",
+              "subtitle": "Connect → Program → Tier",
+              "icon": "👑",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Membership",
-                      "text": "Navigate to **Connect → Membership**."
+                      "title": "The Tier page",
+                      "text": "In FeedMe Portal open **Connect → Program → Tier**. Each tier shows its name, how many members it has, its experience range, and its benefits.",
+                      "images": [
+                        "img/portal-ops/ly-tr-01-tiers.webp"
+                      ]
                     },
                     {
-                      "title": "Create Tiers",
-                      "text": "Define tier names (e.g., Silver, Gold, Platinum), point thresholds, and benefits for each level."
-                    },
-                    {
-                      "title": "Configure Experience",
-                      "text": "Set up the customer experience — how points are earned, what rewards are unlocked at each tier."
+                      "title": "Add a tier",
+                      "text": "1. Click **Add tier**.\n2. **Tier name**, e.g. *Silver* or *Gold*. **Tier image** is optional (the badge members see).\n3. **Min experience** and **Max experience**: the experience range of this tier. For example:\n- Tier 1: Min **0**, Max **99**\n- Tier 2: Min **100**, Max empty (no limit)\n4. Click **Submit**. Click **Add tier** again for each level.",
+                      "note": "A new tier must start above the highest tier you already have. If the number is too low, the form shows the lowest number you can use.",
+                      "images": [
+                        "img/portal-ops/ly-tr-02-create.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Give Each Tier a Benefit",
+              "subtitle": "Add benefit",
+              "icon": "🎁",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Pick the benefit",
+                      "text": "Click **Add benefit** on a tier and pick the type:\n- **Promotion**: a discount for this tier, e.g. 10% off for Gold members.\n- **Voucher**: e.g. a voucher the member gets when they move up to this tier.\n- **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nYou then set it up like a normal campaign. For a voucher, choose the **Trigger** (when the member gets it), then the discount. See [Voucher: Spend & Get, Welcome and Other Vouchers](https://feedme-wiki.mipos.me/?article=voucher-campaign-bill) and [Promotion: Discount on the Whole Bill](https://feedme-wiki.mipos.me/?article=promotion-bill-discount).",
+                      "images": [
+                        "img/portal-ops/ly-tr-03-benefit.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Set How Members Earn Experience",
+              "subtitle": "Connect → Program → Experience",
+              "icon": "⭐",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Create the experience program",
+                      "text": "Open **Connect → Program → Experience** and click **Create experience program**.",
+                      "images": [
+                        "img/portal-ops/ly-ex-01-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pick \"Spend and gain experience\"",
+                      "text": "**Spend and gain experience** gives experience on every bill (the usual choice). Other templates: **Feedback completion experience** and **Welcome experience** (for new members). Click **Start**.",
+                      "images": [
+                        "img/portal-ops/ly-ex-02-types.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name and rules",
+                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn experience. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-ex-03-general.webp",
+                        "img/portal-ops/ly-ex-04-terms.webp"
+                      ]
+                    },
+                    {
+                      "title": "How much experience, then \"Submit\"",
+                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive experience(s) … for every Amount spend (RM) …**, e.g. **1** experience for every **RM2**.\n3. **Expires**: experience expires after the days you enter. Turn it off if experience should not expire.\n4. **Location**: the outlets where members earn experience.\n5. **Send notification** (optional): tell members when they get experience.\n6. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-ex-05-config.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Optional: Tier Rules",
+              "subtitle": "Drop tiers or take away experience over time",
+              "icon": "📏",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Only if you need it",
+                      "text": "The **Tier Rules** tab on the Tier page holds rules that change a member's tier or experience over time, e.g. *every year on 1 Jan, drop one tier*. Each rule has **When**, **Who** and **Then**. **New rule** adds one.\n\nMost shops do not need tier rules: leave this empty.",
+                      "images": [
+                        "img/portal-ops/ly-tr-04-rules.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Things to Know",
+              "subtitle": "Change a member by hand, target a tier",
+              "icon": "💡",
+              "tone": "green",
+              "text": "- **Change one member's tier or experience**: **Loyalty → Member**, open the member, click the **settings** icon, then change **Member Tier** or **Member Experience**. See [Title: Give Members a Title](https://feedme-wiki.mipos.me/?article=loyalty-title) for the screen.\n- **Use tiers in campaigns**: promotions, broadcasts and segments can target a tier, e.g. *Tier is Member Tier 2*. See [Members & Segments](https://feedme-wiki.mipos.me/?article=members-segments)."
             }
           ]
         },
         {
-          "id": "create-title",
-          "title": "Create Title",
-          "description": "Create customer titles and badges for your loyalty program.",
+          "id": "loyalty-title",
+          "title": "Title: Give Members a Title (VIP, Staff)",
+          "description": "Create titles such as VIP or Staff, add rewards for each title, and give a title to a member by hand.",
           "tags": [
             "connect",
             "title",
             "badge",
+            "vip",
+            "staff",
+            "staff discount",
+            "give title",
+            "member",
             "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Title__IRlggo-tTTGk0ZcHT930yA",
+          "icon": "🏷️",
+          "intro": "**What it is:** a **title** is a label you give to chosen members by hand, e.g. **VIP** or **Staff**. Each title can have its own rewards, e.g. staff get credit every month. Members do not earn titles by spending: you give them.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Titles are special badges or labels assigned to customers based on their activity or membership level."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Title",
+              "subtitle": "Connect → Program → Title",
+              "icon": "🏷️",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Titles",
-                      "text": "Go to **Connect → Titles**."
+                      "title": "The Title page",
+                      "text": "In FeedMe Portal open **Connect → Program → Title**. Each title shows its benefits underneath, e.g. *Staff Credit*.",
+                      "images": [
+                        "img/portal-ops/ly-tl-01-list.webp"
+                      ]
                     },
                     {
-                      "title": "Create New Title",
-                      "text": "Click **\"+ Create Title\"**, set the title name, icon, and criteria for earning it."
+                      "title": "Add a title",
+                      "text": "1. Click **Add title**.\n2. **Title name**, e.g. *VIP*.\n3. **Title description** and **Title image** are optional.\n4. **Availability**: tick **Internal only** if members should not see this title (e.g. *Staff*).\n5. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-tl-02-create.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Add a Benefit (Optional)",
+              "subtitle": "Rewards for this title",
+              "icon": "🎁",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add benefit",
+                      "text": "Click **Add benefit** on the title and pick the type: **Promotion**, **Voucher**, **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**. For example, *Staff Credit* gives staff credit on a schedule, or a **Promotion** gives VIP members a discount. The setup is the same as for tiers: see [Membership Tiers & Experience](https://feedme-wiki.mipos.me/?article=loyalty-tier-experience), Step 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Give the Title to a Member",
+              "subtitle": "Loyalty → Member",
+              "icon": "👤",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open the member",
+                      "text": "Open **Connect → Loyalty → Member** and click the member. In **Member Detail**, click the **settings** icon next to the name.",
+                      "images": [
+                        "img/portal-ops/ly-tl-03-member.webp"
+                      ]
+                    },
+                    {
+                      "title": "Give title, then \"Submit\"",
+                      "text": "In **Update member statistics**:\n1. Under **Titles**, click **Give title** and choose the title.\n2. Click **Submit**.\n\nYou can also change the member's **Member Tier**, **Member Experience** or **Card number** here.",
+                      "images": [
+                        "img/portal-ops/ly-tl-04-give.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Things to Know",
+              "subtitle": "Use titles in campaigns",
+              "icon": "💡",
+              "tone": "green",
+              "text": "- Promotions, broadcasts and segments can target a title, e.g. send a message only to *VIP* members. See [Members & Segments](https://feedme-wiki.mipos.me/?article=members-segments) and [Broadcast](https://feedme-wiki.mipos.me/?article=broadcast-campaign).\n- A title stays until you take it off in **Update member statistics**."
             }
           ]
         },
         {
-          "id": "point-program",
-          "title": "Create Point Program",
-          "description": "Set up a points-based loyalty program for customer retention.",
+          "id": "loyalty-point-program",
+          "title": "Point Program (Premium): Members Earn Points",
+          "description": "Members earn points when they spend (e.g. 1 point for every RM1) and use them for rewards in your Store.",
           "tags": [
             "connect",
+            "point",
             "points",
-            "loyalty",
-            "rewards"
+            "point program",
+            "earn points",
+            "reward points",
+            "premium",
+            "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Point_Campaign__hlvcCc0fTDaNjU1szlXBJQ",
+          "icon": "🪙",
+          "intro": "**What it is:** members earn **points** when they spend, e.g. **1 point for every RM1**. They use the points to get rewards from your **Store**, e.g. 100 points for a free drink: see [Points Redeem Reward](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem). *Premium feature.*",
           "sections": [
             {
-              "title": "Overview",
-              "text": "A point program rewards customers with points for every purchase, which can be redeemed for discounts or free items."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Point Program",
+              "subtitle": "Connect → Program → Point",
+              "icon": "🪙",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Point Program",
-                      "text": "Navigate to **Connect → Point Program**."
+                      "title": "Open Point",
+                      "text": "In FeedMe Portal open **Connect → Program → Point** and click **Create point program**.",
+                      "images": [
+                        "img/portal-ops/ly-pt-01-empty.webp"
+                      ]
                     },
                     {
-                      "title": "Configure Earning Rules",
-                      "text": "Set how many points customers earn per RM spent (e.g., RM1 = 1 point)."
-                    },
-                    {
-                      "title": "Set Redemption Options",
-                      "text": "Define what rewards can be redeemed with points and the point values required."
+                      "title": "Pick \"Spend and earn points\"",
+                      "text": "**Spend and earn points** gives points on every purchase (the usual choice). Other templates: **Feedback completion points** and **Welcome bonus point** (for new members). Click **Start**.",
+                      "images": [
+                        "img/portal-ops/ly-pt-02-types.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Name and Rules",
+              "subtitle": "General information, Terms and conditions",
+              "icon": "📝",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Name, dates, min spend and audience",
+                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn points. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThese two screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: How Many Points",
+              "subtitle": "Configuration, then Submit",
+              "icon": "⚙️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Points per RM, then \"Submit\"",
+                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive point(s) … for every Amount spend (RM) …**, e.g. **1** point for every **RM1**.\n3. **Expires** (optional): points expire after the days you enter.\n4. **Location**: the outlets where members earn points.\n5. **Send notification** (optional): tell members when they get points.\n6. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-pt-03-config.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Next: Let Members Use Their Points",
+              "subtitle": "Store bundles",
+              "icon": "💡",
+              "tone": "green",
+              "text": "Points are used in the **Store**: make a reward and a bundle that costs points. See [Points Redeem Reward](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem)."
             }
           ]
         },
         {
-          "id": "cashback-program",
-          "title": "Create Cashback Program",
-          "description": "Offer cashback rewards to encourage repeat purchases.",
+          "id": "loyalty-cashback",
+          "title": "Cashback Program: Give Credit Back on Every Bill",
+          "description": "Members get credit back after they pay (e.g. 1 credit for every RM10) and use it to pay their next bill.",
           "tags": [
             "connect",
             "cashback",
-            "rewards"
+            "credit",
+            "credit program",
+            "store credit",
+            "wallet",
+            "rebate",
+            "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Cashback_Program__m9X_b_eXTSCqWC_JVS5ekg",
+          "icon": "💰",
+          "intro": "**What it is:** members get **credit** back after they pay, e.g. **1 credit for every RM10** spent (1 credit = RM1). Credit is like money in the member's wallet: they use it to pay their next bill, and can pay part of a bill with credit.",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Cashback programs return a percentage of the purchase amount as store credit."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Cashback Program",
+              "subtitle": "Connect → Program → Credit",
+              "icon": "💰",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Cashback",
-                      "text": "Go to **Connect → Cashback**."
+                      "title": "Open Credit",
+                      "text": "In FeedMe Portal open **Connect → Program → Credit** and click **Create credit program**.",
+                      "images": [
+                        "img/portal-ops/ly-cb-01-list.webp"
+                      ]
                     },
                     {
-                      "title": "Create Cashback Program",
-                      "text": "Set the cashback percentage, minimum spend requirement, and expiry period for the cashback credit."
+                      "title": "Pick \"Cashback\"",
+                      "text": "Choose **Cashback** and click **Start**. Other credit templates: **Free credit every month**, **Feedback completion credit** and **New member free credit**.",
+                      "images": [
+                        "img/portal-ops/ly-cb-02-types.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Name and Rules",
+              "subtitle": "General information, Terms and conditions",
+              "icon": "📝",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Name the program",
+                      "text": "Type the **Campaign name**, e.g. *Cashback 10%*. Description and dates are optional. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-cb-03-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "Min spend and audience",
+                      "text": "1. **Time limitation**: **All time** or **Custom date/time**.\n2. **Spending criteria → Min Spend**: the lowest bill that gets cashback, e.g. **RM20**.\n3. **Target audience**: **All audience**, a **Member segment**, or a **Custom audience**.\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-cb-04-terms.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: How Much Cashback",
+              "subtitle": "Configuration, then Submit",
+              "icon": "⚙️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Credit per RM, then \"Submit\"",
+                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive credit(s) … for every Amount spend (RM) …**, e.g. **1** credit for every **RM10** (10% cashback).\n3. **Expire After (days)**: the credit expires after these days, e.g. **30**.\n4. **Location**: the outlets where members earn cashback.\n5. **Send notification** (optional): tell members when they get credit.\n6. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-cb-05-config.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Things to Know",
+              "subtitle": "See members' credit",
+              "icon": "💡",
+              "tone": "green",
+              "text": "- A member's credit balance is in **Loyalty → Member** (open the member).\n- Credit given and used is listed in **Connect → Transaction**: see [Connect Transactions](https://feedme-wiki.mipos.me/?article=connect-transactions).\n- To sell credit (e.g. pay RM20, get 20 credits), use the Store: see [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
             }
           ]
         },
         {
-          "id": "spin-win-game",
-          "title": "Create a Spin and Win Game Program",
-          "description": "Create an interactive spin-the-wheel game for customer engagement.",
+          "id": "loyalty-spin-win",
+          "title": "Spin & Win Game (Premium)",
+          "description": "Members earn tokens when they spend (e.g. 1 token for every RM50) and spin the Fortune Wheel for a reward from your reward pool.",
           "tags": [
             "connect",
             "game",
             "spin",
-            "engagement"
+            "spin and win",
+            "spin & win",
+            "fortune wheel",
+            "lucky draw",
+            "token",
+            "premium",
+            "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_a_Spin_and_Win_Game_Program__nVX091WFS8GWVSZ8F8ixGw",
+          "icon": "🎡",
+          "intro": "**What it is:** members get **tokens** when they spend, e.g. **1 token for every RM50**. Each token is one spin of the **Fortune Wheel** in the member app, and the wheel gives a reward from your **reward pool**. *Premium feature.*",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Spin and Win games are gamified promotions that let customers spin a wheel for prizes."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Game",
+              "subtitle": "Connect → Program → Game",
+              "icon": "🎡",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Games",
-                      "text": "Navigate to **Connect → Games → Spin and Win**."
+                      "title": "Open Game",
+                      "text": "In FeedMe Portal open **Connect → Program → Game** and click **Create game program**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-01-list.webp"
+                      ]
                     },
                     {
-                      "title": "Configure the Wheel",
-                      "text": "Add prize segments, set win probabilities, and customize the wheel appearance."
+                      "title": "Pick \"Spend, Spin & Win\"",
+                      "text": "Choose **Spend, Spin & Win** and click **Start**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-02-types.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Name and Rules",
+              "subtitle": "General information, Terms and conditions",
+              "icon": "📝",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Name, dates, min spend and audience",
+                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn tokens. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThese screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Tokens and the Wheel",
+              "subtitle": "Configuration, Game configuration",
+              "icon": "⚙️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tokens per RM",
+                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive token(s) … for every Amount spend (RM) …**, e.g. **1** token for every **RM50**.\n3. **Expires** (optional): tokens expire after the days you enter.\n4. **Location**: the outlets where members earn tokens.\n5. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-03-config.webp"
+                      ]
                     },
                     {
-                      "title": "Set Participation Rules",
-                      "text": "Define how customers can earn spins (e.g., per purchase, membership action)."
+                      "title": "Game type",
+                      "text": "Choose **Fortune Wheel** and click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-04-type.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: The Reward Pool",
+              "subtitle": "What the wheel can give",
+              "icon": "🎁",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add the rewards, then \"Submit\"",
+                      "text": "1. Click **Add Reward**.\n2. **Reward Type**: what this slot gives, e.g. a voucher. **No Reward** makes a \"try again\" slot.\n3. **Weight**: the chance of this slot. A bigger weight wins more often, e.g. weights **1** and **3** = 25% and 75%. The pool shows each chance as a %.\n4. Click **Confirm**. Add every slot of the wheel.\n5. Click **Submit**."
                     }
                   ]
                 }
@@ -2422,33 +2779,108 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "mission-program",
-          "title": "Create Mission Program",
-          "description": "Set up mission-based challenges for customers to complete and earn rewards.",
+          "id": "loyalty-mission",
+          "title": "Mission: Stamp Card Program",
+          "description": "A digital stamp card: members get a stamp when they spend and rewards at the stamps you choose, e.g. a free drink when the card is full.",
           "tags": [
             "connect",
             "mission",
-            "challenge",
-            "engagement"
+            "stamp",
+            "stamp card",
+            "loyalty card",
+            "collect stamps",
+            "progress",
+            "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Mission_Program__4twUqx_bS9-iRa8M_7KZ5w",
+          "icon": "🎯",
+          "intro": "**What it is:** a digital **stamp card**. Members get a stamp when they spend, and rewards at the stamps you choose. For example, a *Coffee stamp card* with 10 stamps:\n- 4 stamps → 10% voucher\n- 8 stamps → 50% voucher\n- 10 stamps (full card) → 1 free drink",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Mission programs challenge customers to complete specific actions in exchange for rewards."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Mission",
+              "subtitle": "Connect → Program → Mission",
+              "icon": "🎯",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Navigate to Missions",
-                      "text": "Go to **Connect → Missions**."
+                      "title": "Open Mission",
+                      "text": "In FeedMe Portal open **Connect → Program → Mission** and click **Create mission program**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-01-list.webp"
+                      ]
                     },
                     {
-                      "title": "Create Mission",
-                      "text": "Define the mission name, required actions (e.g., \"Order 5 times\"), and the reward for completion."
+                      "title": "Pick \"Spend and stamp\"",
+                      "text": "Choose **Spend and stamp** and click **Start**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-02-types.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Name, Rules and Outlets",
+              "subtitle": "General information, Terms and conditions, Configuration",
+              "icon": "📝",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "The first three screens",
+                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn a stamp. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThen on **Configuration**, choose the **Location** (outlets) and click **Next**.\n\nThe first two screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: The Stamp Card",
+              "subtitle": "Mission configuration",
+              "icon": "🎫",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Stamps and how to earn them",
+                      "text": "1. **Mission Type**: **Stamp** (collect stamps). **Progress** rewards members when their total spending reaches a goal.\n2. **Maximum to collect**: the stamps on a full card, e.g. **10**.\n3. **Earning type**: **Based on spending**, then **Receive stamp(s) … for every Amount spend (RM) …**, e.g. **1** stamp for every **RM10**.\n4. **Expires** (optional): stamps expire after the days you enter.\n5. **Max per user** (optional): how many times one member can join this mission. Leave empty for unlimited.\n6. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-03-mission.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: Rewards",
+              "subtitle": "Reward setup, then Submit",
+              "icon": "🎁",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add a reward",
+                      "text": "1. Click **Add Reward**.\n2. **Threshold**: the stamp that gives this reward, e.g. **10** for a full card.\n3. **Reward Type**: **Voucher** (e.g. 10% off or a free drink: click **Apply discount** to set it) or **Loyalty** (e.g. credit).\n4. For Loyalty: **Receive reward(s)** (how much) and **Expire After (days)**.\n5. Click **Confirm**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-04-reward.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add more, then \"Submit\"",
+                      "text": "Click **Add Reward** again for each reward, e.g. one at stamp 4 and one at stamp 8. **Mission Preview** shows the card members see. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-05-rewards.webp"
+                      ]
                     }
                   ]
                 }
@@ -2457,37 +2889,100 @@ const SITE_DATA = {
           ]
         },
         {
-          "id": "points-redeem-reward",
-          "title": "Create Points Redeem Reward",
-          "description": "Set up rewards that customers can redeem using their loyalty points.",
+          "id": "loyalty-points-redeem",
+          "title": "Points Redeem Reward: Swap Points for a Reward",
+          "description": "Let members use their points for a reward, e.g. 100 points = a free drink: create the reward, then a Store bundle that costs points.",
           "tags": [
             "connect",
-            "points",
             "redeem",
-            "reward"
+            "redeem points",
+            "points reward",
+            "point redemption",
+            "store",
+            "bundle",
+            "reward",
+            "free drink",
+            "premium",
+            "loyalty"
           ],
-          "scribeEmbed": "https://scribehow.com/embed/Create_Points_Redeem_Reward__4oyDIS7fQGGDSXXtLsqfwQ",
+          "icon": "🎁",
+          "intro": "**What it is:** members use their points to get a reward, e.g. **100 points = a free drink**. You do it in two parts:\n1. Create the **reward** (a voucher).\n2. Put it in a **Store bundle** that costs points.\n\nMembers earn the points from the [Point Program](https://feedme-wiki.mipos.me/?article=loyalty-point-program). *Points in the Store are a Premium feature.*",
           "sections": [
             {
-              "title": "Overview",
-              "text": "Points Redeem Rewards are items or discounts customers can exchange their accumulated points for."
-            },
-            {
-              "title": "Steps",
+              "style": "accordion",
+              "title": "Step 1: Create the Reward",
+              "subtitle": "Connect → Store → Manage reward",
+              "icon": "🎟️",
+              "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "Go to Redeem Rewards",
-                      "text": "Navigate to **Connect → Point Program → Redeem Rewards**."
+                      "title": "Open Manage reward",
+                      "text": "In FeedMe Portal open **Connect → Store** and click **Manage reward**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-01-store.webp"
+                      ]
                     },
                     {
-                      "title": "Create Reward",
-                      "text": "Click **\"+ Create Reward\"**. Set the reward type (item, discount, or voucher), points required, and availability period."
+                      "title": "Create reward → General Reward",
+                      "text": "On **Store rewards**, click **Create reward** and choose **General Reward** (a voucher you can edit later).",
+                      "images": [
+                        "img/portal-ops/ly-rd-02-types.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set up the voucher, then \"Submit\"",
+                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what it gives, e.g. a free item or RM5 off. It works like a voucher: see [Voucher: Spend & Get, Welcome and Other Vouchers](https://feedme-wiki.mipos.me/?article=voucher-campaign-bill).\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-03-voucher.webp"
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Make a Bundle That Costs Points",
+              "subtitle": "Connect → Store → Add bundle",
+              "icon": "🛍️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add bundle",
+                      "text": "Back on **Connect → Store**, click **Add bundle** in a category (e.g. *Voucher*). **Add category** (top right) makes a new one.",
+                      "images": [
+                        "img/portal-ops/ly-rd-04a-addbundle.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name, price and points",
+                      "text": "1. **Bundle name**, e.g. *Free Drink*, and **Store Category**.\n2. **Bundle image** (optional).\n3. **Bundle price**: the price in RM. **Bundle value** is an original price shown crossed out (leave 0 to hide it).\n4. **Point Needed**: the points a member uses for this bundle, e.g. **100**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-04-bundle.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pick the reward, then \"Add\"",
+                      "text": "1. **Credit** (optional): credit the member also gets with this bundle.\n2. **Bundle reward**: tick the reward from Step 1.\n3. **Advanced Setting** (optional): **Internal bundle** hides it in the FeedMe member app, **Hide in POS** hides it in FeedMe POS, **Max purchase per user** and **Max bundle distribution** limit how many can be taken.\n4. Click **Add**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-05-bundle-reward.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Things to Know",
+              "subtitle": "Where members redeem",
+              "icon": "💡",
+              "tone": "green",
+              "text": "- Members see the bundle in your store in the FeedMe member app (unless it is an **Internal bundle**).\n- Store sales and redemptions are in **View Store transactions** on the Store page. See also [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
             }
           ]
         },
