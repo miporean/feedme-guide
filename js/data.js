@@ -1874,7 +1874,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Open \"Voucher\"",
-                      "text": "Open the apps menu at the top left, choose **Connect**, then click **Campaign → Voucher**.\n\n1. **Voucher**: your vouchers.\n2. **Create campaign**: make a new voucher.\n3. **Quota** is the most vouchers that can be given out. **Claimed** is how many have been collected.\n4. The icons: **report**, **👁** (who collected it) and **⋮** (Share, Send, Duplicate, Remove).",
+                      "text": "Open the apps menu at the top left, choose **Connect**, then click **Campaign → Voucher**.\n\n1. **Voucher**: your vouchers.\n2. **Create campaign**: make a new voucher.\n3. **Quota** is the most vouchers that can be given out. **Claimed** is how many have been collected.\n4. The icons: **report**, **👁** (**Collections**: the voucher's codes and who claimed them) and **⋮** (Share, Send, Duplicate, Remove).",
                       "images": [
                         "img/connect-voucher/vo-01-page.webp"
                       ]
@@ -1995,13 +1995,22 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Simple Claim: Share the Link or Send It",
-              "subtitle": "The ⋮ menu on the Voucher page",
+              "title": "Simple Claim: More Codes, Share or Send",
+              "subtitle": "From the Voucher page: 👁 and ⋮",
               "icon": "📣",
               "tone": "blue",
               "phases": [
                 {
                   "steps": [
+                    {
+                      "title": "More than one code for the same voucher",
+                      "text": "After you **Submit**, add the extra codes in the voucher's **Collections**:\n1. On the **Voucher** page, click the **👁** on your Simple claim voucher.\n2. **Collections** lists the codes of this voucher. Click **Create collection**.\n3. **Code type**: choose **Custom code** and type the codes, **one code per row**. (**Bulk codes** makes unique codes for you instead: enter the **Number of code**.)\n4. Click **Save**.",
+                      "images": [
+                        "img/connect-voucher/vc-04-eye.webp",
+                        "img/connect-voucher/vc-05-collections.webp",
+                        "img/connect-voucher/vc-06-custom.webp"
+                      ]
+                    },
                     {
                       "title": "Use \"Share\" or \"Send\"",
                       "text": "On the **Voucher** page, find your **Simple claim voucher** and click **⋮**:\n\n- **Share**: copies the voucher link. Paste it in WhatsApp, Facebook or Instagram. Customers open the link to collect the voucher; they sign in as a member.\n- **Send**: choose members to give the voucher to straight away.\n- **Duplicate** / **Remove**: copy or delete the voucher.",
