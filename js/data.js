@@ -1908,7 +1908,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Voucher code or claim link? Choose \"Simple claim\"",
-                      "text": "Use **Simple claim** when **you** hand out the voucher: a code on a poster, a link on social media, or sending it to chosen members. Example: *Welcome RM5 Code*.\n\nEnter the **Campaign name**, choose **Simple claim**, then click **Next**. Steps 2 and 3 are the same as for other vouchers.",
+                      "text": "Use **Simple claim** when **you** hand out the voucher: a code on a poster, a link on social media, or sending it to chosen members. Example: *Welcome RM5 Code*.\n\nEnter the **Campaign name**, choose **Simple claim**, then click **Next**. Then carry on with **Step 2** and **Step 3** below.",
                       "images": [
                         "img/connect-voucher/vc-01-trigger.webp"
                       ]
@@ -1928,8 +1928,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Set the discount and name the voucher, then click \"Next\"",
-                      "text": "1. Click **+ Apply discount** and set it like a promotion: e.g. **Bill discount**, **Amount**, **5** = RM5 off. You can also turn on **Min spend** for using the voucher. Click **Confirm**.\n2. **Voucher name**: what the member sees, e.g. *RM5 OFF*.\n3. **Voucher description** (optional): e.g. *RM5 off your next bill*.\n4. **Voucher image** (optional).\n5. Click **Next**.",
-                      "note": "The discount types are explained in [Promotion: Bill Discount, Item Discount & Buy 1 Free 1](https://feedme-wiki.mipos.me/?article=promotion-campaign).",
+                      "text": "1. Click **+ Apply discount** and set what the voucher gives:\n- **Campaign type**: **Bill discount** (the whole bill), **Item discount** (chosen items) or **Buy X get Y** (e.g. Buy 1 Free 1).\n- **Discount type**: **Amount** (RM off), **Percent** (% off) or **Fixed price** (the item sells at this price).\n- **Discount amount**: e.g. **Bill discount**, **Amount**, **5** = RM5 off.\n- **Min spend** (optional): the bill needed to use the voucher.\n\nClick **Confirm**.\n2. **Voucher name**: what the member sees, e.g. *RM5 OFF*.\n3. **Voucher description** (optional): e.g. *RM5 off your next bill*.\n4. **Voucher image** (optional).\n5. Click **Next**.",
                       "images": [
                         "img/connect-voucher/vo-04-discount.webp"
                       ]
@@ -1949,7 +1948,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Add the minimum spend to get the voucher",
-                      "text": "**Spending criteria** shows for the **Bill complete** trigger. Click **+ Add condition → Minimum spend**, enter **50**, then click **Save**. Only bills of **RM50 or more** give the voucher.\n\n**Time limitation** and **Target audience** work the same as for promotions. For a **Simple claim** voucher there is no spending rule: set the limits below, e.g. **Max distribute 100** for the first 100 people.",
+                      "text": "**Spending criteria** shows for the **Bill complete** trigger. Click **+ Add condition → Minimum spend**, enter **50**, then click **Save**. Only bills of **RM50 or more** give the voucher.\n\n**Time limitation**: **All time**, or **Custom date/time** (only on some days or hours).\n\n**Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*). For a **Simple claim** voucher there is no spending rule: set the limits below, e.g. **Max distribute 100** for the first 100 people.",
                       "images": [
                         "img/connect-voucher/vo-05-criteria.webp"
                       ]
@@ -2242,7 +2241,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Pick the benefit",
-                      "text": "Click **Add benefit** on a tier and pick the type:\n- **Promotion**: a discount for this tier, e.g. 10% off for Gold members.\n- **Voucher**: e.g. a voucher the member gets when they move up to this tier.\n- **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nYou then set it up like a normal campaign. For a voucher, choose the **Trigger** (when the member gets it), then the discount. See [Voucher](https://feedme-wiki.mipos.me/?article=voucher-campaign) and [Promotion](https://feedme-wiki.mipos.me/?article=promotion-campaign).",
+                      "text": "Click **Add benefit** on a tier and pick the type:\n- **Promotion**: a discount for this tier, e.g. 10% off for Gold members.\n- **Voucher**: e.g. a voucher the member gets when they move up to this tier.\n- **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nThe setup of that reward opens. For a **Voucher**:\n1. Name it and choose the **Trigger**: **Tier upgrade** = the member gets it when they move up to this tier.\n2. Click **Apply discount** and set what it gives, e.g. **Bill discount**, **Amount**, **5** = RM5 off, then **Confirm**.\n3. Set the voucher name, limits and expiry, then click **Submit**.\n\nThe reward then shows in the tier's list, e.g. *Tier 2 Voucher: Receive Voucher when member tier upgraded*.",
                       "images": [
                         "img/portal-ops/ly-tr-03-benefit.webp"
                       ]
@@ -2315,11 +2314,28 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Things to Know",
-              "subtitle": "Change a member by hand, target a tier",
-              "icon": "💡",
+              "title": "Change One Member by Hand",
+              "subtitle": "Loyalty → Member → settings icon",
+              "icon": "👤",
               "tone": "green",
-              "text": "- **Change one member's tier or experience**: **Loyalty → Member**, open the member, click the **settings** icon, then change **Member Tier** or **Member Experience**. See [Title: Give Members a Title](https://feedme-wiki.mipos.me/?article=loyalty-title) for the screen.\n- **Use tiers in campaigns**: promotions, broadcasts and segments can target a tier, e.g. *Tier is Member Tier 2*. See [Members & Segments](https://feedme-wiki.mipos.me/?article=members-segments)."
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Change a member's tier or experience",
+                      "text": "1. Open **Connect → Loyalty → Member** and click the member.\n2. In **Member Detail**, click the **settings** icon next to the name.\n3. In **Update member statistics**, change **Member Tier** or **Member Experience**.\n4. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-tl-03-member.webp",
+                        "img/portal-ops/ly-tl-04-give.webp"
+                      ]
+                    },
+                    {
+                      "title": "Use tiers in campaigns",
+                      "text": "Promotions, vouchers, broadcasts and segments can target a tier: under **Target audience**, choose **Custom audience** (or a **Member segment**) with a rule such as *Tier is Member Tier 2*."
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2379,7 +2395,10 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Add benefit",
-                      "text": "Click **Add benefit** on the title and pick the type: **Promotion**, **Voucher**, **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**. For example, *Staff Credit* gives staff credit on a schedule, or a **Promotion** gives VIP members a discount. The setup is the same as for tiers: see [Membership Tiers & Experience](https://feedme-wiki.mipos.me/?article=loyalty-tier-experience), Step 2."
+                      "text": "Click **Add benefit** on the title and pick the type: **Promotion**, **Voucher**, **Experience**, **Point** (Premium), **Game** (Premium) or **Credit**.\n\nThe setup of that reward opens: fill it in and click **Submit**. The reward then shows under the title. Examples:\n- **Credit**: *Staff Credit*, staff get credit on a schedule.\n- **Promotion**: VIP members get a discount.",
+                      "images": [
+                        "img/portal-ops/ly-tl-05-benefit.webp"
+                      ]
                     }
                   ]
                 }
@@ -2437,7 +2456,7 @@ const SITE_DATA = {
             "loyalty"
           ],
           "icon": "🪙",
-          "intro": "**What it is:** members earn **points** when they spend, e.g. **1 point for every RM1**. They redeem the points for a gift in your **Store**, e.g. 100 points for a free drink: see [Points Redeem](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem). *Premium feature.*",
+          "intro": "**What it is:** members earn **points** when they spend, e.g. **1 point for every RM1**. They redeem the points for a gift in your **Store**, e.g. 100 points for a free drink (set up in **Step 4**). *Premium feature.*",
           "sections": [
             {
               "style": "accordion",
@@ -2476,8 +2495,18 @@ const SITE_DATA = {
                 {
                   "steps": [
                     {
-                      "title": "Name, dates, min spend and audience",
-                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn points. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThese two screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                      "title": "Name the program, then click \"Next\"",
+                      "text": "1. **Campaign name**, e.g. *Earn points*.\n2. **Campaign description** (optional).\n3. **Start date / End date** (optional): leave them empty to run with no end.\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-pt-04-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the rules, then click \"Next\"",
+                      "text": "1. **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n2. **Spending criteria → Min Spend**: the lowest bill that earns points (0 = any bill). **Add condition** adds more rules.\n3. **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-pt-05-terms.webp"
+                      ]
                     }
                   ]
                 }
@@ -2506,10 +2535,65 @@ const SITE_DATA = {
             {
               "style": "accordion",
               "title": "Step 4: Set Up the Redeem Gift in the Store",
-              "subtitle": "Connect → Store",
-              "icon": "💡",
-              "tone": "green",
-              "text": "Members use their points on a **redeem gift** in your **Store**, e.g. 100 points = a free drink. Set it up in **Connect → Store**:\n1. **Manage reward → Create reward → General Reward**: the gift, e.g. *Free Drink*.\n2. **Add bundle**: put the gift in the bundle and set **Point Needed**, e.g. **100**.\n\nStep by step: [Points Redeem: Set Up the Redeem Gift in the Store](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem)."
+              "subtitle": "Connect → Store: what members get for their points",
+              "icon": "🎁",
+              "tone": "amber",
+              "phases": [
+                {
+                  "label": "1",
+                  "title": "Create the gift (Manage reward)",
+                  "steps": [
+                    {
+                      "title": "Open Manage reward",
+                      "text": "In FeedMe Portal open **Connect → Store** and click **Manage reward**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-01-store.webp"
+                      ]
+                    },
+                    {
+                      "title": "Create reward → General Reward",
+                      "text": "On **Store rewards**, click **Create reward** and choose **General Reward** (a voucher you can edit later).",
+                      "images": [
+                        "img/portal-ops/ly-rd-02-types.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set up the voucher, then \"Submit\"",
+                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what the gift gives, then **Confirm**. For example:\n- a free drink: **Item discount**, pick the drink, **Fixed price** **0**,\n- RM5 off: **Bill discount**, **Amount**, **5**.\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-03-voucher.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "2",
+                  "title": "Put the gift in the Store for points (Add bundle)",
+                  "steps": [
+                    {
+                      "title": "Add bundle",
+                      "text": "Back on **Connect → Store**, click **Add bundle** in a category (e.g. *Voucher*). **Add category** (top right) makes a new one.",
+                      "images": [
+                        "img/portal-ops/ly-rd-04a-addbundle.webp"
+                      ]
+                    },
+                    {
+                      "title": "Name, price and points",
+                      "text": "1. **Bundle name**, e.g. *Free Drink*, and **Store Category**.\n2. **Bundle image** (optional).\n3. **Bundle price**: the price in RM. **Bundle value** is an original price shown crossed out (leave 0 to hide it).\n4. **Point Needed**: the points a member uses for this bundle, e.g. **100**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-04-bundle.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pick the reward, then \"Add\"",
+                      "text": "1. **Credit** (optional): credit the member also gets with this bundle.\n2. **Bundle reward**: tick the reward from Step 1.\n3. **Advanced Setting** (optional): **Internal bundle** hides it in the FeedMe member app, **Hide in POS** hides it in FeedMe POS, **Max purchase per user** and **Max bundle distribution** limit how many can be taken.\n4. Click **Add**.",
+                      "images": [
+                        "img/portal-ops/ly-rd-05-bundle-reward.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2670,8 +2754,18 @@ const SITE_DATA = {
                 {
                   "steps": [
                     {
-                      "title": "Name, dates, min spend and audience",
-                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn tokens. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThese screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                      "title": "Name the game, then click \"Next\"",
+                      "text": "1. **Campaign name**, e.g. *Spin & Win*.\n2. **Campaign description** (optional).\n3. **Start date / End date** (optional): leave them empty to run with no end.\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-05-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the rules, then click \"Next\"",
+                      "text": "1. **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n2. **Spending criteria**: click **Add condition** to add a rule, e.g. a minimum bill amount to earn tokens.\n3. **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-gm-06-terms.webp"
+                      ]
                     }
                   ]
                 }
@@ -2777,8 +2871,25 @@ const SITE_DATA = {
                 {
                   "steps": [
                     {
-                      "title": "The first three screens",
-                      "text": "1. **General information**: type the **Campaign name**. **Description**, **Start date** and **End date** are optional: no dates = always on. Click **Next**.\n2. **Terms and conditions**:\n- **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n- **Spending criteria**: the **Min Spend** a bill needs to earn a stamp. **Add condition** adds more rules, e.g. *Bill amount is more than RM20*.\n- **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n\nClick **Next**.\n\nThen on **Configuration**, choose the **Location** (outlets) and click **Next**.\n\nThe first two screens look the same in every program: see the pictures in [Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback), Step 2."
+                      "title": "Name the stamp card, then click \"Next\"",
+                      "text": "1. **Campaign name**, e.g. *Coffee stamp card*.\n2. **Campaign description** (optional).\n3. **Start date / End date** (optional): leave them empty to run with no end.\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-06-general.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the rules, then click \"Next\"",
+                      "text": "1. **Time limitation**: **All time**, or **Custom date/time** to limit when it works.\n2. **Target audience**: **All audience**, a **Member segment**, or a **Custom audience** (e.g. only *Member Tier 2*).\n3. **Spending criteria**: click **Add condition** to add a rule, e.g. a minimum bill amount to earn a stamp.\n4. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-07-terms.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose the outlets, then click \"Next\"",
+                      "text": "**Location**: the outlets where members collect stamps. **All locations** also includes outlets you add later. Click **Next**.",
+                      "images": [
+                        "img/portal-ops/ly-ms-08-location.webp"
+                      ]
                     }
                   ]
                 }
@@ -2878,7 +2989,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Set up the voucher, then \"Submit\"",
-                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what it gives, e.g. a free item or RM5 off. It works like a voucher: see [Voucher](https://feedme-wiki.mipos.me/?article=voucher-campaign).\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
+                      "text": "1. **Voucher name**, e.g. *Free Drink*. Description and image are optional.\n2. **Discount**: click **Apply discount** and set what the gift gives, then **Confirm**. For example:\n- a free drink: **Item discount**, pick the drink, **Fixed price** **0**,\n- RM5 off: **Bill discount**, **Amount**, **5**.\n3. **Usage configuration**: **Usage count** (how many times it can be used). **Enable transfer** lets members give it to someone else.\n4. **Validity option**: how long the voucher stays valid.\n5. Click **Submit**.",
                       "images": [
                         "img/portal-ops/ly-rd-03-voucher.webp"
                       ]
