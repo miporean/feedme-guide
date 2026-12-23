@@ -561,6 +561,23 @@ img {
   }
 }
 
+/* ===== POS page: one group per POS version ===== */
+.pos-group-title {
+  margin: 40px 0 16px;
+}
+
+.pos-group-title:first-child {
+  margin-top: 0;
+}
+
+.pos-group-title a {
+  color: inherit;
+}
+
+.pos-group-title a:hover {
+  color: var(--primary);
+}
+
 /* ===== HOME: "Most popular" ===== */
 .popular-section.home-popular {
   margin-top: 56px;

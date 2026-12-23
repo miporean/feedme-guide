@@ -81,6 +81,7 @@
       'restaurant-operation': 'tag-operations',
       'hrm': 'tag-hrm',
       'pos-setup': 'tag-connect',
+      'pos-v8': 'tag-hrm',
       'integration-setup': 'tag-integration',
       'troubleshooting': 'tag-troubleshooting'
     };
@@ -91,7 +92,7 @@
   const PORTAL_CATS = ['menu-setup', 'connect-setup', 'restaurant-operation', 'hrm'];
 
   const INTEGRATION_CATS = ['integration-setup'];
-  const POS_CATS = ['pos-setup'];
+  const POS_CATS = ['pos-setup', 'pos-v8'];
 
   // Portal category = its section is "portal" (built-in or added by staff).
   function isPortalCategory(catId) {
@@ -103,8 +104,10 @@
     return INTEGRATION_CATS.includes(catId);
   }
 
+  // POS category = its section is "pos" (POS V8, POS V7, or one added by staff).
   function isPosCategory(catId) {
-    return POS_CATS.includes(catId);
+    const cat = findCategory(catId);
+    return cat ? cat.section === 'pos' : POS_CATS.includes(catId);
   }
 
   // ===== CARDS (Home sections + categories), editable by staff =====
@@ -132,7 +135,7 @@
   function homeItems() {
     const counts = {
       portal: sectionCats('portal').reduce((n, c) => n + c.articles.length, 0),
-      pos: (findCategory('pos-setup') || { articles: [] }).articles.length,
+      pos: sectionCats('pos').reduce((n, c) => n + c.articles.length, 0),
       integration: sectionCats('integration').reduce((n, c) => n + c.articles.length, 0),
       troubleshooting: (findCategory('troubleshooting') || { articles: [] }).articles.length
     };
@@ -211,8 +214,8 @@
   // Categories inside each top-level section (home cards and top menu).
   function sectionCats(sectionId) {
     if (deletedSecs.has(sectionId)) return [];
-    if (sectionId === 'pos' || sectionId === 'troubleshooting') {
-      const cat = findCategory(sectionId === 'pos' ? 'pos-setup' : 'troubleshooting');
+    if (sectionId === 'troubleshooting') {
+      const cat = findCategory('troubleshooting');
       return cat ? [cat] : [];
     }
     return SITE_DATA.categories.filter(c => c.section === sectionId);
@@ -237,7 +240,8 @@
       'connect-setup': 'Connect',
       'restaurant-operation': 'Operations',
       'hrm': 'HRM',
-      'pos-setup': 'POS',
+      'pos-setup': 'POS V7',
+      'pos-v8': 'POS V8',
       'integration-setup': 'Integration',
       'troubleshooting': 'Troubleshooting'
     };
@@ -805,7 +809,8 @@
   // ===== RENDER POS LANDING PAGE =====
   function renderPOS() {
     updateNav('pos');
-    const posCat = findCategory('pos-setup');
+    const posCats = sectionCats('pos');
+    const posCat = findCategory('pos-setup') || posCats[0];
     const sec = sectionInfo('pos');
 
     app.innerHTML = `
@@ -822,16 +827,17 @@
             <p class="subtitle">${sec.heroDesc}</p>
           </div>
         </div>
-        ${posCat ? arrangeBar(posCat.id) : ''}
       </section>
 
       <section class="category-articles">
-        ${posCat && posCat.articles.length ? '' : `<div class="empty-state" style="text-align: center; padding: 60px 20px;">
+        ${posCats.some(c => c.articles.length) ? '' : `<div class="empty-state" style="text-align: center; padding: 60px 20px;">
           <div style="font-size: 48px; margin-bottom: 16px;">🚧</div>
           <h3 style="color: var(--text); margin-bottom: 8px;">Coming Soon</h3>
           <p style="color: var(--text-muted);">POS guides are being prepared. Check back soon!</p>
         </div>`}
-        ${posCat ? articleGrid(posCat) : ''}
+        ${posCats.map(c => `${posCats.length > 1 ? `<h2 class="section-title pos-group-title"><a href="/?category=${encodeURIComponent(c.id)}" data-category="${c.id}">${c.icon} ${c.name}</a></h2>` : ''}
+        ${arrangeBar(c.id)}
+        ${articleGrid(c)}`).join('')}
       </section>
     `;
 
@@ -1536,7 +1542,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=48';
+        s.src = 'js/editor.js?v=49';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

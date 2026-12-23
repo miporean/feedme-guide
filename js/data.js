@@ -19,9 +19,29 @@ const SITE_DATA = {
         "kicker": "At the counter (POS V8)",
         "title": "I use POS V8",
         "tone": "purple",
-        "desc": "Cashiers and service staff using FeedMe POS V8.",
-        "links": [],
-        "soon": "POS V8 guides are coming soon."
+        "desc": "Cashiers and service staff: daily work on FeedMe POS V8.",
+        "links": [
+          {
+            "label": "Open & Close the Counter",
+            "article": "pos-v8-counter"
+          },
+          {
+            "label": "Take an Order & Payment",
+            "article": "pos-v8-order-payment"
+          },
+          {
+            "label": "Void an Item or a Whole Bill",
+            "article": "pos-v8-void"
+          },
+          {
+            "label": "Refund, Reprint & Resend",
+            "article": "pos-v8-transaction"
+          }
+        ],
+        "cta": {
+          "label": "All POS V8 guides",
+          "category": "pos-v8"
+        }
       },
       {
         "kicker": "At the counter (POS V7)",
@@ -5667,13 +5687,740 @@ const SITE_DATA = {
       ]
     },
     {
+      "id": "pos-v8",
+      "section": "pos",
+      "name": "FeedMe POS V8",
+      "icon": "🖥️",
+      "color": "#7C3AED",
+      "bgColor": "#F3EEFF",
+      "description": "How to use FeedMe POS V8: open and close the counter, take orders and payment, discount, void, refund and reports.",
+      "articles": [
+        {
+          "id": "pos-v8-counter",
+          "title": "POS V8: Log In, Open & Close the Counter",
+          "description": "Start of the day: log in with your passcode, open the counter and enter the opening cash. End of the day: close the counter, count the cash and print the report. Also clock in / out.",
+          "tags": [
+            "pos v8",
+            "log in",
+            "passcode",
+            "pin",
+            "open counter",
+            "open register",
+            "register closed",
+            "opening cash",
+            "float",
+            "close counter",
+            "closing cash",
+            "counter report",
+            "clock in",
+            "clock out",
+            "log out",
+            "admin menu",
+            "open drawer",
+            "start of day",
+            "end of day",
+            "tutup kaunter"
+          ],
+          "icon": "🔓",
+          "intro": "Open the counter at the **start of every day**, before you take any order. Close it at the **end of the day**, after the last bill is paid, to count the cash.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment methods are your own.\n\n**Next:** [POS V8: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v8-order-payment)",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Open the Counter",
+              "subtitle": "Start of the day",
+              "icon": "🔓",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Log in with your passcode",
+                      "text": "Key in your **4-digit staff passcode**.\n\n**Clock In/Out** under the keypad records your working hours. It does not open the counter.",
+                      "images": [
+                        "img/pos-v8/p8-01-login.webp"
+                      ]
+                    },
+                    {
+                      "title": "Register Closed: enter your passcode",
+                      "text": "When the counter is closed, the POS shows **Register Closed**. Key in your **passcode** to open it.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-02-register-closed.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the opening cash, then Open Counter",
+                      "text": "Count the cash in the drawer (your float) and key it in. The pad fills from the right, so **2**, **00**, **00** gives **200.00**. Tap **Open Counter**.",
+                      "images": [
+                        "img/pos-v8/p8-03-opening-cash.webp"
+                      ]
+                    },
+                    {
+                      "title": "Start selling",
+                      "text": "The counter is open:\n1. **Tables** on the left are for dine-in.\n2. **Counter · Pick Up · Delivery · Takeaway** (top right) are for orders without a table. **Open Orders** lists the orders that are not paid yet.\n3. **Add Counter Order** starts a counter order.\n4. Tap **your name** (bottom left) for the **Admin menu**.",
+                      "images": [
+                        "img/pos-v8/p8-04-main.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "The Admin Menu",
+              "subtitle": "Tap your name at the bottom left",
+              "icon": "🧭",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "What is in the Admin menu",
+                      "text": "Tap **your name** at the bottom left:\n- **Restaurant**, **Calendar**, **Inventory**, **Report**, **Transactions**, **Settings**: go to that screen.\n- **Clock In** and **Log Out** (back to the passcode screen for the next staff).\n- **Open Drawer**, **Close Counter**, **Close App**.\n\nTap **✕** (bottom left) to close the menu.",
+                      "images": [
+                        "img/pos-v8/p8-05-admin.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Close the Counter",
+              "subtitle": "End of the day",
+              "icon": "🔒",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Admin menu → Close Counter",
+                      "text": "Make sure every bill is paid. Tap **your name** at the bottom left, then **Close Counter**, and key in your **passcode**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-05-admin.webp",
+                        "img/pos-v8/p8-06-close-passcode.webp"
+                      ]
+                    },
+                    {
+                      "title": "Count the cash, then Close Counter",
+                      "text": "1. The left side shows a **preview of the counter report** (opening cash, cash sales, cash in / out and the **expected cash**).\n2. Count the cash in the drawer and key in the **Closing Cash Balance**, e.g. **2**, **2**, **0**, **00** gives **220.00**.\n3. Tap **Close Counter**.",
+                      "images": [
+                        "img/pos-v8/p8-07-closing-cash.webp"
+                      ]
+                    },
+                    {
+                      "title": "Print the report (or skip)",
+                      "text": "Tick what to print: **Counter**, **Close up**, **Product Sales**, **Addon Sales**, **Drawer**, **Void**, **Timesheet**. Tap **Print**, or **Skip Printing**.\n\nThe POS goes back to **Register Closed**, ready for tomorrow.",
+                      "images": [
+                        "img/pos-v8/p8-08-print.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Clock In and Clock Out",
+              "subtitle": "Working hours (timesheet)",
+              "icon": "⏱️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Clock In/Out",
+                      "text": "On the passcode screen, tap **Clock In/Out** (or **Clock In** in the Admin menu). **On Duty** and **Off Duty** show who is working. Key in **your passcode**.",
+                      "images": [
+                        "img/pos-v8/p8-09-clock.webp"
+                      ]
+                    },
+                    {
+                      "title": "Clock In",
+                      "text": "Check your name and the time, then tap **Clock In**.",
+                      "images": [
+                        "img/pos-v8/p8-10-clock-in.webp"
+                      ]
+                    },
+                    {
+                      "title": "Clock Out",
+                      "text": "At the end of your shift, key in your passcode again and tap **Clock Out**.",
+                      "images": [
+                        "img/pos-v8/p8-11-clock-out.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v8-order-payment",
+          "title": "POS V8: Take an Order & Payment (Counter, Table, Takeaway, Delivery)",
+          "description": "Take counter, dine-in table, takeaway and delivery orders on FeedMe POS V8, send them to the kitchen, and take payment by cash, card, e-wallet or split payment.",
+          "tags": [
+            "pos v8",
+            "order",
+            "counter order",
+            "dine in",
+            "table",
+            "pax",
+            "takeaway",
+            "delivery",
+            "fire order",
+            "send to kitchen",
+            "charge",
+            "payment",
+            "cash",
+            "change",
+            "card",
+            "reconcile",
+            "touch n go",
+            "e-wallet",
+            "split payment",
+            "split bill",
+            "receipt",
+            "hot cold"
+          ],
+          "icon": "🍽️",
+          "intro": "How to take an order and get paid. The steps are the same for every order type; only the way you start the order is different.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment methods are your own.\n\n**Before this:** [POS V8: Log In, Open & Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v8-counter)",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Counter Order",
+              "subtitle": "Customer orders and pays at the counter",
+              "icon": "🧾",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add Counter Order",
+                      "text": "On the **Restaurant** screen, tap **Add Counter Order** (bottom right).",
+                      "images": [
+                        "img/pos-v8/p8-04-main.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add the dishes",
+                      "text": "1. Pick a **category** on the left.\n2. **Tap a dish** to add it. Tap again for more, or use **−** / **+** in the order.\n3. **The order** on the right shows the dishes and the total.\n4. **Fire Order** sends it to the kitchen. **Charge** takes payment.",
+                      "images": [
+                        "img/pos-v8/p8-12-order.webp"
+                      ]
+                    },
+                    {
+                      "title": "Dishes with choices (Hot / Cold, add-ons)",
+                      "text": "Some dishes open a box first:\n1. Choose the options, e.g. **Hot** or **Cold**, add-ons.\n2. **Note** (e.g. *less ice*), **Edit Price** and **Take Away** are at the bottom.\n3. Set the quantity and tap **Confirm**.",
+                      "images": [
+                        "img/pos-v8/p8-13-options.webp"
+                      ]
+                    },
+                    {
+                      "title": "Fire Order",
+                      "text": "Tap **Fire Order** to send the order to the kitchen. The order waits under **Open Orders → Counter** until it is paid. Tap it to add more dishes or to pay.",
+                      "images": [
+                        "img/pos-v8/p8-14-sent.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Dine-in Table Order",
+              "subtitle": "Tap a table",
+              "icon": "🪑",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tap the table and choose the guests",
+                      "text": "Tap a free table (e.g. **T1**). Choose the **number of guests** (pax), then **Confirm**.",
+                      "images": [
+                        "img/pos-v8/p8-15-pax.webp"
+                      ]
+                    },
+                    {
+                      "title": "Add the dishes and Fire Order",
+                      "text": "The order shows the table and guests at the top (e.g. **T1 · 2**). Add the dishes the same way, then tap **Fire Order**.",
+                      "images": [
+                        "img/pos-v8/p8-16-table-order.webp"
+                      ]
+                    },
+                    {
+                      "title": "The table shows Sent",
+                      "text": "The table now shows **Sent**, the time and the total. Tap it again to add dishes or to **Charge** when the guests pay.",
+                      "images": [
+                        "img/pos-v8/p8-17-table-sent.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Takeaway and Delivery",
+              "subtitle": "Takeaway and Delivery tabs",
+              "icon": "🥡",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Add Takeaway Order",
+                      "text": "Under **Open Orders**, tap the **Takeaway** tab, then **Add Takeaway Order**. Add the dishes and pay the same way.\n\nFor delivery, tap the **Delivery** tab, then **Add Delivery**.",
+                      "images": [
+                        "img/pos-v8/p8-18-takeaway.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Take Payment",
+              "subtitle": "Charge → Cash or Other",
+              "icon": "💰",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tap Charge",
+                      "text": "In the order, tap **Charge**. The **Create Charge** screen shows the bill on the left and the amount to pay.\n1. **Cash**: tap the amount the customer gives (e.g. **25.00**), or **Custom** to key it in.\n2. **Other**: card and e-wallet methods.\n3. **Split Payment** (top right): pay in parts (see below).",
+                      "images": [
+                        "img/pos-v8/p8-19-charge.webp"
+                      ]
+                    },
+                    {
+                      "title": "Give the change",
+                      "text": "The POS shows the **change to give** (e.g. *RM 2.70 changed*).\n- **Print Receipt** prints the bill.\n- **Done and Close** finishes the order and frees the table.",
+                      "images": [
+                        "img/pos-v8/p8-20-paid.webp"
+                      ]
+                    },
+                    {
+                      "title": "Card or e-wallet (Other)",
+                      "text": "Tap **Other** and choose the method, e.g. **Card (Offline)** or **TOUCH N GO**. The list shows the payment methods set up for your shop.",
+                      "images": [
+                        "img/pos-v8/p8-21-other.webp"
+                      ]
+                    },
+                    {
+                      "title": "Card (Offline): key in the slip details",
+                      "text": "For a card paid on the bank terminal, fill in the details from the card slip: **Card Type**, **Trace No**, the last 4 digits of the **Card No** and the **Approval Code**. Tap **Save reconcile info**.",
+                      "images": [
+                        "img/pos-v8/p8-22-reconcile.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Split Payment",
+              "subtitle": "Pay one bill in parts",
+              "icon": "➗",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Choose how to split",
+                      "text": "On the **Create Charge** screen, tap **Split Payment**, then **Split by items** (each person pays for their dishes) or **Split by amount**.",
+                      "images": [
+                        "img/pos-v8/p8-23-split.webp"
+                      ]
+                    },
+                    {
+                      "title": "Split by amount",
+                      "text": "1. Key in the amount of **Payment 1** (e.g. **20.00**) and tap **Enter**. The rest shows as **Balance due**.\n2. Pay **Payment 1** with **Cash** or **Other**.\n3. **Add Payment** adds another part.",
+                      "images": [
+                        "img/pos-v8/p8-24-split-amount.webp"
+                      ]
+                    },
+                    {
+                      "title": "Pay the rest",
+                      "text": "Tap **Continue Payment**. The paid part shows **Paid**. Tap **Balance due** and pay it the same way. When everything is paid, tap **Done and Close**.",
+                      "images": [
+                        "img/pos-v8/p8-25-split-next.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v8-discount",
+          "title": "POS V8: Give a Discount",
+          "description": "Give an RM or % discount on the whole bill or on one item on FeedMe POS V8, then change or remove it.",
+          "tags": [
+            "pos v8",
+            "discount",
+            "bill discount",
+            "item discount",
+            "percent",
+            "amount",
+            "rm off",
+            "select actions",
+            "passcode",
+            "diskaun"
+          ],
+          "icon": "🏷️",
+          "intro": "Give a discount on the **whole bill**, or on **one item**. Discounts need a **staff passcode**.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment methods are your own.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Discount on the Whole Bill",
+              "subtitle": "Select actions → Discount",
+              "icon": "🏷️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Select actions → Discount",
+                      "text": "In the order, **do not tick any item**. Tap the **⊞** button (left of **Charge**) to open **Select actions**, then tap **Discount**.",
+                      "images": [
+                        "img/pos-v8/p8-26-actions.webp"
+                      ]
+                    },
+                    {
+                      "title": "Choose RM or %, and how much",
+                      "text": "1. **Amount** (RM off) or **Percent** (% off).\n2. Key in the value, or tap **5**, **10**, **20**, **50**. *Max* shows the highest you can give.\n3. **Enter reference** (optional), e.g. a voucher number.\n4. Tap **Add Discount**.",
+                      "images": [
+                        "img/pos-v8/p8-27-discount.webp"
+                      ]
+                    },
+                    {
+                      "title": "Enter the passcode",
+                      "text": "Key in your **passcode**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-28-passcode.webp"
+                      ]
+                    },
+                    {
+                      "title": "Check the new total",
+                      "text": "The bill shows **Discount** and the new **Order Total**. Tap **Edit** next to the discount to change or remove it.",
+                      "images": [
+                        "img/pos-v8/p8-29-discounted.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Discount on One Item",
+              "subtitle": "Tick the item first",
+              "icon": "🍜",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the item → Discount",
+                      "text": "Tick the **box** in front of the item, tap **⊞**, then **Discount**. Set the RM or % the same way, tap **Add Discount** and enter the passcode.",
+                      "images": [
+                        "img/pos-v8/p8-30-item-discount.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v8-void",
+          "title": "POS V8: Void an Item or a Whole Bill",
+          "description": "Remove a dish that is not sent yet, void a dish already sent to the kitchen with a reason, or void a whole bill on FeedMe POS V8.",
+          "tags": [
+            "pos v8",
+            "void",
+            "void item",
+            "void bill",
+            "cancel order",
+            "remove item",
+            "reason",
+            "return to stock",
+            "passcode",
+            "batal"
+          ],
+          "icon": "🗑️",
+          "intro": "**Void** takes items off an order before it is paid. To give money back after payment, use **Refund** instead: see [POS V8: Transactions](https://feedme-wiki.mipos.me/?article=pos-v8-transaction).\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment methods are your own.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Item Not Sent Yet",
+              "subtitle": "Before Fire Order",
+              "icon": "✂️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the item → Void",
+                      "text": "Tick the **box** in front of the item, tap **⊞**, then **Void**.",
+                      "images": [
+                        "img/pos-v8/p8-31-void-new.webp"
+                      ]
+                    },
+                    {
+                      "title": "The item is removed",
+                      "text": "An item that was **not sent to the kitchen** is removed straight away (*Voided 1 items*). No reason or passcode is needed.",
+                      "images": [
+                        "img/pos-v8/p8-32-voided.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Item Already Sent to the Kitchen",
+              "subtitle": "After Fire Order",
+              "icon": "🍳",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the item → Void",
+                      "text": "Tick the item that was sent, tap **⊞**, then **Void**.",
+                      "images": [
+                        "img/pos-v8/p8-33-void-sent.webp"
+                      ]
+                    },
+                    {
+                      "title": "Quantity, stock and reason",
+                      "text": "1. **Select void quantities**: how many to void.\n2. **Return to Stock**: how many go back to stock (e.g. not cooked yet).\n3. **Reason to Void**, e.g. *Customer changed order*.\n4. Tap **Confirm** and key in the **passcode**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-34-void-reason.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Void the Whole Bill",
+              "subtitle": "No item ticked",
+              "icon": "🧾",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Select actions → Void",
+                      "text": "Open the order and **do not tick any item**. Tap **⊞**, then **Void**.",
+                      "images": [
+                        "img/pos-v8/p8-35-void-bill.webp"
+                      ]
+                    },
+                    {
+                      "title": "Reason, then Confirm",
+                      "text": "Every item in the bill is listed. Check the quantities, type the **Reason to Void** (e.g. *Customer cancelled*), tap **Confirm** and key in the **passcode**. The order is removed from **Open Orders**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-36-void-bill-reason.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pos-v8-transaction",
+          "title": "POS V8: Transactions (Refund, Reprint, Payment Method, Resend) & Reports",
+          "description": "Find a paid bill on FeedMe POS V8 to reprint it, change its payment method, refund it or resend items to the kitchen, and check the sales reports.",
+          "tags": [
+            "pos v8",
+            "transactions",
+            "refund",
+            "reprint",
+            "reprint bill",
+            "receipt",
+            "change payment method",
+            "wrong payment",
+            "resend",
+            "resend items",
+            "kitchen",
+            "report",
+            "sales report",
+            "close up",
+            "refund pulang duit"
+          ],
+          "icon": "↩️",
+          "intro": "Paid bills are in **Transactions**. Open one to reprint it, change how it was paid, refund it or resend items to the kitchen.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu, tables and payment methods are your own.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Find a Bill",
+              "subtitle": "Admin menu → Transactions",
+              "icon": "🔎",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Transactions",
+                      "text": "Tap **your name** (bottom left) → **Transactions**, or the **receipt** icon in the bottom bar.\n1. **Today's sales**, newest first, with the order type and total.\n2. **All · Voided · Refunded** filter the list.\n3. **Date** picks another day. **Search** finds a bill.",
+                      "images": [
+                        "img/pos-v8/p8-37-transactions.webp"
+                      ]
+                    },
+                    {
+                      "title": "Open the bill",
+                      "text": "Tap a bill to see its **items** (voided items are crossed out), totals and **how it was paid**.\n\n**Reprint Bill** prints the receipt again.",
+                      "images": [
+                        "img/pos-v8/p8-38-detail.webp"
+                      ]
+                    },
+                    {
+                      "title": "More actions (⋮)",
+                      "text": "Tap **⋮** next to **Reprint Bill** for **Refund**, **Resend Items** and **Change Payment Method**.",
+                      "images": [
+                        "img/pos-v8/p8-39-menu.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Change Payment Method",
+              "subtitle": "The bill was paid another way",
+              "icon": "💳",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Pick the right method",
+                      "text": "Tap **⋮ → Change Payment Method** and key in the **passcode**. **Current** shows how it was paid. Choose the **new method** (e.g. CASH → TOUCH N GO) and tap **Change Payment Method**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-40-change-pay.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Refund",
+              "subtitle": "Give money back after payment",
+              "icon": "↩️",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick what to refund",
+                      "text": "Tap **⋮ → Refund**. Tick the item(s) to refund (or the top box for all), then tap **Proceed to Confirmation**.",
+                      "images": [
+                        "img/pos-v8/p8-41-refund-items.webp"
+                      ]
+                    },
+                    {
+                      "title": "Method, amount and remark",
+                      "text": "1. **Refund Method**: how you give the money back, e.g. **Cash** or **Card (Offline)**.\n2. **Refund Amount**: up to the value of the ticked items.\n3. **Remark** (required), e.g. *Customer returned the food*.\n4. **Return Stock**: how many go back to stock.\n5. Tap **Proceed to Authorize** and key in the **passcode**.",
+                      "note": "> This asks for a **staff passcode**. If your account is not allowed to do it, ask a manager to enter theirs.",
+                      "images": [
+                        "img/pos-v8/p8-42-refund-form.webp"
+                      ]
+                    },
+                    {
+                      "title": "Done",
+                      "text": "The bill shows **Refunded**, and a new **refund record** is added at the top of the list.",
+                      "images": [
+                        "img/pos-v8/p8-43-refunded.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Resend Items to the Kitchen",
+              "subtitle": "The kitchen did not get the order slip",
+              "icon": "🖨️",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the items → Resend Items",
+                      "text": "Tap **⋮ → Resend Items**, tick the item(s) and tap **Resend Items**.",
+                      "images": [
+                        "img/pos-v8/p8-44-resend.webp"
+                      ]
+                    },
+                    {
+                      "title": "Manager passcode",
+                      "text": "Key in a **manager passcode**. The kitchen slip prints again.",
+                      "images": [
+                        "img/pos-v8/p8-45-resend-passcode.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Reports",
+              "subtitle": "Admin menu → Report",
+              "icon": "📊",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Check the sales reports",
+                      "text": "Tap **your name** → **Report**.\n1. **Sales** reports: **Overview**, **Close up**, **Daily sales**, **Hourly sales**, **Product Sales**, **Discount**, **Addon** …; **Operations**: **Drawer**, **Counter**, **Timesheet**, **Void**, **Refund**.\n2. **Print** prints the report.\n3. **Date range** picks the days.",
+                      "images": [
+                        "img/pos-v8/p8-46-report.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pos-setup",
       "section": "pos",
-      "name": "POS Guides",
+      "name": "FeedMe POS V7",
       "icon": "📱",
       "color": "#4A6CF7",
       "bgColor": "#EEF2FF",
-      "description": "FeedMe POS setup and usage guides.",
+      "description": "How to use FeedMe POS V7, plus binding a device and Hub setup.",
       "articles": [
         {
           "id": "pos-v7-counter",
