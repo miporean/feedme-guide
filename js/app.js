@@ -223,7 +223,8 @@
 
   // Top-nav section a category belongs to.
   function navSection(catId) {
-    return isPortalCategory(catId) ? 'portal' : isIntegrationCategory(catId) ? 'integration' : isPosCategory(catId) ? 'pos' : catId;
+    // POS V8 and POS V7 each have their own top-menu item (other POS categories light up POS V7)
+    return isPortalCategory(catId) ? 'portal' : isIntegrationCategory(catId) ? 'integration' : isPosCategory(catId) ? (catId === 'pos-v8' ? 'pos-v8' : 'pos-setup') : catId;
   }
 
   // Breadcrumb link to the parent section (Portal / Integration / POS), if any.
@@ -1184,7 +1185,7 @@
     const navId = navSection(activeId);
     nav.querySelectorAll('a').forEach(a => {
       const sec = a.getAttribute('data-cat');
-      if (sec) a.hidden = !sectionCats(sec).length; // section deleted
+      if (sec) a.hidden = SECTION_BASE[sec] ? !sectionCats(sec).length : !findCategory(sec); // section / category deleted
       a.classList.remove('active');
       if (navId === 'home' && a.getAttribute('data-page') === 'home') {
         a.classList.add('active');
@@ -1542,7 +1543,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=49';
+        s.src = 'js/editor.js?v=50';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
