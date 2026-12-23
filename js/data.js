@@ -817,7 +817,7 @@ const SITE_DATA = {
             "menu"
           ],
           "icon": "🔢",
-          "intro": "**Example used in this guide:** a sequence called **Mains** with the **Roasted Delight** dishes.\n\nServing sequences are set in **FeedMe Portal → Menu → Serving sequence**. When you finish, **Publish** the menu (last section).",
+          "intro": "**Example used in this guide:** a sequence called **Mains** with the **Chicken** dishes.\n\nServing sequences are set in **FeedMe Portal → Menu → Serving sequence**. When you finish, **Publish** the menu (last section).",
           "sections": [
             {
               "style": "accordion",
