@@ -6425,7 +6425,7 @@ const SITE_DATA = {
         {
           "id": "pos-v7-counter",
           "title": "POS v7: Open & Close the Counter",
-          "description": "Start of the day: log in, open the counter and enter the cash float. End of the day: close the counter, count the cash and print the closing report.",
+          "description": "Start of the day: log in, open the counter and enter the cash float. End of the day: close the counter, count the cash and print the closing report. Also clock in / out.",
           "tags": [
             "pos v7",
             "open counter",
@@ -6444,7 +6444,11 @@ const SITE_DATA = {
             "closing report",
             "clock in",
             "logout",
-            "tutup kaunter"
+            "tutup kaunter",
+            "clock out",
+            "timesheet",
+            "working hours",
+            "on duty"
           ],
           "icon": "🔓",
           "intro": "Open the counter at the **start of every day**, before you take any order. Close it at the **end of the day**, after the last bill is paid, to count the cash.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu and tables are your own, and the Android and iPad apps look almost the same.\n\n**Next:** [POS v7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)",
@@ -6539,6 +6543,54 @@ const SITE_DATA = {
                       "text": "Tick the reports you want (Counter, Close up, Product sales, Void and more) and tap **Print**.\n\n**Short/Over** is the difference between the cash you counted and the expected cash: **0.00** means it matches, a minus means cash is short.\n\nAfter closing, the POS shows *Open counter to start order* again.",
                       "images": [
                         "img/pos-v7/pv-30-statement.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Clock In and Clock Out",
+              "subtitle": "Working hours (timesheet)",
+              "icon": "⏱️",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tap Clock in/out",
+                      "text": "On the PIN screen, tap **Clock in/out** under the keypad (or **Clock in/out** in the FeedMe Robot menu).",
+                      "images": [
+                        "img/pos-v7/pv-40-clock-link.webp"
+                      ]
+                    },
+                    {
+                      "title": "Key in your PIN",
+                      "text": "**On duty** and **Off duty** show who is working. Key in **your 4-digit PIN**.",
+                      "images": [
+                        "img/pos-v7/pv-41-clock-dialog.webp"
+                      ]
+                    },
+                    {
+                      "title": "Clock in",
+                      "text": "The POS asks *… will be clock in*. Tap **Clock in**.",
+                      "images": [
+                        "img/pos-v7/pv-42-clock-in.webp"
+                      ]
+                    },
+                    {
+                      "title": "You are on duty",
+                      "text": "Your name moves to **On duty** with your working time. Close the box to go back to the PIN screen.",
+                      "images": [
+                        "img/pos-v7/pv-43-on-duty.webp"
+                      ]
+                    },
+                    {
+                      "title": "Clock out",
+                      "text": "At the end of your shift, tap **Clock in/out** again, key in your PIN and tap **Clock out**.",
+                      "images": [
+                        "img/pos-v7/pv-44-clock-out.webp"
                       ]
                     }
                   ]
