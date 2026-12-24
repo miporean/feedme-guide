@@ -4183,7 +4183,7 @@ const SITE_DATA = {
             "resit"
           ],
           "icon": "🧾",
-          "intro": "Use this to look up a past bill, e.g. when a customer asks about a receipt or you check a refund or void.\n\n> To print a receipt again, use the POS: [POS v7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
+          "intro": "Use this to look up a past bill, e.g. when a customer asks about a receipt or you check a refund or void.\n\n> To print a receipt again, use the POS: [POS V7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
           "sections": [
             {
               "style": "accordion",
@@ -4298,7 +4298,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Key in the order",
-                      "text": "On the POS table screen, tap **Delivery +** under *Other bills* and choose the company. Add the dishes, **Send** and take payment the same way as a takeaway order (see [POS v7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)).\n\n> The picture is from FeedMe's demo shop, which only lists *In House*. Your shop lists the companies you turned on in Step 2.",
+                      "text": "On the POS table screen, tap **Delivery +** under *Other bills* and choose the company. Add the dishes, **Send** and take payment the same way as a takeaway order (see [POS V7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)).\n\n> The picture is from FeedMe's demo shop, which only lists *In House*. Your shop lists the companies you turned on in Step 2.",
                       "images": [
                         "img/portal-ops/dm-03-pos-select.webp"
                       ]
@@ -5528,7 +5528,7 @@ const SITE_DATA = {
             "laporan"
           ],
           "icon": "📊",
-          "intro": "Use **Report** in FeedMe Portal to check sales for any day or period, for one outlet or all outlets.\n\n> The POS also prints a report when you close the counter, see [POS v7: Open & Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-counter).",
+          "intro": "Use **Report** in FeedMe Portal to check sales for any day or period, for one outlet or all outlets.\n\n> The POS also prints a report when you close the counter, see [POS V7: Log In, Open & Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-counter).",
           "sections": [
             {
               "style": "accordion",
@@ -6424,7 +6424,7 @@ const SITE_DATA = {
       "articles": [
         {
           "id": "pos-v7-counter",
-          "title": "POS v7: Open & Close the Counter",
+          "title": "POS V7: Log In, Open & Close the Counter",
           "description": "Start of the day: log in, open the counter and enter the cash float. End of the day: close the counter, count the cash and print the closing report. Also clock in / out.",
           "tags": [
             "pos v7",
@@ -6451,7 +6451,7 @@ const SITE_DATA = {
             "on duty"
           ],
           "icon": "🔓",
-          "intro": "Open the counter at the **start of every day**, before you take any order. Close it at the **end of the day**, after the last bill is paid, to count the cash.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu and tables are your own, and the Android and iPad apps look almost the same.\n\n**Next:** [POS v7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)",
+          "intro": "Open the counter at the **start of every day**, before you take any order. Close it at the **end of the day**, after the last bill is paid, to count the cash.\n\n> The pictures come from FeedMe's demo shop on the Windows app. Your menu and tables are your own, and the Android and iPad apps look almost the same.\n\n**Next:** [POS V7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment)",
           "sections": [
             {
               "style": "accordion",
@@ -6601,7 +6601,7 @@ const SITE_DATA = {
         },
         {
           "id": "pos-v7-order-payment",
-          "title": "POS v7: Take an Order & Payment (Dine-in, Takeaway, Counter, Delivery)",
+          "title": "POS V7: Take an Order & Payment (Dine-in, Takeaway, Counter, Delivery)",
           "description": "Dine-in orders by table, takeaway, counter and delivery orders, sending to the kitchen, and taking payment with change and receipt.",
           "tags": [
             "pos v7",
@@ -6633,7 +6633,7 @@ const SITE_DATA = {
             "checkout"
           ],
           "icon": "🍽️",
-          "intro": "The counter must be open first: [POS v7: Open & Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-counter).\n\n> Delivery companies such as Grab Food appear under **Delivery** only after you turn them on in FeedMe Portal: [Manual Delivery Orders at the POS](https://feedme-wiki.mipos.me/?article=delivery-manual-order).",
+          "intro": "The counter must be open first: [POS V7: Log In, Open & Close the Counter](https://feedme-wiki.mipos.me/?article=pos-v7-counter).\n\n> Delivery companies such as Grab Food appear under **Delivery** only after you turn them on in FeedMe Portal: [Manual Delivery Orders at the POS](https://feedme-wiki.mipos.me/?article=delivery-manual-order).",
           "sections": [
             {
               "style": "accordion",
@@ -6728,7 +6728,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Give the change and print the receipt",
-                      "text": "The POS shows the **change** to give back, here **RM3.45** out of RM50.00.\n- **Print receipt** if the customer wants one.\n- **New order** goes back to the tables.\n\n> Took the wrong payment type? Fix it in [POS v7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
+                      "text": "The POS shows the **change** to give back, here **RM3.45** out of RM50.00.\n- **Print receipt** if the customer wants one.\n- **New order** goes back to the tables.\n\n> Took the wrong payment type? Fix it in [POS V7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
                       "images": [
                         "img/pos-v7/pv-13-paid.webp"
                       ]
@@ -6741,7 +6741,7 @@ const SITE_DATA = {
         },
         {
           "id": "pos-v7-discount",
-          "title": "POS v7: Give a Discount",
+          "title": "POS V7: Give a Discount",
           "description": "Give an amount (RM) or percent (%) discount on the whole bill or on one item, with a reason and passcode.",
           "tags": [
             "pos v7",
@@ -6753,7 +6753,7 @@ const SITE_DATA = {
             "remove discount"
           ],
           "icon": "🏷️",
-          "intro": "Give a discount **before payment**, on the whole bill or on one item.\n\n**Next:** [POS v7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment) (Take Payment)",
+          "intro": "Give a discount **before payment**, on the whole bill or on one item.\n\n**Next:** [POS V7: Take an Order & Payment](https://feedme-wiki.mipos.me/?article=pos-v7-order-payment) (Take Payment)",
           "sections": [
             {
               "style": "accordion",
@@ -6819,7 +6819,7 @@ const SITE_DATA = {
         },
         {
           "id": "pos-v7-void",
-          "title": "POS v7: Void an Item or a Whole Bill",
+          "title": "POS V7: Void an Item or a Whole Bill",
           "description": "Before payment: cancel one dish or the whole order, choose the quantity, return stock and give a reason. Paid bills are refunded instead.",
           "tags": [
             "pos v7",
@@ -6834,7 +6834,7 @@ const SITE_DATA = {
             "batal"
           ],
           "icon": "🗑️",
-          "intro": "Void works **before payment** only.\n\n! A **paid** bill cannot be voided. Refund it instead: [POS v7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
+          "intro": "Void works **before payment** only.\n\n! A **paid** bill cannot be voided. Refund it instead: [POS V7: Transaction (Refund, Reprint, Payment Method, Resend)](https://feedme-wiki.mipos.me/?article=pos-v7-transaction).",
           "sections": [
             {
               "style": "accordion",
@@ -6894,7 +6894,7 @@ const SITE_DATA = {
         },
         {
           "id": "pos-v7-transaction",
-          "title": "POS v7: Transaction (Refund, Reprint, Payment Method, Resend)",
+          "title": "POS V7: Transaction (Refund, Reprint, Payment Method, Resend)",
           "description": "For paid bills, in Transaction: refund items, reprint the receipt or checklist, change the payment method, and resend the order to the kitchen.",
           "tags": [
             "pos v7",
@@ -6915,7 +6915,7 @@ const SITE_DATA = {
             "resit"
           ],
           "icon": "↩️",
-          "intro": "Bills that are **already paid** are in **Transaction**. From there you can refund, reprint the receipt, fix the payment type or send the order to the kitchen again.\n\n> Before payment, cancel dishes with [POS v7: Void an Item or a Whole Bill](https://feedme-wiki.mipos.me/?article=pos-v7-void) instead.",
+          "intro": "Bills that are **already paid** are in **Transaction**. From there you can refund, reprint the receipt, fix the payment type or send the order to the kitchen again.\n\n> Before payment, cancel dishes with [POS V7: Void an Item or a Whole Bill](https://feedme-wiki.mipos.me/?article=pos-v7-void) instead.",
           "sections": [
             {
               "style": "accordion",
@@ -7056,8 +7056,8 @@ const SITE_DATA = {
         },
         {
           "id": "pos-bind-device",
-          "title": "Bind a Device to FeedMe POS v7",
-          "description": "Install FeedMe POS v7, get a one-time password (OTP) in FeedMe Portal and bind the device as the main POS. Also: how to log out by clearing the app's storage on Android.",
+          "title": "Bind a Device to FeedMe POS V7",
+          "description": "Install FeedMe POS V7, get a one-time password (OTP) in FeedMe Portal and bind the device as the main POS. Also: how to log out by clearing the app's storage on Android.",
           "tags": [
             "bind device",
             "pos v7",
@@ -7074,11 +7074,11 @@ const SITE_DATA = {
             "me store"
           ],
           "icon": "🔗",
-          "intro": "**What it is:** a new POS device must be **bound** to your outlet before you can use it. In FeedMe Portal you click **Bind device**, which gives you a one-time password (**OTP**). Then you enter the OTP in the POS app.\n\n**How it works:**\n1. Install **FeedMe POS v7**.\n2. In FeedMe Portal, click **Bind device** to get the OTP. If the POS is already bound, click **Unbind device** first.\n3. In the POS app, choose **Main**, enter the OTP and finish the setup.",
+          "intro": "**What it is:** a new POS device must be **bound** to your outlet before you can use it. In FeedMe Portal you click **Bind device**, which gives you a one-time password (**OTP**). Then you enter the OTP in the POS app.\n\n**How it works:**\n1. Install **FeedMe POS V7**.\n2. In FeedMe Portal, click **Bind device** to get the OTP. If the POS is already bound, click **Unbind device** first.\n3. In the POS app, choose **Main**, enter the OTP and finish the setup.",
           "sections": [
             {
               "style": "accordion",
-              "title": "Step 1: Install FeedMe POS v7",
+              "title": "Step 1: Install FeedMe POS V7",
               "subtitle": "From the FeedMe app store",
               "icon": "⬇️",
               "tone": "blue",
@@ -7086,8 +7086,8 @@ const SITE_DATA = {
                 {
                   "steps": [
                     {
-                      "title": "Download POS v7",
-                      "text": "Open the FeedMe app store: [me-store.feedme.cc](https://me-store.feedme.cc/).\n1. Find **POS v7**.\n2. Download it for your device: **Android**, **Windows** or the **App Store**.\n\nUse **POS v7**, not *POS v8 (Preview)*, unless MIPOS tells you otherwise.",
+                      "title": "Download POS V7",
+                      "text": "Open the FeedMe app store: [me-store.feedme.cc](https://me-store.feedme.cc/).\n1. Find **POS V7**.\n2. Download it for your device: **Android**, **Windows** or the **App Store**.\n\nUse **POS V7**, not *POS v8 (Preview)*, unless MIPOS tells you otherwise.",
                       "images": [
                         "img/pos-setup/bd-01-mestore-pos.webp"
                       ]
@@ -7990,7 +7990,7 @@ const SITE_DATA = {
             },
             {
               "title": "Integration Flow",
-              "text": "1. FeedMe acts as an intermediary for merchants to sync and submit consolidated e-invoices within **7 calendar days** after month-end to MyInvois.\n2. E-invoices record sales on the day — draft bills not yet checked out will still be sent. **Checkout bills on the same day they are issued.**\n3. End users can submit individual e-invoice claims by scanning the QR code on FeedMe Receipts (POS v7+).\n4. Consolidated e-invoice submission runs after month-end, starting from the **2nd of each month at 1:00 AM**.\n5. If draft bills are found, FeedMe will **not submit** for that day and will send an email notification. The system retries daily at 1:00 AM until the 7th of the month.\n6. If draft bills remain unclosed by the **7th of the month**, the system will submit them based on the recorded amount at that time.\n7. Failed consolidated submissions trigger an email reminder to your restaurant email.\n8. For errors discovered after 72 hours, email **support@feedme.com** for resubmission assistance.\n\n### Third-Party Integrated Invoice Exclusions\n\n! **Delivery Integration Order (DPI) Exclusion**\n!\n! DPI orders are excluded from FeedMe sales submission because sales are already generated by the delivery platform. This applies to order numbers with prefixes like **\"GF\", \"SPF\", \"FP\"**, etc.\n!\n! **⚠️ Warning:** If tables are named \"Grab Food\" etc., they will NOT be filtered and may cause duplicate submissions. Remove these tables and enable the delivery platform feature instead.\n\n### FeedMe Express (FM) Orders\n\nFor FeedMe Express orders, FeedMe acts as the order provider and the e-invoice will be issued directly by FeedMe to the end user.\n\n### Payout Account Settled Amount\n\n- **Online Transactions:** FeedMe will issue an e-invoice to the merchant for online transaction fees.\n- **Offline Transactions with FeedMe:** FeedMe will issue an e-invoice to the merchant.\n- **Offline Transactions with Fiuu Payment Gateway:** Fiuu will issue an e-invoice directly to the merchant."
+              "text": "1. FeedMe acts as an intermediary for merchants to sync and submit consolidated e-invoices within **7 calendar days** after month-end to MyInvois.\n2. E-invoices record sales on the day — draft bills not yet checked out will still be sent. **Checkout bills on the same day they are issued.**\n3. End users can submit individual e-invoice claims by scanning the QR code on FeedMe Receipts (POS V7+).\n4. Consolidated e-invoice submission runs after month-end, starting from the **2nd of each month at 1:00 AM**.\n5. If draft bills are found, FeedMe will **not submit** for that day and will send an email notification. The system retries daily at 1:00 AM until the 7th of the month.\n6. If draft bills remain unclosed by the **7th of the month**, the system will submit them based on the recorded amount at that time.\n7. Failed consolidated submissions trigger an email reminder to your restaurant email.\n8. For errors discovered after 72 hours, email **support@feedme.com** for resubmission assistance.\n\n### Third-Party Integrated Invoice Exclusions\n\n! **Delivery Integration Order (DPI) Exclusion**\n!\n! DPI orders are excluded from FeedMe sales submission because sales are already generated by the delivery platform. This applies to order numbers with prefixes like **\"GF\", \"SPF\", \"FP\"**, etc.\n!\n! **⚠️ Warning:** If tables are named \"Grab Food\" etc., they will NOT be filtered and may cause duplicate submissions. Remove these tables and enable the delivery platform feature instead.\n\n### FeedMe Express (FM) Orders\n\nFor FeedMe Express orders, FeedMe acts as the order provider and the e-invoice will be issued directly by FeedMe to the end user.\n\n### Payout Account Settled Amount\n\n- **Online Transactions:** FeedMe will issue an e-invoice to the merchant for online transaction fees.\n- **Offline Transactions with FeedMe:** FeedMe will issue an e-invoice to the merchant.\n- **Offline Transactions with Fiuu Payment Gateway:** Fiuu will issue an e-invoice directly to the merchant."
             },
             {
               "title": "View Submission Records",
