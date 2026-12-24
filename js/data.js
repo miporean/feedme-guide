@@ -68,7 +68,7 @@ const SITE_DATA = {
         ],
         "cta": {
           "label": "All POS V7 guides",
-          "category": "pos"
+          "category": "pos-setup"
         }
       },
       {

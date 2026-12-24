@@ -231,7 +231,7 @@
   function parentCrumb(catId) {
     if (isPortalCategory(catId)) return `<a href="index.html?category=portal" data-category="portal">Portal</a><span>›</span>`;
     if (isIntegrationCategory(catId)) return `<a href="index.html?category=integration" data-category="integration">Integration</a><span>›</span>`;
-    if (isPosCategory(catId)) return `<a href="index.html?category=pos" data-category="pos">POS</a><span>›</span>`;
+    // POS V8 and POS V7 have their own top-menu items, so their pages go straight under Home
     return '';
   }
 
@@ -1543,7 +1543,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=52';
+        s.src = 'js/editor.js?v=53';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);
