@@ -1650,7 +1650,7 @@ const SITE_DATA = {
             "free item"
           ],
           "icon": "🏷️",
-          "intro": "A **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**Examples in this guide:**\n- **Bill discount**: *Weekday Lunch 10% Off*: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n- **Item discount**: *Roasted Meat 20% Off*: 20% off every item in the *Roasted Delight* category.\n- **Buy 1 Free 1**: buy 1 *Roasted Pork*, get 1 free.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
+          "intro": "A **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**Examples in this guide:**\n- **Bill discount**: *Weekday Lunch 10% Off*: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n- **Item discount**: *Chicken 20% Off*: 20% off every dish in the *Chicken* category.\n- **Buy 1 Free 1**: buy 1 *Crispy Chicken Wings*, get 1 free.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
           "sections": [
             {
               "style": "accordion",
@@ -1772,7 +1772,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Choose \"Buy X get Y (same product set)\"",
-                      "text": "1. **Campaign type**: **Buy X get Y (same product set)**: the customer buys items from your list and gets another item from the **same** list.\n2. **Select product**: click **Select item** and tick the items, e.g. *Roasted Pork*.\n3. **Buy X / Get Y**: **1** to **1** = buy 1, get 1.\n4. **Discount type**: **Fixed price** with **Discount amount 0** makes the second item **free**. For *buy 1, get the 2nd at half price*, use **Percent** **50**.\n5. **Max set discount** (optional): the most sets in one order.\n6. Click **Confirm**.",
+                      "text": "1. **Campaign type**: **Buy X get Y (same product set)**: the customer buys items from your list and gets another item from the **same** list.\n2. **Select product**: click **Select item** and tick the items, e.g. *Crispy Deep-fried Chicken Wings*.\n3. **Buy X / Get Y**: **1** to **1** = buy 1, get 1.\n4. **Discount type**: **Fixed price** with **Discount amount 0** makes the second item **free**. For *buy 1, get the 2nd at half price*, use **Percent** **50**.\n5. **Max set discount** (optional): the most sets in one order.\n6. Click **Confirm**.",
                       "images": [
                         "img/connect-promotion/pi-04-b1f1.webp"
                       ]
