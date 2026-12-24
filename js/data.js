@@ -7173,7 +7173,7 @@ const SITE_DATA = {
             },
             {
               "style": "accordion",
-              "title": "Log Out of the POS (Android)",
+              "title": "Clear the FeedMe app's storage (Android)",
               "subtitle": "Clear the app's storage",
               "icon": "🧹",
               "tone": "gray",
