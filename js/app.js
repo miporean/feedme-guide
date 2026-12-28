@@ -565,6 +565,7 @@
                 <div class="ts-card-icon" style="background: ${color}15; color: ${color};">
                   ${icon}
                 </div>
+                ${(SITE_DATA.videos || {})[article.id] ? '<span class="ts-card-video" title="This guide has a video">▶ Video</span>' : ''}
                 <span class="ts-card-arrow">${icons.arrow}</span>
               </div>
               <h3 class="ts-card-title">${article.title}${article.draft ? ' <span class="wk-draft-badge">Hidden</span>' : ''}</h3>
@@ -976,6 +977,34 @@
       `;
     }
 
+    // Screen-recording video (SITE_DATA.videos, by page id): a "Step-by-step guide | Watch video" switch.
+    // Kept outside the page itself so a staff edit of the page keeps its video. ?view=video opens the video first.
+    const video = !article.scribeEmbed && (SITE_DATA.videos || {})[article.id];
+    const startVideo = !!video && /[?&]view=video\b/.test(location.search) && navigator.onLine;
+    let videoSection = '';
+    if (video) {
+      viewToggle = `
+        <div class="view-toggle wk-video-toggle" role="group" aria-label="How to view this guide">
+          <button class="view-toggle-btn" data-view="steps" aria-pressed="${!startVideo}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Step-by-step guide
+          </button>
+          <button class="view-toggle-btn" data-view="video" aria-pressed="${startVideo}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            Watch video <span class="wk-video-len">${video.length}</span>
+          </button>
+        </div>
+      `;
+      videoSection = `
+        <div class="wk-video" id="videoView" style="${startVideo ? '' : 'display:none'}">
+          <video controls playsinline preload="none" poster="${video.poster}">
+            <source src="${video.src}" type="video/mp4">
+          </video>
+          <p class="wk-video-note">A real recording of FeedMe's demo shop, with English voice and subtitles. Your own menu and tables will look different.</p>
+        </div>
+      `;
+    }
+
     const metaTags = [];
     metaTags.push(`<span class="meta-tag meta-tag-category">${category.name}</span>`);
     if (article.steps) metaTags.push(`<span class="meta-tag meta-tag-steps">${article.steps} Steps</span>`);
@@ -1001,7 +1030,9 @@
 
         ${embedSection}
 
-        <div class="article-content" id="stepsView" style="${article.scribeEmbed ? 'display:none' : ''}">
+        ${videoSection}
+
+        <div class="article-content" id="stepsView" style="${article.scribeEmbed || startVideo ? 'display:none' : ''}">
           ${WikiRender.render(article.page)}
         </div>
 
@@ -1011,27 +1042,25 @@
       </article>
     `;
 
-    // Set up view toggle handlers
-    if (article.scribeEmbed) {
+    // Set up view toggle handlers (Scribe embed / quick steps, or step-by-step guide / video)
+    if (article.scribeEmbed || video) {
       const toggleBtns = document.querySelectorAll('.view-toggle-btn');
-      const embedView = document.getElementById('embedView');
-      const stepsView = document.getElementById('stepsView');
+      const views = {
+        embed: document.getElementById('embedView'),
+        steps: document.getElementById('stepsView'),
+        video: document.getElementById('videoView'),
+      };
 
       toggleBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const view = this.getAttribute('data-view');
-          toggleBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-          this.setAttribute('aria-pressed', 'true');
-
-          if (view === 'embed') {
-            embedView.style.display = 'block';
-            stepsView.style.display = 'none';
-          } else {
-            embedView.style.display = 'none';
-            stepsView.style.display = 'block';
-          }
+          toggleBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          Object.keys(views).forEach(function (k) { if (views[k]) views[k].style.display = k === view ? 'block' : 'none'; });
+          // stop the video when going back to the written steps
+          if (view !== 'video' && views.video) views.video.querySelector('video').pause();
         });
       });
+      // embeds and videos need the internet; offline, show the written steps
       if (!navigator.onLine) document.querySelector('.view-toggle-btn[data-view="steps"]').click();
     }
 
@@ -1543,7 +1572,7 @@
     if (!editorLoading) {
       editorLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'js/editor.js?v=56';
+        s.src = 'js/editor.js?v=57';
         s.onload = resolve;
         s.onerror = () => { editorLoading = null; reject(new Error('Could not load the editor')); };
         document.head.appendChild(s);

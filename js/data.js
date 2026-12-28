@@ -5,12 +5,67 @@
 // of these pages on the site; an edited copy is stored in D1 and shown instead
 // of the version here until someone clicks "Restore original".
 //
+// "videos": screen-recording videos by page id. They live here, not inside the page, so a staff edit of a
+// page keeps its video. A page with a video gets a "Step-by-step guide | Watch video" switch.
+//
 // Section "style": "accordion" = collapsible box (like the Printer guide);
 // anything else = plain heading + content.
 const SITE_DATA = {
   "siteName": "FeedMe Wiki",
   "siteTagline": "Setup guides, tutorials, and troubleshooting for FeedMe Portal & POS",
   "portalUrl": "https://portal.feedme.com",
+  "videos": {
+    "pos-v8-counter": {
+      "src": "video/pos/pos-v8-counter.mp4",
+      "poster": "video/pos/pos-v8-counter.jpg",
+      "length": "2:44"
+    },
+    "pos-v8-order-payment": {
+      "src": "video/pos/pos-v8-order-payment.mp4",
+      "poster": "video/pos/pos-v8-order-payment.jpg",
+      "length": "2:20"
+    },
+    "pos-v8-discount": {
+      "src": "video/pos/pos-v8-discount.mp4",
+      "poster": "video/pos/pos-v8-discount.jpg",
+      "length": "1:33"
+    },
+    "pos-v8-void": {
+      "src": "video/pos/pos-v8-void.mp4",
+      "poster": "video/pos/pos-v8-void.jpg",
+      "length": "1:34"
+    },
+    "pos-v8-transaction": {
+      "src": "video/pos/pos-v8-transaction.mp4",
+      "poster": "video/pos/pos-v8-transaction.jpg",
+      "length": "2:25"
+    },
+    "pos-v7-counter": {
+      "src": "video/pos/pos-v7-counter.mp4",
+      "poster": "video/pos/pos-v7-counter.jpg",
+      "length": "2:38"
+    },
+    "pos-v7-order-payment": {
+      "src": "video/pos/pos-v7-order-payment.mp4",
+      "poster": "video/pos/pos-v7-order-payment.jpg",
+      "length": "1:43"
+    },
+    "pos-v7-discount": {
+      "src": "video/pos/pos-v7-discount.mp4",
+      "poster": "video/pos/pos-v7-discount.jpg",
+      "length": "1:34"
+    },
+    "pos-v7-void": {
+      "src": "video/pos/pos-v7-void.mp4",
+      "poster": "video/pos/pos-v7-void.jpg",
+      "length": "1:18"
+    },
+    "pos-v7-transaction": {
+      "src": "video/pos/pos-v7-transaction.mp4",
+      "poster": "video/pos/pos-v7-transaction.jpg",
+      "length": "2:01"
+    }
+  },
   "home": {
     "title": "Hi! What are you working on?",
     "subtitle": "Choose who you are below, or search all guides.",

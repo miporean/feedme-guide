@@ -2,7 +2,7 @@
 // - Pages, scripts, styles and the page list: try the internet first, fall
 //   back to the saved copy when offline.
 // - Photos and fonts: use the saved copy, refresh it in the background.
-// - /admin (staff) and anything on other websites is never touched.
+// - /admin (staff), videos and anything on other websites is never touched.
 const CACHE = 'feedme-wiki-offline';
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -19,6 +19,8 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/cdn-cgi')) return;
+  // Videos stream in pieces (range requests) and are big: never store them, let the browser fetch them.
+  if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     // The wiki is one page; ?category= / ?article= are handled in the browser.
