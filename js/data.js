@@ -1746,7 +1746,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Reward Cards (Premium)",
-                      "text": "Membership cards with their own card numbers. Members give the card number to the cashier to get their member benefits. You can create cards in bulk and design how they look.\n\nFind it in **Connect → Loyalty → Reward Cards**."
+                      "text": "Membership cards with their own card numbers. Members give the card number to the cashier to get their member benefits. You can create cards in bulk and design how they look.\n\n[Set it up: Reward Cards](https://feedme-wiki.mipos.me/?article=reward-cards)"
                     }
                   ]
                 }
@@ -3430,6 +3430,91 @@ const SITE_DATA = {
           ]
         },
         {
+          "id": "reward-cards",
+          "title": "Reward Cards (Premium): Membership Cards with Card Numbers",
+          "description": "Create membership cards with their own card numbers. Customers claim a card to unlock a bundle you choose. Create cards in bulk or with your own numbers, and design how they look.",
+          "tags": [
+            "connect",
+            "reward cards",
+            "card",
+            "membership card",
+            "member card",
+            "card number",
+            "bind card",
+            "claim card",
+            "bundle",
+            "premium"
+          ],
+          "icon": "💳",
+          "intro": "**What it is:** cards with unique card numbers. A customer **claims** (binds) a card to unlock a **bundle** you choose, e.g. credit or vouchers. Members give the card number to the cashier to use their member benefits. *Premium feature.*\n\n> Want customers to **buy** a value card and give it as a gift? Use a **Gift Card** in the Store instead: [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store).",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Step 1: Open Reward Cards",
+              "subtitle": "Connect → Loyalty → Reward Cards",
+              "icon": "💳",
+              "tone": "blue",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Open Connect → Loyalty → Reward Cards",
+                      "text": "The top shows how many cards are **issued**, **claimed** and **unclaimed**. The list shows every card with its number, bundle, status and dates. Use the **Claimed** and **Unclaimed** tabs, or search for a card number.",
+                      "images": [
+                        "img/connect-cards/rc-01-list.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Design the Card (Optional)",
+              "subtitle": "Card design",
+              "icon": "🎨",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Card design\"",
+                      "text": "Your card designs are listed. Click **Add design** to add another.",
+                      "images": [
+                        "img/connect-cards/rc-03-design.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: Create Cards",
+              "subtitle": "Create cards",
+              "icon": "➕",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Create cards\", fill it in, then click \"Save\"",
+                      "text": "1. **Number type**: **Bulk number** (FeedMe makes unique numbers) or **Custom number** (enter your own).\n2. **Number of code**: how many cards, e.g. **50** → *50 cards will be created*. **Advance number setting** gives more control over the numbers.\n3. **Set card number on bind**: turn on to set the card number automatically when a member binds the card.\n4. **Activate bundle on bind**: choose the **bundle** the member gets when they claim the card. Make the bundle in the **Store** first.\n5. Check the **Design preview**, then click **Save**.",
+                      "images": [
+                        "img/connect-cards/rc-02-create.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Good to Know",
+              "text": "- Card numbers look like *7893-2276-0493-2779*.\n- **Claimed & active** shows how many cards members have claimed, with the claim rate.\n- To delete an unclaimed card, click its 🗑 button."
+            }
+          ]
+        },
+        {
           "id": "connect-analytics-goals",
           "title": "Connect Analytics & Goals",
           "description": "Follow the setup steps for the goals you picked (Goals), and see member numbers: total and active members, member sales, repeat rate and voucher redemption (Analytic).",
@@ -3536,8 +3621,8 @@ const SITE_DATA = {
         },
         {
           "id": "referral-program",
-          "title": "Referral Program (Premium)",
-          "description": "Let members invite friends with a referral link: set the reward for the member, what the friend must do and the friend's reward, plus progressive rewards for more referrals.",
+          "title": "Referral Program (Premium): Members Invite Friends",
+          "description": "Let members invite friends with their own referral link. Create the rewards, set the member's reward (with bigger rewards for more friends), the friend's reward, what the friend must do, and your terms.",
           "tags": [
             "connect",
             "referral",
@@ -3545,23 +3630,26 @@ const SITE_DATA = {
             "invite",
             "referral link",
             "referral reward",
+            "referee",
+            "referrer",
+            "progressive reward",
             "premium"
           ],
           "icon": "🤝",
-          "intro": "**What it is:** a member shares a referral link. When the friend joins and meets your criteria, both can get a reward. *Premium feature.*",
+          "intro": "**What it is:** members share their own referral link. When a friend joins and does what you ask (e.g. pays a first bill), the friend and the member who shared can both get a reward. *Premium feature.*\n\n**Set it up in this order:** create the rewards → the member's reward → the friend's reward → what the friend must do → your terms.",
           "sections": [
             {
               "style": "accordion",
-              "title": "Set Up the Referral Program",
-              "subtitle": "Connect → Referral",
+              "title": "Step 1: Open Referral",
+              "subtitle": "Connect → Referral, and how it works",
               "icon": "🤝",
               "tone": "blue",
               "phases": [
                 {
                   "steps": [
                     {
-                      "title": "How it works",
-                      "text": "Open **Connect → Referral**. The **How it works** row has four parts:\n1. **Generate link** for a member.\n2. **Referrer** reward: what the member who shares gets (**Manage reward**).\n3. **Referee meet criteria:** what the friend must do (**Manage criteria**).\n4. **Referee** reward: what the friend gets.\n\n**Referral** tiers below: **Add count** creates a progressive reward, e.g. a bigger reward after 5 referrals. The **Record** tab lists every referral. **Terms and conditions** is at the top.",
+                      "title": "Open Connect → Referral",
+                      "text": "The **How it works** row shows the parts of the program:\n1. **Generate link**: a member's own referral link to share.\n2. **Referee join reward** (**Manage reward**): what the **friend** gets.\n3. **Referee meet criteria** (**Manage criteria**): what the friend must do.\n4. **Referer get reward**: what the **member who shared** gets. Set it in the **Referral** box below with **Add count**.",
                       "images": [
                         "img/portal-ops/cn-rf-01.webp"
                       ]
@@ -3569,6 +3657,149 @@ const SITE_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 2: Create the Rewards",
+              "subtitle": "Manage reward → Create reward",
+              "icon": "🎁",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Manage reward\", then \"Create reward\"",
+                      "text": "At the top right of the Referral page, click **Manage reward**. Then click **Create reward**.",
+                      "images": [
+                        "img/connect-referral/rf-02-reward-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set up the reward, then click \"Confirm\"",
+                      "text": "1. **Reward Name**, e.g. *Referral RM5 Credit*.\n2. **Reward Type**: **Loyalty** (credit, experience, points or a title) or **Voucher** (a discount).\n3. **Loyalty type**: e.g. **Credit**. Your titles show as **[Title] …**, e.g. *[Title] VIP*.\n4. **Receive reward(s)**: how much, e.g. **5**.\n5. **Expire After (days)**: e.g. **30**.\n6. Click **Confirm**.\n\nMake a reward for the member and one for the friend. They can be the same reward.",
+                      "images": [
+                        "img/connect-referral/rf-03-create-reward.webp",
+                        "img/connect-referral/rf-03c-loyalty-types.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 3: The Member's Reward",
+              "subtitle": "Referral box → Add count",
+              "icon": "🏆",
+              "tone": "purple",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Add count\" and set the range",
+                      "text": "Go back to the Referral page. In the **Referral** box, click **Add count**:\n1. **Min referral count** and **Max referral count**: e.g. **1** to **5** = this reward is given for each of the member's 1st to 5th friends. Leave **Max** empty for no limit.\n2. **Referrer reward**: tick the member's reward from Step 2.\n3. Click **Submit**.",
+                      "images": [
+                        "img/connect-referral/rf-04-add-count.webp"
+                      ]
+                    },
+                    {
+                      "title": "Bigger rewards for more friends (optional)",
+                      "text": "Click **Add count** again for the next range, e.g. **6** to **10** → a bigger reward.\n\nWant different rewards for different members (e.g. Gold members)? Click **Add referral tier** at the top right and choose who it is for."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 4: The Friend's Reward",
+              "subtitle": "How it works → Referee join reward",
+              "icon": "🎉",
+              "tone": "green",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Tick the friend's reward, then click \"Save\"",
+                      "text": "In **How it works**, under **Referee join reward**, click **Manage reward**. Tick the friend's reward from Step 2 and click **Save**.",
+                      "images": [
+                        "img/connect-referral/rf-05-referee-reward.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 5: What the Friend Must Do",
+              "subtitle": "Manage criteria → Add Criteria",
+              "icon": "✅",
+              "tone": "amber",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Click \"Manage criteria\", then \"Add Criteria\"",
+                      "text": "In **How it works**, under **Referee meet criteria**, click **Manage criteria**. Then click **Add Criteria**.",
+                      "images": [
+                        "img/connect-referral/rf-06a-criteria-list.webp"
+                      ]
+                    },
+                    {
+                      "title": "Set the rule, then click \"Submit\"",
+                      "text": "1. **Name**, e.g. *First bill*.\n2. **Verify status**: **Auto** = checked by the rules here. **Manual** = you approve each referral yourself in the **Record** tab.\n3. **Trigger**: **Bill complete** (the friend pays a bill) or **Feedback** (the friend gives feedback).\n4. **Spending Criteria** (optional): click **Add condition** for rules, e.g. a minimum bill amount.\n5. Click **Submit**.\n\nNo criteria? The rewards are given as soon as the friend joins.",
+                      "images": [
+                        "img/connect-referral/rf-06b-add-criteria.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Step 6: Terms and Conditions",
+              "subtitle": "A PDF for your members",
+              "icon": "📄",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "Upload your terms, then click \"Save\"",
+                      "text": "Click **Terms and conditions** at the top right. Upload a **PDF** (max **8 MB**) and click **Save**.",
+                      "images": [
+                        "img/connect-referral/rf-07-terms.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Check Your Referrals",
+              "subtitle": "The Record tab",
+              "icon": "📋",
+              "tone": "gray",
+              "phases": [
+                {
+                  "steps": [
+                    {
+                      "title": "See every referral in \"Record\"",
+                      "text": "Open the **Record** tab: who invited whom, the criteria and the **Status** of each referral. With **Manual** criteria, approve the referrals here.",
+                      "images": [
+                        "img/connect-referral/rf-08-record.webp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Good to Know",
+              "text": "- Each friend can join only once, through one member's link.\n- One receipt counts for one member: attach the member to the bill **before** checkout.\n- A refund does not take back a referral reward.\n- Keep the rules simple. Ask MIPOS to have FeedMe check your settings before you start (1–3 working days)."
             }
           ]
         },
