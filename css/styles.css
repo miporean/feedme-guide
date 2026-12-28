@@ -2587,3 +2587,50 @@ img {
 @media (max-width: 380px) {
   .wk-video-toggle .wk-video-len { display: none; }
 }
+
+/* Copy box (```copy … ``` in page text): lines a customer copies, fills in and sends */
+.wk-copy {
+  margin: 14px 0;
+  border: 1.5px dashed #F5B08F;
+  border-radius: var(--radius-md);
+  background: var(--primary-bg);
+  overflow: hidden;
+}
+.wk-copy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px dashed #F5B08F;
+}
+.wk-copy-title { font-weight: 600; font-size: 14px; color: var(--text); }
+.wk-copy-btn {
+  flex: none;
+  min-width: 92px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.wk-copy-btn:hover { background: var(--primary-dark); }
+.wk-copy-btn:focus-visible { outline: 3px solid rgba(255, 107, 53, .35); outline-offset: 2px; }
+.wk-copy-btn.is-done { background: #16A34A; }
+.wk-copy-btn.is-fail { background: var(--dark-light); }
+.wk-copy-text {
+  margin: 0;
+  padding: 14px 16px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}

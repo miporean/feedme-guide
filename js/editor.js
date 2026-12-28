@@ -149,7 +149,7 @@
     const link = document.createElement('link');
     link.id = 'wkeCss';
     link.rel = 'stylesheet';
-    link.href = 'css/editor.css?v=57';
+    link.href = 'css/editor.css?v=58';
     document.head.appendChild(link);
   }
 
@@ -376,6 +376,7 @@
             <tr><td><code>### Heading</code></td><td>sub-heading</td></tr>
             <tr><td><code>&gt; text</code> · <code>! text</code> · <code>!! text</code></td><td>blue note · orange warning · red alert box</td></tr>
             <tr><td><code>| A | B |</code><br><code>|---|---|</code><br><code>| 1 | 2 |</code></td><td>table (the <code>|---|</code> line makes the first row a header)</td></tr>
+            <tr><td><code>\`\`\`copy Box title</code><br><code>Name:</code><br><code>Phone:</code><br><code>\`\`\`</code></td><td>copy box: the lines in between are shown as-is with a <strong>Copy</strong> button (e.g. details a customer fills in and sends on WhatsApp)</td></tr>
           </table>
           <p>A <em>collapsible box</em> section looks like the Printer guide errors. A <em>plain</em> section is a normal heading followed by its content and steps.</p>
         </details>

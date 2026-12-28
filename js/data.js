@@ -7766,7 +7766,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Details to prepare",
-                      "text": "For **each** platform and outlet:\n\n| Detail | Example |\n|---|---|\n| **Store link** | foodpanda: *https://www.foodpanda.my/restaurant/v8e5/...* |\n| **Store name** on the platform | *ABC Restaurant Cheras* |\n| **Store ID** (merchant ID) | GrabFood *1-C32UMBD2ATAVTN* · foodpanda *y653* · ShopeeFood *20468480* |\n| **Catalog** in FeedMe for this platform | *GrabFood Menu* |\n| **Commission (%)** the platform charges | for reference only |\n\n**foodpanda only:** running a discount campaign? Also note each campaign's **name**, **date range** and the **% you pay** (vendor share)."
+                      "text": "For **each** platform and outlet:\n\n| Detail | Example |\n|---|---|\n| **Store link** | foodpanda: *https://www.foodpanda.my/restaurant/v8e5/...* |\n| **Store name** on the platform | *ABC Restaurant Cheras* |\n| **Store ID** (merchant ID) | GrabFood *1-C32UMBD2ATAVTN* · foodpanda *y653* · ShopeeFood *20468480* |\n| **Catalog** in FeedMe for this platform | *GrabFood Menu* |\n| **Commission (%)** the platform charges | for reference only |\n\n**foodpanda only:** running a discount campaign? Also note each campaign's **name**, **date range** and the **% you pay** (vendor share).\n\n**Send them to MIPOS:** tap **Copy**, paste into WhatsApp, fill in each line and send it to us.\n\n```copy Details to send to MIPOS\nDelivery Integration: please share these details\n(one set for each platform and each outlet)\n\nRestaurant name in FeedMe:\nFeedMe Restaurant ID:\nDelivery platform (GrabFood / foodpanda / ShopeeFood):\nStore name on the platform:\nStore ID (merchant ID):\nStore link:\nCatalog in FeedMe for this platform:\nCommission (%):\nIntegrated with FeedMe before? (Yes / No):\nfoodpanda discount campaigns (name, date range, % you pay):\n```"
                     },
                     {
                       "title": "GrabFood: find the Store ID",
@@ -7812,7 +7812,7 @@ const SITE_DATA = {
                     {
                       "title": "Fill in the form and submit",
                       "text": "Open the [DPI Request Form](https://feedmepos.sg.larksuite.com/share/base/form/shrlgxClo6NOksvxZGGsY8iy32b) and fill in one form **per platform per outlet**:\n\n| Field | What to enter |\n|---|---|\n| Country | MALAYSIA |\n| Restaurant Name In FeedMe | your outlet name in FeedMe |\n| FeedMe Restaurant ID | the ID you copied |\n| Delivery Platform | Grab Food, Food Panda or Shopee Food |\n| Catalogue Used in FeedMe | the catalog for this platform |\n| Store Name in Delivery Platform | the store name |\n| DP Merchant ID | the Store ID |\n| Store Link | the store link |\n| Commission (%) | the platform's commission |\n| DPI Remarks | foodpanda discount campaigns, or anything FeedMe should know |\n| Dealer | **FM035D** |\n\nTick **Reintegration** if this store was integrated before, or **Additional Store** if you are adding another outlet. Click **Submit**.",
-                      "note": "Prefer not to fill it in yourself? Send MIPOS the details from Step 1 and we will submit the form for you."
+                      "note": "Prefer not to fill it in yourself? Copy the list in **Step 1**, fill it in and WhatsApp it to MIPOS. We will submit the form for you."
                     }
                   ]
                 }
@@ -8475,21 +8475,27 @@ const SITE_DATA = {
         {
           "id": "printer-troubleshooting",
           "title": "Printer Troubleshooting Guide",
-          "description": "Printer not working? Use this guide to resolve common printer issues. Select the relevant error and follow the steps in order.",
+          "description": "Printer not printing? Find the error message you see on the POS (Connection timed out, No route to host, Connection refused) and follow the steps to fix it and reprint.",
           "tags": [
             "printer",
-            "connection",
-            "network",
-            "LAN"
+            "not printing",
+            "connection timed out",
+            "no route to host",
+            "connection refused",
+            "IP conflict",
+            "IP address",
+            "LAN",
+            "reprint",
+            "kitchen printer"
           ],
           "icon": "🖨️",
           "color": "#EF4444",
-          "intro": "**🖨️ Printer not working?** Select the error you're seeing below. Click to expand and follow the steps.",
+          "intro": "**🖨️ Printer not working?** Read the red error message on the POS (or tap the **FeedMe Robot** to see it again). Open the box below that matches it and follow the steps in order.\n\nFirst check the basics: the printer is **switched on**, has **paper**, and the **cover is closed** with no paper stuck inside.\n\n> The screenshots are from **FeedMe POS V7**.",
           "sections": [
             {
               "style": "accordion",
               "title": "Connection Timed Out / No Route to Host",
-              "subtitle": "Printer cannot reach the network — usually a cable or router issue",
+              "subtitle": "The printer cannot reach the network: usually the LAN cable or the router",
               "icon": "⏱️",
               "tone": "red",
               "errors": [
@@ -8498,72 +8504,72 @@ const SITE_DATA = {
               ],
               "causes": [
                 "Loose or faulty **LAN cable**",
-                "Router / switch is **down or not responding**",
-                "Printer **LAN port** is not active"
+                "The **router / switch** is down or not responding",
+                "The printer's **LAN port** is not active"
               ],
               "images": [
-                "images/troubleshooting/error-timed-out.png",
-                "images/troubleshooting/error-no-route.png"
+                "img/printer-troubleshooting/pt-01-error-timed-out.webp",
+                "img/printer-troubleshooting/pt-02-error-no-route.webp"
               ],
               "phases": [
                 {
                   "label": "Phase 1",
-                  "title": "Hardware Check",
+                  "title": "Check the Printer and the Network",
                   "steps": [
                     {
                       "title": "Restart the printer and the router / switch",
-                      "text": "Power off both devices, wait 10 seconds, then power them back on."
+                      "text": "Switch both off, wait **10 seconds**, then switch them on again."
                     },
                     {
-                      "title": "Unplug and replug the LAN cable",
-                      "text": "Disconnect the LAN cable on **both ends** (printer and router/switch), then reconnect firmly."
+                      "title": "Unplug the LAN cable and plug it back in",
+                      "text": "Unplug the LAN cable at **both ends** (printer and router / switch), then plug it back in firmly."
                     },
                     {
                       "title": "Check the LAN port lights on the printer",
-                      "text": "The light should be **ON and blinking**. If the light is off, try a different LAN cable or port on the switch.",
+                      "text": "The lights next to the cable should be **ON and blinking**. If they stay off, try another LAN cable or another port on the router / switch.",
                       "images": [
-                        "images/troubleshooting/step-lan-port-lights.png"
+                        "img/printer-troubleshooting/pt-03-lan-lights.webp"
                       ]
                     }
                   ]
                 },
                 {
                   "label": "Phase 2",
-                  "title": "Reprint from POS",
+                  "title": "Reprint the Order",
                   "steps": [
                     {
-                      "title": "On the POS, tap the FeedMe Robot icon",
-                      "text": "Open the FeedMe POS app and tap the **FeedMe Robot** icon (bottom-right corner of the screen).",
+                      "title": "Tap the FeedMe Robot",
+                      "text": "On the POS, tap the **FeedMe Robot** at the bottom right. A red number on it means there is a notification.",
                       "images": [
-                        "images/troubleshooting/step-feedme-robot.png"
+                        "img/printer-troubleshooting/pt-04-robot.webp"
                       ]
                     },
                     {
                       "title": "Tap the error notification to reprint",
-                      "text": "If there is a printer failure notification, tap on it to reprint the failed job. If there is **no error notification**, use the manual reprint steps below.",
+                      "text": "Tap the **Printer … failure** notification. The POS sends the order to the printer again.\n\nNo error notification? Reprint it by hand with the steps below.",
                       "images": [
-                        "images/troubleshooting/step-notification-panel.png"
+                        "img/printer-troubleshooting/pt-05-notification.webp"
                       ]
                     }
                   ]
                 },
                 {
                   "label": "Alt",
-                  "title": "Manual Reprint (if Robot has no error)",
+                  "title": "Reprint by Hand (if the Robot Has No Error)",
                   "restart": true,
                   "steps": [
                     {
-                      "title": "Go to Order Table",
-                      "text": "Navigate to the **Order Table** view. Then tap the **product quantity** of the item you need to reprint.",
+                      "title": "Open the order and tap the item's quantity",
+                      "text": "Go to the **Order Table** and open the table's order. Tap the **quantity** in front of the item you want to print again.",
                       "images": [
-                        "images/troubleshooting/step-order-table.png"
+                        "img/printer-troubleshooting/pt-06-order-table.webp"
                       ]
                     },
                     {
                       "title": "Tap Send to reprint",
-                      "text": "Select the item and tap **\"Send\"** to resend the print job to the printer.",
+                      "text": "The item is now selected. Tap **Send** to send it to the printer again.",
                       "images": [
-                        "images/troubleshooting/step-send-button.png"
+                        "img/printer-troubleshooting/pt-07-send.webp"
                       ]
                     }
                   ]
@@ -8573,123 +8579,151 @@ const SITE_DATA = {
             {
               "style": "accordion",
               "title": "Connection Refused (IP Conflict)",
-              "subtitle": "Printer IP conflicts with another device — requires IP change",
+              "subtitle": "Another device is using the printer's IP address: give the printer a new IP",
               "icon": "🚫",
               "tone": "amber",
               "errors": [
                 "SocketException: Connection refused, address = 192.168.0.220, port = 63521"
               ],
-              "causes": [
-                "The printer IP address is **conflicting** with another device. This usually occurs when the printer was turned off and the router assigned its IP to another device."
-              ],
               "causesTitle": "Why This Happens",
+              "causes": [
+                "The printer was **switched off**, and the router gave its IP address to another device. Example: the printer used `192.168.0.150`. While it was off, another device got `192.168.0.150`. When the printer is switched on again, two devices share the same IP.",
+                "A **new device** on the network was set to the same IP. Example: a new **CCTV** set to `192.168.0.150`."
+              ],
               "images": [
-                "images/troubleshooting/connection-refused-error.png"
+                "img/printer-troubleshooting/pt-10-error-refused.webp"
               ],
               "phases": [
                 {
                   "label": "Phase 1",
-                  "title": "Connect Printer via USB",
+                  "title": "Connect the Printer to the POS with USB",
                   "steps": [
                     {
-                      "title": "Bring the problematic printer to the POS device",
-                      "text": "Then connect it using **USB**.\n\n- You may temporarily unplug the cashier printer USB cable and use it."
+                      "title": "Bring the problem printer to the POS",
+                      "text": "Connect it to the POS with a **USB** cable.\n\n- You can borrow the cashier printer's USB cable for a while: unplug it from the cashier printer."
                     },
                     {
-                      "title": "Tap the navigation button (bottom-left)",
-                      "text": "On the POS screen, tap the **grid/navigation icon** at the bottom-left corner to open the navigation menu.",
+                      "title": "Tap the menu button (bottom left)",
+                      "text": "Tap the **menu button** (9 dots) at the bottom-left corner.",
                       "images": [
-                        "images/troubleshooting/step-tap-navigation.png"
+                        "img/printer-troubleshooting/pt-11-nav-button.webp"
                       ]
                     },
                     {
-                      "title": "Tap Settings → Operation → Printer",
-                      "text": "Navigate through: **Settings** → **Operation** → **Printer**.",
+                      "title": "Tap Setting",
+                      "text": "Tap **Setting**.",
                       "images": [
-                        "images/troubleshooting/step-tap-settings.png",
-                        "images/troubleshooting/step-tap-operation.png",
-                        "images/troubleshooting/step-tap-printer.png"
+                        "img/printer-troubleshooting/pt-12-setting.webp"
                       ]
                     },
                     {
-                      "title": "Select the problematic printer",
-                      "text": "Tap on the printer that is having the connection issue (e.g., **Kitchen**).",
+                      "title": "Tap Operation",
+                      "text": "At the bottom of the screen, tap **Operation**.",
                       "images": [
-                        "images/troubleshooting/step-select-printer.png"
+                        "img/printer-troubleshooting/pt-13-operation.webp"
+                      ]
+                    },
+                    {
+                      "title": "Tap Printer",
+                      "text": "Tap **Printer**.",
+                      "images": [
+                        "img/printer-troubleshooting/pt-14-printer.webp"
+                      ]
+                    },
+                    {
+                      "title": "Select the problem printer",
+                      "text": "Tap the printer that shows the error, e.g. **Kitchen**.",
+                      "images": [
+                        "img/printer-troubleshooting/pt-15-select-printer.webp"
                       ]
                     },
                     {
                       "title": "Tap Search Connection",
-                      "text": "In the printer details page, scroll to the **Connection** section and tap **\"Search Connection\"**.",
+                      "text": "Under **Connection**, tap **Search Connection**.",
                       "images": [
-                        "images/troubleshooting/step-search-connection.png"
+                        "img/printer-troubleshooting/pt-16-search-connection.webp"
                       ]
                     },
                     {
                       "title": "Select POS-80C or POS80, then tap Connect",
-                      "text": "In the Printer Connection dialog, select the **Driver** tab. Choose **POS-80C** or **POS80** from the list, then tap **\"Connect\"**.",
+                      "text": "On the **Driver** tab, select **POS-80C** or **POS80**, then tap **Connect**.",
                       "images": [
-                        "images/troubleshooting/step-printer-connection-dialog.png"
+                        "img/printer-troubleshooting/pt-17-driver-pos80c.webp"
                       ]
                     },
                     {
-                      "title": "Tap Test Print to confirm it is connected",
-                      "text": "Tap the **\"Test Print\"** button (top-right corner) to verify the USB connection is working.",
+                      "title": "Tap Test print",
+                      "text": "Tap **Test print** (top right). The printer prints a test page: it is now connected by **USB**.",
                       "images": [
-                        "images/troubleshooting/step-test-print.png"
+                        "img/printer-troubleshooting/pt-18-test-print-usb.webp"
                       ]
                     }
                   ]
                 },
                 {
                   "label": "Phase 2",
-                  "title": "Set a New Printer IP Address",
+                  "title": "Set a New IP Address for the Printer",
                   "steps": [
                     {
                       "title": "Scroll down and tap Set",
-                      "text": "Scroll down to the **Advance** section. Find **\"Custom IP address\"** and tap **\"Set\"**.",
+                      "text": "Scroll down to **Advance**. Next to **Custom IP address**, tap **Set**.",
                       "images": [
-                        "images/troubleshooting/step-custom-ip-set.png"
+                        "img/printer-troubleshooting/pt-19-custom-ip-set.webp"
                       ]
                     },
                     {
-                      "title": "Set a new IP address",
-                      "text": "We recommend: **previous printer IP + 10**.\n\n- `192.168.1.150` → `192.168.1.160`\n- `192.168.0.200` → `192.168.0.210`\n\nThen tap **Save**.",
-                      "note": "**IP Rules:** Keep the first three sections the same. Change **only the last number**. Do not exceed `.225`. Make sure the new IP is not used by another device.",
+                      "title": "Enter a new IP address and tap Save",
+                      "text": "We recommend the **old printer IP + 10**:\n\n- `192.168.1.150` → `192.168.1.160`\n- `192.168.0.200` → `192.168.0.210`\n\nThen tap **Save**.",
+                      "note": "**IP rules:**\n- Keep the first three parts the same (e.g. `192.168.1`). You can check them in **Operation → Socket server IP**.\n- Change **only the last number**.\n- Do not go above `.225`.\n- Make sure no other device uses the new IP.",
                       "images": [
-                        "images/troubleshooting/step-custom-ip-dialog.png"
+                        "img/printer-troubleshooting/pt-20-new-ip-dialog.webp"
+                      ]
+                    },
+                    {
+                      "title": "Scroll up and tap Search Connection again",
+                      "text": "Scroll back up to **Connection** and tap **Search Connection**.",
+                      "images": [
+                        "img/printer-troubleshooting/pt-21-search-again.webp"
                       ]
                     }
                   ]
                 },
                 {
                   "label": "Phase 3",
-                  "title": "Reconnect the Printer to the Network",
+                  "title": "Put the Printer Back on the Network",
                   "steps": [
                     {
-                      "title": "Bring the printer back to its original location",
-                      "text": "Then:\n\na. Power on the printer.\nb. Plug in the LAN cable securely.\nc. Confirm the LAN port lights are **ON and blinking**.",
+                      "title": "Bring the printer back to its place",
+                      "text": "a. Switch the printer **on**.\nb. Plug in the **LAN cable** firmly.\nc. Check that the LAN port lights are **ON and blinking**.\n\nBorrowed the cashier printer's USB cable? Plug it back into the cashier printer.",
                       "images": [
-                        "images/troubleshooting/step-reconnect-lan.png"
+                        "img/printer-troubleshooting/pt-22-lan-reconnect.webp"
                       ]
                     },
                     {
                       "title": "Connect using the new IP",
-                      "text": "Go back to the printer settings:\n\na. Select **IP**.\nb. Choose **Custom**.\nc. Enter the **new IP** (from the previous step).\nd. Tap **Save**, then **Connect**.",
+                      "text": "In the **Printer connection** window (tap **Search Connection** if it is closed):\n\na. Tap the **IP** tab.\nb. Tap **Custom**.\nc. Enter the **new IP** you set in Phase 2.\nd. Tap **Save**, then **Connect**.",
                       "images": [
-                        "images/troubleshooting/step-ip-tab-connect.png"
+                        "img/printer-troubleshooting/pt-23-ip-custom.webp"
                       ]
                     },
                     {
-                      "title": "Run Test Print",
-                      "text": "Tap **\"Test Print\"** to confirm the connection is working.\n\n*If the same error still occurs, repeat the steps and try a different new IP.*",
+                      "title": "Tap Test print",
+                      "text": "Tap **Test print**. **Connection** now shows **(IP)** with the new address, and the printer prints a test page.\n\nSame error again? Repeat the steps and try a different new IP.",
                       "images": [
-                        "images/troubleshooting/step-test-print-final.png"
+                        "img/printer-troubleshooting/pt-24-test-print-ip.webp"
                       ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "style": "accordion",
+              "title": "Still Not Printing?",
+              "subtitle": "Send MIPOS a photo of the error",
+              "icon": "💬",
+              "tone": "gray",
+              "text": "[WhatsApp MIPOS](https://wa.me/60108317630?text=Hi%20MIPOS%2C%20my%20printer%20is%20not%20printing%20%28from%20FeedMe%20Wiki%29.) at **010-831 7630** and send:\n\n- a photo of the **error message**\n- which printer it is (e.g. **Kitchen**, **Cashier**)\n- the steps you have already tried"
             }
           ]
         }

@@ -7,6 +7,9 @@
 //   ## / ### / ####  heading
 //   > blue note       ! orange warning   !! red alert      (one box per run of lines)
 //   | table | row |   (add a |---|---| line under the first row to make it a header)
+//   ```copy Title     copy box: the lines up to the closing ``` are shown as-is with a "Copy" button
+//   ...lines...       (e.g. a list of details a customer fills in and sends on WhatsApp)
+//   ```
 (function () {
   'use strict';
 
@@ -76,6 +79,14 @@
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
+      const copy = line.match(/^```copy\b\s*(.*)$/i);
+      if (copy) {
+        flush();
+        const inner = [];
+        for (i++; i < lines.length && lines[i].trim() !== '```'; i++) inner.push(lines[i].replace(/\s+$/, ''));
+        out.push(copyBox(copy[1], inner.join('\n').replace(/^\n+|\n+$/g, '')));
+        continue;
+      }
       const box = boxType(line);
       if (box) {
         flush();
@@ -122,6 +133,49 @@
     flush();
     return out.join('');
   }
+
+  function copyBox(title, text) {
+    return '<div class="wk-copy">' +
+      `<div class="wk-copy-head"><span class="wk-copy-title">${inline(title || 'Copy this text')}</span>` +
+      '<button type="button" class="wk-copy-btn" aria-label="Copy the text in this box">Copy</button></div>' +
+      `<pre class="wk-copy-text">${esc(text)}</pre></div>`;
+  }
+
+  // One listener for every copy box (guide pages and the editor preview).
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('.wk-copy-btn');
+    if (!btn) return;
+    const pre = btn.closest('.wk-copy').querySelector('.wk-copy-text');
+    const done = (label, cls) => {
+      btn.textContent = label;
+      btn.classList.add(cls);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove(cls); }, 2000);
+    };
+    copyText(pre.textContent).then(() => done('✓ Copied', 'is-done'), () => {
+      // Copy blocked: select the text so a long-press / Ctrl+C still works.
+      const r = document.createRange();
+      r.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      done('Press Ctrl+C', 'is-fail');
+    });
+  });
 
   function images(list, big) {
     if (!list || !list.length) return '';
