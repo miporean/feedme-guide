@@ -1682,6 +1682,143 @@ const SITE_DATA = {
       "description": "Promotions, vouchers, broadcasts, memberships, loyalty programs and reward campaigns.",
       "articles": [
         {
+          "id": "connect-overview",
+          "title": "FeedMe Connect: What Each Feature Does",
+          "description": "FeedMe Connect (CRM) helps you bring customers back: tiers, experience, titles, credit, points, missions, games, promotions, vouchers, broadcasts and more. What each feature does, an example, and which ones need Premium.",
+          "tags": [
+            "connect",
+            "crm",
+            "overview",
+            "introduction",
+            "loyalty",
+            "membership",
+            "features",
+            "premium",
+            "tier",
+            "experience",
+            "title",
+            "credit",
+            "cashback",
+            "point",
+            "mission",
+            "game",
+            "promotion",
+            "voucher",
+            "broadcast",
+            "member",
+            "segment",
+            "reward cards",
+            "referral",
+            "store"
+          ],
+          "icon": "🧭",
+          "intro": "**FeedMe Connect** is FeedMe's CRM. It keeps you in touch with your customers and brings them back: membership levels, rewards, discounts and messages, all linked to your FeedMe POS.\n\nOpen it in **FeedMe Portal → apps menu (top left) → Connect**. [Open FeedMe Portal](https://portal.feedme.cc/connect)\n\n> Features marked **(Premium)** need the FeedMe Connect Premium plan. Ask MIPOS if you are not sure which plan you have.",
+          "sections": [
+            {
+              "style": "accordion",
+              "title": "Membership: Tiers, Experience and Titles",
+              "subtitle": "Member levels, how members move up, and special groups",
+              "icon": "🏅",
+              "tone": "purple",
+              "phases": [
+                {
+                  "letters": true,
+                  "steps": [
+                    {
+                      "title": "Tier",
+                      "text": "Membership levels, e.g. **Silver**, **Gold**, **Platinum**. Each tier has its own benefits (vouchers, discounts, cashback). Members move up **automatically** when their experience reaches the next tier.\n\n**Example:** Silver = welcome voucher · Gold = Gold voucher + cashback · Platinum = Platinum voucher + cashback + birthday voucher.\n\n[Set it up: Membership Tiers & Experience](https://feedme-wiki.mipos.me/?article=loyalty-tier-experience)"
+                    },
+                    {
+                      "title": "Experience",
+                      "text": "Points that decide a member's tier. Members earn experience when they spend.\n\n**Example:** RM10 spent = 1 experience · Silver → Gold at 500 · Gold → Platinum at 1,500.\n\n[Set it up: Membership Tiers & Experience](https://feedme-wiki.mipos.me/?article=loyalty-tier-experience)"
+                    },
+                    {
+                      "title": "Title",
+                      "text": "A label you give members by hand, e.g. **VIP**, **Staff**, **Manager**. Each title can have its own rewards.\n\n**Example:** \"Staff\" → 50% staff discount · \"VIP\" → early access to promotions.\n\n[Set it up: Title](https://feedme-wiki.mipos.me/?article=loyalty-title)"
+                    },
+                    {
+                      "title": "Member",
+                      "text": "Every member in one place: name, contact, tier, experience, credit balance and history. You can export the list and change a member's tier, experience or title by hand.\n\n[See: Members & Segments](https://feedme-wiki.mipos.me/?article=members-segments)"
+                    },
+                    {
+                      "title": "Segments (Premium)",
+                      "text": "Groups of members by tier, title or other rules, to send a broadcast or give a promotion to that group only.\n\n**Example:** send a voucher only to your VIP members.\n\n[See: Members & Segments](https://feedme-wiki.mipos.me/?article=members-segments)"
+                    },
+                    {
+                      "title": "Reward Cards (Premium)",
+                      "text": "Membership cards with their own card numbers. Members give the card number to the cashier to get their member benefits. You can create cards in bulk and design how they look.\n\nFind it in **Connect → Loyalty → Reward Cards**."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Rewards: Credit, Points, Missions and Games",
+              "subtitle": "What members earn when they spend, and how they use it",
+              "icon": "🎁",
+              "tone": "green",
+              "phases": [
+                {
+                  "letters": true,
+                  "steps": [
+                    {
+                      "title": "Credit (Cashback)",
+                      "text": "Members get credit back after they pay, and use it on their next bill. You choose how much, and when it expires. Each tier can have a different rate.\n\n**Example:** spend RM100 → get RM10 credit.\n\n[Set it up: Cashback Program](https://feedme-wiki.mipos.me/?article=loyalty-cashback)"
+                    },
+                    {
+                      "title": "Point (Premium)",
+                      "text": "Members earn points when they spend and swap them for a voucher or credit in your Store.\n\n**Example:** 1 point for every RM1 spent · swap 100 points for a free drink.\n\n[Set it up: Point Program](https://feedme-wiki.mipos.me/?article=loyalty-point-program) · [Points Redeem](https://feedme-wiki.mipos.me/?article=loyalty-points-redeem)"
+                    },
+                    {
+                      "title": "Mission",
+                      "text": "A stamp card: members collect stamps when they spend and get rewards along the way.\n\n**Example:** \"Coffee Lover\" card with 10 stamps: 4 stamps → 10% voucher · 8 stamps → 50% voucher · 10 stamps → 1 free drink.\n\n[Set it up: Mission](https://feedme-wiki.mipos.me/?article=loyalty-mission)"
+                    },
+                    {
+                      "title": "Game (Premium)",
+                      "text": "Spin & Win: members earn tokens when they spend and spin a wheel for a voucher or credit.\n\n**Example:** spin the wheel → win an RM50 voucher.\n\n[Set it up: Spin & Win Game](https://feedme-wiki.mipos.me/?article=loyalty-spin-win)"
+                    },
+                    {
+                      "title": "Store",
+                      "text": "Members buy credit or vouchers with money, or swap points for them.\n\n**Example:** buy credit with money · swap 500 points for RM100 credit.\n\n[Set it up: Store](https://feedme-wiki.mipos.me/?article=connect-store)"
+                    },
+                    {
+                      "title": "Referral (Premium)",
+                      "text": "Members share their own link to invite friends. The member, the friend, or both get a reward.\n\n**Example:** invite 1 friend → both get a 10% voucher.\n\n[Set it up: Referral Program](https://feedme-wiki.mipos.me/?article=referral-program)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "style": "accordion",
+              "title": "Discounts and Messages",
+              "subtitle": "Promotions, vouchers and broadcasts",
+              "icon": "📣",
+              "tone": "blue",
+              "phases": [
+                {
+                  "letters": true,
+                  "steps": [
+                    {
+                      "title": "Promotion",
+                      "text": "A discount that applies by itself (or when the cashier picks it), for everyone or for some members only: bill discounts, item discounts, Buy 1 Free 1, happy hours.\n\n**Example:** Gold members 20% off food (10–30 Nov) · everyone: free drink with orders above RM100.\n\n[Set it up: Promotion](https://feedme-wiki.mipos.me/?article=promotion-campaign)"
+                    },
+                    {
+                      "title": "Voucher",
+                      "text": "A discount a member owns and uses once (or a few times): welcome vouchers, spend-and-get, voucher codes and claim links. You set the limits and expiry.\n\n**Example:** RM50 off with min. spend RM500, valid 7 days.\n\n[Set it up: Voucher](https://feedme-wiki.mipos.me/?article=voucher-campaign)"
+                    },
+                    {
+                      "title": "Broadcast",
+                      "text": "Send members an SMS, email or app message, now or at a set time, to everyone or to a tier, title or segment.\n\n**Example:** \"Hi Gold members! Enjoy 20% off this weekend only 🎉\" · \"Your voucher expires soon!\"\n\n[Set it up: Broadcast](https://feedme-wiki.mipos.me/?article=broadcast-campaign)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "promotion-campaign",
           "title": "Promotion: Bill Discount, Item Discount & Buy 1 Free 1",
           "description": "Create a promotion in FeedMe Connect: RM or % off the whole bill, % or RM off chosen items, or Buy 1 Free 1, with min spend, days and times (e.g. Monday to Friday), outlets and auto apply at the POS.",
@@ -1702,7 +1839,9 @@ const SITE_DATA = {
             "buy x get y",
             "combo",
             "product discount",
-            "free item"
+            "free item",
+            "PWP",
+            "purchase with purchase"
           ],
           "icon": "🏷️",
           "intro": "A **promotion** is a discount the POS gives at checkout. Customers do not need a code or a membership. Promotions are made in **FeedMe Portal → Connect → Campaign → Promotion**.\n\n**Examples in this guide:**\n- **Bill discount**: *Weekday Lunch 10% Off*: 10% off the whole bill when the customer spends **RM30** or more, **Monday to Friday**, given by the POS automatically.\n- **Item discount**: *Chicken 20% Off*: 20% off every dish in the *Chicken* category.\n- **Buy 1 Free 1**: buy 1 *Crispy Chicken Wings*, get 1 free.\n\n**A promotion starts working as soon as you click Submit**, so check every setting first.",
@@ -1765,7 +1904,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Click \"Apply discount\" and choose the campaign type",
-                      "text": "Click **+ Apply discount** and open **Campaign type**. Choose the kind of discount, then follow **A**, **B** or **C** below:\n- **Bill discount**: money off the whole bill (**A**).\n- **Item discount**: % or RM off chosen items (**B**).\n- **Buy X get Y**: e.g. Buy 1 Free 1 (**C**).",
+                      "text": "Click **+ Apply discount** and open **Campaign type**. Choose the kind of discount, then follow **A**, **B** or **C** below:\n- **Bill discount**: money off the whole bill (**A**).\n- **Item discount**: % or RM off chosen items (**B**).\n- **Buy X get Y**: e.g. Buy 1 Free 1, or **PWP** (Purchase With Purchase): buy X at the normal price, get Y at a special price (**C**).",
                       "images": [
                         "img/connect-promotion/pr-04-types.webp"
                       ]
@@ -1834,7 +1973,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Other item deals",
-                      "text": "| Campaign type | Use it for |\n|---|---|\n| **Buy X get Y (different product set)** | Buy from one list, get an item from another list, e.g. buy a main, get a free drink. Choose **Select product X** and **Select product Y** |\n| **Combo** | A deal when the customer buys from each group, e.g. 1 main + 1 drink. Add a group for each part and set **Min. purchase** |\n| **Use different price** | The items use another of their prices from your menu (POS v7.12.18 or above) |\n\nFor **Buy X get Y (mixed product)** and **Payment**, ask MIPOS support before you use them."
+                      "text": "| Campaign type | Use it for |\n|---|---|\n| **Buy X get Y (different product set)** | Buy from one list, get an item from another list, e.g. buy a main, get a free drink. Choose **Select product X** and **Select product Y** |\n| **Combo** | A deal when the customer buys from each group, e.g. 1 main + 1 drink. Add a group for each part and set **Min. purchase** |\n| **Use different price** | The items use another of their prices from your menu (POS v7.12.18 or above) |\n\n- **Buy X get Y (mixed product)**: X and Y can be the same or different items. You choose whether the **cheapest** or the **most expensive** item is discounted first.\n- **Payment**: money off the payment (Amount only). The customer shows the **voucher QR** to the cashier to scan.\n\nAsk MIPOS support before you use these two."
                     }
                   ]
                 },
@@ -1878,7 +2017,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Choose the customers and outlets, then click \"Submit\"",
-                      "text": "1. Your rule shows under **When**. Click **+ Add condition** again to add another rule, e.g. a time range for lunch hours.\n2. **Target audience**: **All audience** = every customer. **Member segment** (Premium) and **Custom audience** give it to some members only.\n3. **Game configuration**: leave **Enable game** off.\n4. **Location**: choose the outlets. **All locations** also includes outlets you add later.\n5. Click **Submit** to save. The promotion starts at once, or on its **Start date**.",
+                      "text": "1. Your rule shows under **When**. Click **+ Add condition** again to add another rule, e.g. a time range for lunch hours.\n2. **Target audience**: **All audience** = every customer. **Member segment** (Premium) and **Custom audience** give it to some members only.\n3. **Game configuration**: leave **Enable game** off. It only works on a POS with a **customer screen (dual screen)**: the staff and the customer play a game, and if the customer wins, a special promotion is applied. If you turn it on, turn **Available for mobile** off.\n4. **Location**: choose the outlets. **All locations** also includes outlets you add later.\n5. Click **Submit** to save. The promotion starts at once, or on its **Start date**.",
                       "images": [
                         "img/connect-promotion/pr-10-terms.webp"
                       ]
@@ -1906,7 +2045,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Good to know",
-                      "text": "! - The discount is taken **before tax**: SST and service charge are worked out on the discounted bill.\n! - On the POS, a promotion covers **dine-in and takeaway** orders alike. Use **Available for mobile** for QR, pickup and delivery orders.\n! - If you delete or re-create a menu item, check the promotions that use it."
+                      "text": "! - Bill and item discounts are taken **before tax**: SST and service charge are worked out on the discounted bill. A **Payment** discount comes off the payment, so tax and service charge stay on the full bill.\n! - On the POS, a promotion covers **dine-in and takeaway** orders alike. Use **Available for mobile** for QR, pickup and delivery orders.\n! - If you delete or re-create a menu item, check the promotions that use it."
                     }
                   ]
                 }
@@ -2030,7 +2169,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Set the limits and expiry, then click \"Next\"",
-                      "text": "1. **Max per user**: how many of this voucher one member can get, e.g. **1**. Leave it empty for no limit.\n2. **Max distribute**: the most vouchers given out in total. Leave it empty for no limit.\n3. **Usage count**: how many times each voucher can be used, usually **1**.\n4. **Validity option**: keep **Custom**, turn on **Expires** and set **Expire After (days)**, e.g. **30** = the voucher ends 30 days after the member gets it. Or choose **Date range** for a fixed start and end date.\n5. **Enable transfer**: leave it off. It lets members pass the voucher to someone else.\n6. Click **Next**.",
+                      "text": "1. **Max per user**: how many of this voucher one member can get, e.g. **1**. Leave it empty for no limit.\n2. **Max distribute**: the most vouchers given out in total. Leave it empty for no limit.\n3. **Usage count**: how many times each voucher can be used, usually **1**. With more than 1 use you can also set a waiting time (cooldown, in minutes) between uses.\n4. **Validity option**: keep **Custom**, turn on **Expires** and set **Expire After (days)**, e.g. **30** = the voucher ends 30 days after the member gets it. Or choose **Date range** for a fixed start and end date.\n5. **Enable transfer**: leave it off. It lets members pass the voucher to someone else.\n6. Click **Next**.",
                       "images": [
                         "img/connect-voucher/vo-06-usage.webp"
                       ]
@@ -2050,7 +2189,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Choose the outlets, then click \"Submit\"",
-                      "text": "1. **Location**: the outlets where the voucher can be used.\n2. **Send notification**: sends the member a message when they get the voucher. Messages **cost credits** (see **Broadcast**), so leave it off unless you have credits.\n3. Click **Submit** to save. The voucher starts working at once.",
+                      "text": "1. **Location**: the outlets where the voucher can be used. At other outlets the voucher does not show on the POS or the ordering page, and typing its code shows **Failed Claim**.\n2. **Send notification**: sends the member a message when they get the voucher. Messages **cost credits** (see **Broadcast**), so leave it off unless you have credits.\n3. Click **Submit** to save. The voucher starts working at once.",
                       "images": [
                         "img/connect-voucher/vo-07-config.webp"
                       ]
@@ -2358,7 +2497,7 @@ const SITE_DATA = {
                     },
                     {
                       "title": "How much experience, then \"Submit\"",
-                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive experience(s) … for every Amount spend (RM) …**, e.g. **1** experience for every **RM2**.\n3. **Expires**: experience expires after the days you enter. Turn it off if experience should not expire.\n4. **Location**: the outlets where members earn experience.\n5. **Send notification** (optional): tell members when they get experience.\n6. Click **Submit**.",
+                      "text": "1. **Earning type**: **Based on spending**, with **Spending type** → **Amount spent**. The other choices: **Product bought** (Premium) gives experience for each item bought, and **Fixed amount** gives a set amount of experience for specific actions.\n2. **Receive experience(s) … for every Amount spend (RM) …**, e.g. **1** experience for every **RM2**.\n3. **Expires**: experience expires after the days you enter. Turn it off if experience should not expire.\n4. **Location**: the outlets where members earn experience.\n5. **Send notification** (optional): tell members when they get experience.\n6. Click **Submit**.",
                       "images": [
                         "img/portal-ops/ly-ex-05-config.webp"
                       ]
@@ -2598,7 +2737,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Points per RM, then \"Submit\"",
-                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive point(s) … for every Amount spend (RM) …**, e.g. **1** point for every **RM1**.\n3. **Expires** (optional): points expire after the days you enter.\n4. **Location**: the outlets where members earn points.\n5. **Send notification** (optional): tell members when they get points.\n6. Click **Submit**.",
+                      "text": "1. **Earning type**: **Based on spending**, with **Spending type** → **Amount spent**. The other choices: **Product bought** (Premium) gives points for each item bought, and **Fixed amount** gives a set amount of points for specific actions.\n2. **Receive point(s) … for every Amount spend (RM) …**, e.g. **1** point for every **RM1**.\n3. **Expires** (optional): points expire after the days you enter.\n4. **Location**: the outlets where members earn points.\n5. **Send notification** (optional): tell members when they get points.\n6. Click **Submit**.",
                       "images": [
                         "img/portal-ops/ly-pt-03-config.webp"
                       ]
@@ -2754,7 +2893,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Credit per RM, then \"Submit\"",
-                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive credit(s) … for every Amount spend (RM) …**, e.g. **1** credit for every **RM10** (10% cashback).\n3. **Expire After (days)**: the credit expires after these days, e.g. **30**.\n4. **Location**: the outlets where members earn cashback.\n5. **Send notification** (optional): tell members when they get credit.\n6. Click **Submit**.",
+                      "text": "1. **Earning type**: **Based on spending**, with **Spending type** → **Amount spent**. The other choices: **Product bought** (Premium) gives credit for each item bought, and **Fixed amount** gives a set amount of credit for specific actions.\n2. **Receive credit(s) … for every Amount spend (RM) …**, e.g. **1** credit for every **RM10** (10% cashback).\n3. **Expire After (days)**: the credit expires after these days, e.g. **30**.\n4. **Location**: the outlets where members earn cashback.\n5. **Send notification** (optional): tell members when they get credit.\n6. Click **Submit**.",
                       "images": [
                         "img/portal-ops/ly-cb-05-config.webp"
                       ]
@@ -2769,7 +2908,7 @@ const SITE_DATA = {
               "subtitle": "See members' credit",
               "icon": "💡",
               "tone": "green",
-              "text": "- A member's credit balance is in **Loyalty → Member** (open the member).\n- Credit given and used is listed in **Connect → Transaction**: see [Connect Transactions](https://feedme-wiki.mipos.me/?article=connect-transactions).\n- To sell credit (e.g. pay RM20, get 20 credits), use the Store: see [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
+              "text": "- **Different cashback for each tier** (e.g. Gold 10%, Silver 5%): create one cashback program per tier, and set its **Target audience** to **Custom audience** with that tier.\n- A member's credit balance is in **Loyalty → Member** (open the member).\n- Credit given and used is listed in **Connect → Transaction**: see [Connect Transactions](https://feedme-wiki.mipos.me/?article=connect-transactions).\n- To sell credit (e.g. pay RM20, get 20 credits), use the Store: see [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
             }
           ]
         },
@@ -2857,7 +2996,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Tokens per RM",
-                      "text": "1. **Earning type**: **Based on spending**.\n2. **Receive token(s) … for every Amount spend (RM) …**, e.g. **1** token for every **RM50**.\n3. **Expires** (optional): tokens expire after the days you enter.\n4. **Location**: the outlets where members earn tokens.\n5. Click **Next**.",
+                      "text": "1. **Earning type**: click **Based on spending** (the form starts on **Fixed amount**, a set number of tokens for specific actions).\n2. **Receive token(s) … for every Amount spend (RM) …**, e.g. **1** token for every **RM50**.\n3. **Expires** (optional): tokens expire after the days you enter.\n4. **Location**: the outlets where members earn tokens.\n5. Click **Next**.",
                       "images": [
                         "img/portal-ops/ly-gm-03-config.webp"
                       ]
@@ -2981,7 +3120,7 @@ const SITE_DATA = {
                   "steps": [
                     {
                       "title": "Stamps and how to earn them",
-                      "text": "1. **Mission Type**: **Stamp** (collect stamps). **Progress** rewards members when their total spending reaches a goal.\n2. **Maximum to collect**: the stamps on a full card, e.g. **10**.\n3. **Earning type**: **Based on spending**, then **Receive stamp(s) … for every Amount spend (RM) …**, e.g. **1** stamp for every **RM10**.\n4. **Expires** (optional): stamps expire after the days you enter.\n5. **Max per user** (optional): how many times one member can join this mission. Leave empty for unlimited.\n6. Click **Next**.",
+                      "text": "1. **Mission Type**: **Stamp** (collect stamps). **Progress** rewards members when their total spending reaches a goal.\n2. **Maximum to collect**: the stamps on a full card, e.g. **10**.\n3. **Earning type**: click **Based on spending** (the form starts on **Fixed amount**, a set number of stamps for specific actions), then **Receive stamp(s) … for every Amount spend (RM) …**, e.g. **1** stamp for every **RM10**.\n4. **Expires** (optional): stamps expire after the days you enter.\n5. **Max per user** (optional): how many times one member can join this mission. Leave empty for unlimited.\n6. Click **Next**.",
                       "images": [
                         "img/portal-ops/ly-ms-03-mission.webp"
                       ]
@@ -3113,7 +3252,7 @@ const SITE_DATA = {
               "subtitle": "Where members redeem",
               "icon": "💡",
               "tone": "green",
-              "text": "- Members see the bundle in your store in the FeedMe member app (unless it is an **Internal bundle**).\n- Store sales and redemptions are in **View Store transactions** on the Store page. See also [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
+              "text": "- **Points for credit**, e.g. *100 points = RM50 credit*: in the bundle set **Point Needed** to **100** and **Credit** to **50**.\n- Members see the bundle in your store in the FeedMe member app (unless it is an **Internal bundle**).\n- Store sales and redemptions are in **View Store transactions** on the Store page. See also [Store: Sell Gift Cards and Credit Bundles](https://feedme-wiki.mipos.me/?article=connect-store)."
             }
           ]
         },
