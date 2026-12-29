@@ -7871,11 +7871,60 @@ const SITE_DATA = {
                     },
                     {
                       "title": "Step 3: Bank details and shop photos",
-                      "text": "1. **Bank**, **Beneficiary Name** (as on SSM) and **Account Number**: where FassPay pays your money.\n2. **Latest bank statement**: **every page** of the last full month, e.g. applying in September → August statement. The business name must match SSM (PDF).\n3. **5 shop photos**: left, right, front, from the entrance looking in and from inside looking out. Match the sample angle and take them in daylight.\n4. **Documents in this step** shows what is still missing.",
+                      "text": "1. **Bank**, **Beneficiary Name** (as on SSM) and **Account Number**: where FassPay pays your money.\n2. **Latest bank statement**: **every page** of the last full month, e.g. applying in September → August statement. The business name must match SSM (PDF).\n3. **5 shop photos**: left, right, front, from the entrance looking in and from inside looking out. Match the sample angle and take them in daylight. See the **examples A–E** below.\n4. **Documents in this step** shows what is still missing.",
                       "images": [
                         "img/payment-integration/pg-12-fass-docs-bank.webp"
                       ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Examples",
+                  "title": "Example Photos and Bank Statement (from FassPay)",
+                  "letters": true,
+                  "steps": [
+                    {
+                      "title": "Shop front: front, left and right",
+                      "text": "- **Front view**: the whole shop with its signboard.\n- **Close-up of the signboard**: it must show **\"Dimiliki oleh\"** and your registered business name.\n- **Left view** and **right view** of the shop front.\n\nNo \"Dimiliki oleh\" on your signboard? Upload your **tenancy agreement** too.",
+                      "images": [
+                        "img/payment-integration/pg-12a-sample-shopfront.webp"
+                      ],
+                      "note": "Shop **under renovation**? It must be at least **70% ready**, and upload the tenancy agreement."
                     },
+                    {
+                      "title": "Inside the shop",
+                      "text": "- From the **entrance looking in**.\n- From **inside looking towards the entrance**.\n\nShow your business in operation: the counter, tables or products.",
+                      "images": [
+                        "img/payment-integration/pg-12d-sample-inside.webp"
+                      ]
+                    },
+                    {
+                      "title": "Shop on an upper floor",
+                      "text": "- The **main door** to the floor, with the signboard.\n- The **staircase** to your shop entrance.\n- The **signboard outside your shop** entrance.",
+                      "images": [
+                        "img/payment-integration/pg-12b-sample-upper-floor.webp"
+                      ]
+                    },
+                    {
+                      "title": "Kiosk in a mall",
+                      "text": "**Front**, **left** and **right** views of the kiosk. No \"Dimiliki oleh\" on the kiosk signboard? Upload your **tenancy agreement**.",
+                      "images": [
+                        "img/payment-integration/pg-12c-sample-kiosk.webp"
+                      ]
+                    },
+                    {
+                      "title": "Bank statement",
+                      "text": "The latest full month, **every page**. It must clearly show the **business name**, **business address**, **account number** and the **transactions**. The account must be under the **same business** as the application.",
+                      "images": [
+                        "img/payment-integration/pg-12e-sample-bank-statement.webp"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Next",
+                  "title": "Finish the Application",
+                  "steps": [
                     {
                       "title": "Step 3: Optional documents, then \"Next\"",
                       "text": "1. **Liquor licence**: required if the outlet sells liquor.\n2. **Letter of Authorisation (Appendix C)**: only if you give just the statement's first page, or the bank account is new and has no statement yet. Click **Download sample**, fill it in, sign it and upload it as a PDF.\n3. Tick the **80% renovation** box again.\n4. Click **Next** to go to **Declaration**.",
